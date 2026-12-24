@@ -101,7 +101,7 @@ export default function Contact() {
             <div className="space-y-4 mt-5">
               {rows.map((r) => {
                 const inner = (<><span className="w-11 h-11 rounded-full bg-[#FBEED3] text-[#7B1E1E] flex items-center justify-center shrink-0">{r.icon}</span><span className="min-w-0"><span className="block text-xs text-[#6B5543]">{r.label}</span><b className="block text-[15px] text-[#3A2418] break-words">{r.value}</b><span className="block text-xs text-[#6B5543]">{r.sub}</span></span></>)
-                return r.href ? <a key={r.label} href={r.href} className="flex items-center gap-4 hover:opacity-80 transition">{inner}</a> : <div key={r.label} className="flex items-center gap-4">{inner}</div>
+                return <div key={r.label} className="flex items-center gap-4">{inner}</div>
               })}
             </div>
             <div className="bg-[#FBEED3] border border-[#F0D9AE] p-4 rounded-xl mt-6 flex gap-3">

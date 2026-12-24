@@ -52,7 +52,8 @@ export default function Reviews() {
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/reviews-hero-sunrise-boat.jpg" alt="A wooden boat carrying travellers on the Ganges at sunrise, ghats glowing in the morning light" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.75) 28%, rgba(255,248,236,0.35) 45%, rgba(255,248,236,0) 55%, rgba(255,248,236,0) 100%)' }} />
+          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,236,0.55)' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.9) 30%, rgba(255,248,236,0.65) 50%, rgba(255,248,236,0.45) 70%, rgba(255,248,236,0.35) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8EC, transparent)' }} />
         </div>
         <div className="relative mx-auto px-3 sm:px-5 py-12 sm:py-14 flex flex-col justify-center" style={{ maxWidth: 1400, minHeight: 560 }}>
@@ -72,9 +73,9 @@ export default function Reviews() {
               </span>
             </p>
             <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed" style={{ color: BODY }}>Real stories from journeys along the Ganges — sunrise boats, evening aarti, quiet temple mornings and walks through the old city, told by the travellers who lived them.</p>
-            <div className="flex flex-wrap gap-3 mt-7">
-              <a href="#stories" className="inline-flex min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Read Traveller Stories <span aria-hidden="true">↓</span></a>
-              <Link href="/contact" className="inline-flex min-h-[48px] items-center gap-2 border transition duration-300 hover:bg-white px-6 py-3 rounded-full font-semibold text-[15px]" style={{ borderColor: 'rgba(11,61,46,0.4)', color: GREEN }}>Share Your Experience <span aria-hidden="true">→</span></Link>
+            <div className="flex flex-col gap-3 mt-7 sm:flex-row sm:flex-wrap">
+              <a href="#stories" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Read Traveller Stories <span aria-hidden="true">↓</span></a>
+              <Link href="/contact" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 border transition duration-300 hover:bg-white px-6 py-3 rounded-full font-semibold text-[15px]" style={{ borderColor: 'rgba(11,61,46,0.4)', color: GREEN, backgroundColor: '#FFFDF7' }}>Share Your Experience <span aria-hidden="true">→</span></Link>
             </div>
           </div>
         </div>
@@ -112,7 +113,7 @@ export default function Reviews() {
       {/* TRAVELLER STORIES */}
       <section id="stories" className="mx-auto px-3 sm:px-5 pb-12 sm:pb-14" style={{ maxWidth: 1400 }}>
         <p className="text-center tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>— TRAVELLER STORIES —</p>
-        <h2 className="font-serif text-center mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Loved by travellers <span className="italic" style={{ color: GOLD }}>from around the world</span></h2>
+        <h2 className="font-serif text-center mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Loved by travellers <span className="italic" style={{ color: GOLD }}>from around the&nbsp;world</span></h2>
         <p className="text-center mt-3 text-sm" style={{ color: BODY }}>Every review is from a verified Soul of Kashi journey in Varanasi.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
           {reviews.map((r) => (

@@ -36,6 +36,7 @@ const extra: Record<string, { subtitle: string; navLabel: string; navSub: string
     navLabel: 'Temple Visit',
     navSub: 'Shiva, lord of Kashi',
     thumb: '/images/kashi-vishwanath.jpg',
+    pos: 'center bottom',
     inset: '/images/exp-temples.jpg',
     insetAlt: 'Temple visit in the old city',
     caption: 'Kashi Vishwanath Corridor, morning light',
@@ -58,6 +59,7 @@ const extra: Record<string, { subtitle: string; navLabel: string; navSub: string
     navLabel: 'Old City Walk',
     navSub: 'Lanes & stories',
     thumb: '/images/old-city.jpg',
+    pos: '30% center',
     inset: '/images/assi-ghat.jpg',
     insetAlt: 'Steps down to the river at Assi Ghat',
     caption: 'Bazaar lane near Vishwanath, morning light',
@@ -99,6 +101,12 @@ function Icon({ name }: { name: string }) {
   }
 }
 
+function noOrphan(t: string) {
+  const words = t.split(' ')
+  if (words.length < 2) return t
+  return words.slice(0, -2).join(' ') + (words.length > 2 ? ' ' : '') + words.slice(-2).join('\u00A0')
+}
+
 export default function Experience() {
   return (
     <div className="bg-[#FFF8E7] text-[#2b2118] overflow-x-clip">
@@ -106,6 +114,7 @@ export default function Experience() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <Image src="/images/experience-hero.jpg" alt="Sunrise boat ride on the Ganga in Varanasi" fill priority sizes="100vw" className="object-cover object-[72%_center]" />
+          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,231,0.55)' }} />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8E7 0%, rgba(255,248,231,0.75) 28%, rgba(255,248,231,0.35) 45%, rgba(255,248,231,0) 55%, rgba(255,248,231,0) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FFF8E7] to-transparent" />
         </div>
@@ -150,7 +159,9 @@ export default function Experience() {
       </div>
 
       {/* Six-item jump nav */}
-      <nav aria-label="Experiences" className="mx-auto max-w-7xl px-4 pt-5 md:px-8">
+      <nav aria-label="Experiences" className="relative mx-auto max-w-7xl px-4 pt-5 md:px-8">
+        <span className="pointer-events-none absolute right-4 top-5 bottom-3 z-10 w-14 lg:hidden" style={{ background: 'linear-gradient(to right, rgba(255,248,231,0), #FFF8E7 75%)' }} aria-hidden="true" />
+        <span className="pointer-events-none absolute right-4 top-5 z-20 text-[12px] font-bold lg:hidden" style={{ color: '#D96C06' }} aria-hidden="true">Scroll →</span>
         <div className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 lg:grid lg:grid-cols-6 lg:overflow-visible">
           {exps.map((e) => (
             <a key={e.slug} href={`#exp-${e.n}`} className="group flex min-w-[218px] snap-start items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-white/70 lg:min-w-0">
@@ -180,7 +191,7 @@ export default function Experience() {
                   {e.n} — {e.tag}
                 </p>
                 <h2 className="mt-2 font-serif text-[32px] leading-tight sm:text-4xl text-[#5e1414] md:text-[44px] md:leading-tight">
-                  <Link href={`/experience/${e.slug}`} className="transition hover:text-[#7B1E1E]">{e.title}</Link>
+                  <Link href={`/experience/${e.slug}`} className="transition hover:text-[#7B1E1E]">{noOrphan(e.title)}</Link>
                 </h2>
                 <p className="mt-3 max-w-xl leading-relaxed text-[#4a3a2c]">{e.desc}</p>
 
@@ -224,7 +235,7 @@ export default function Experience() {
 
               <div className={`relative lg:col-span-7 ${imageRight ? '' : 'lg:order-1'}`}>
                 <Link href={`/experience/${e.slug}`} aria-label={`${e.title} — read more`} className="group relative block h-72 overflow-hidden rounded-xl shadow-md sm:h-96 lg:h-[420px]">
-                  <Image src={x.photo ?? e.image} alt={e.title} fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
+                  <Image src={x.photo ?? e.image} alt={e.title} fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" style={{ objectPosition: x.pos ?? 'center' }} />
                   <span className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/65 to-transparent" aria-hidden="true" />
                   <span className={`absolute bottom-4 z-10 max-w-[calc(100%-2rem)] text-xs leading-snug text-white drop-shadow sm:max-w-[calc(73%-2.75rem)] sm:text-sm ${imageRight ? 'left-4' : 'left-4 sm:left-auto sm:right-4 sm:text-right'}`}>{x.caption}</span>
                 </Link>
@@ -243,7 +254,7 @@ export default function Experience() {
       <section className="relative overflow-hidden bg-[#6d1616] text-white">
         <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-7 px-4 py-12 md:px-8">
           <div className="max-w-2xl min-w-0">
-            <h2 className="font-serif text-[28px] leading-tight sm:text-3xl md:text-4xl">Let the river set the pace of your journey.</h2>
+            <h2 className="font-serif text-[28px] leading-tight sm:text-3xl md:text-4xl">Let the river set the pace of your&nbsp;journey.</h2>
             <p className="mt-3 leading-relaxed text-[#f3e3c3]">
               Tell us how you travel, and we will shape the experiences around you — slowly, personally, and with care.
             </p>

@@ -116,7 +116,8 @@ export default function PrivateLuxury() {
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/private-luxury-design-hero.jpg" alt="A black private car in front of a heritage palace hotel on the Varanasi ghats at golden hour" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.75) 28%, rgba(255,248,236,0.35) 45%, rgba(255,248,236,0) 55%, rgba(255,248,236,0) 100%)' }} />
+          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,236,0.55)' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.9) 30%, rgba(255,248,236,0.65) 50%, rgba(255,248,236,0.45) 70%, rgba(255,248,236,0.35) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8EC, transparent)' }} />
         </div>
         <div className="relative mx-auto px-3 sm:px-5 py-12 sm:py-14 flex flex-col justify-center" style={{ maxWidth: 1400, minHeight: 560 }}>
@@ -134,11 +135,11 @@ export default function PrivateLuxury() {
             <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: BODY }}>
               Discreet cars, handpicked stays, devoted guides and journeys tailored entirely to you — where the sacred city reveals itself in comfort, privacy and depth.
             </p>
-            <div className="flex flex-wrap gap-3 mt-7">
-              <Link href="/contact" className="inline-flex min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Plan My Private Tour <span aria-hidden="true">→</span></Link>
-              <Link href="/contact" className="inline-flex min-h-[48px] items-center gap-2 border transition duration-300 hover:bg-white px-6 py-3 rounded-full font-semibold text-[15px]" style={{ borderColor: 'rgba(11,61,46,0.4)', color: GREEN }}>Watch Varanasi Film</Link>
+            <div className="flex flex-col gap-3 mt-7 sm:flex-row sm:flex-wrap">
+              <Link href="/contact" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Plan My Private Tour <span aria-hidden="true">→</span></Link>
+              <Link href="/contact" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 border transition duration-300 hover:bg-white px-6 py-3 rounded-full font-semibold text-[15px]" style={{ borderColor: 'rgba(11,61,46,0.4)', color: GREEN, backgroundColor: '#FFFDF7' }}>Watch Varanasi Film</Link>
             </div>
-            <div className="flex flex-wrap gap-x-6 mt-8 pt-6 border-t text-[12.5px]" style={{ rowGap: 12, borderColor: 'rgba(11,61,46,0.1)', color: BODY }}>
+            <div className="flex flex-wrap gap-x-6 mt-8 text-[12.5px]" style={{ rowGap: 12, color: BODY, backgroundColor: 'rgba(255,248,236,0.85)', borderRadius: 16, padding: 16 }}>
               <p><span className="font-bold" style={{ color: GREEN }}>5.0 ★★★★★</span><br />Rated by 2,400+ travellers</p>
               <p><span className="font-bold" style={{ color: GREEN }}>Licensed &amp; Insured</span><br />Local Varanasi Experts</p>
               <p><span className="font-bold" style={{ color: GREEN }}>Flexible Daily Departures</span><br />Daily departures, on your dates</p>
@@ -173,7 +174,7 @@ export default function PrivateLuxury() {
             <article key={p.title} className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300">
               <div className="relative overflow-hidden" style={{ height: 180 }}>
                 <Image src={p.image} alt={p.alt} fill className="object-cover group-hover:scale-105 transition duration-500" />
-                <span className="absolute w-11 h-11 rounded-full text-white flex items-center justify-center text-xl font-serif font-bold shadow-md" style={{ bottom: 0, left: 20, transform: 'translateY(50%)', backgroundColor: GOLD }} aria-hidden="true">{p.title.charAt(0)}</span>
+                <span className="absolute w-11 h-11 rounded-full text-white flex items-center justify-center text-xl font-serif font-bold shadow-md" style={{ bottom: 12, left: 12, backgroundColor: GOLD }} aria-hidden="true">{p.title.charAt(0)}</span>
               </div>
               <div className="p-5 pt-8">
                 <h3 className="font-serif text-xl leading-snug" style={{ color: GREEN }}>{p.title}</h3>
@@ -191,7 +192,7 @@ export default function PrivateLuxury() {
         <div className="pl-moments-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(12, minmax(0, 1fr))', gap: 24, alignItems: 'start' }}>
           <div style={{ gridColumn: 'span 3 / span 3', minWidth: 0 }}>
             <p className="flex items-center gap-2 tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>SPECIAL EXPERIENCES <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
-            <h2 className="font-serif leading-[1.12] mt-3" style={{ color: GREEN, fontSize: 38 }}>Moments That Stay With You <span className="italic" style={{ color: GOLD }}>Forever</span></h2>
+            <h2 className="font-serif leading-[1.12] mt-3" style={{ color: GREEN, fontSize: 38 }}>Moments That Stay With You&nbsp;<span className="italic" style={{ color: GOLD }}>Forever</span></h2>
             <p className="mt-4 text-sm leading-relaxed" style={{ color: BODY }}>Beyond the sights, we open doors to Varanasi&apos;s most cherished experiences — privately arranged and respectfully guided.</p>
             <Link href="/experience" className="inline-flex mt-5 font-semibold text-[15px] transition duration-300 hover:brightness-125" style={{ color: GREEN }}>Explore All Experiences <span aria-hidden="true">→</span></Link>
             <div className="mt-8" style={{ borderLeft: '2px solid #C9A24B', paddingLeft: 16 }}>
@@ -260,7 +261,7 @@ export default function PrivateLuxury() {
           </div>
           <div className="bg-[#FFF8EC] rounded-2xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition duration-300" style={{ color: INK }}>
             <p className="tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>BEGIN YOUR JOURNEY</p>
-            <h2 className="font-serif text-2xl sm:text-4xl leading-[1.1] mt-2" style={{ color: GREEN }}>Your Kashi <span className="italic" style={{ color: GOLD }}>Awaits.</span></h2>
+            <h2 className="font-serif text-2xl sm:text-4xl leading-[1.1] mt-2" style={{ color: GREEN }}>Your Kashi&nbsp;<span className="italic" style={{ color: GOLD }}>Awaits.</span></h2>
             <p className="mt-2 text-sm leading-relaxed" style={{ color: BODY }}>Tell us your dates and dreams — we will craft a private journey just for you.</p>
             <form
               action="/contact"

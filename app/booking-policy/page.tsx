@@ -29,6 +29,7 @@ export default function BookingPolicy() {
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/booking-hero-ganges-temple.jpg" alt="The Ganges at dawn with a temple silhouette on the far bank" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
+          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,236,0.55)' }} />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.75) 28%, rgba(255,248,236,0.35) 45%, rgba(255,248,236,0) 55%, rgba(255,248,236,0) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8EC, transparent)' }} />
         </div>
@@ -94,7 +95,8 @@ export default function BookingPolicy() {
               <h3 className="font-serif text-[24px]" style={{ color: GREEN }}>Cancellation &amp; Refunds</h3>
             </div>
             <p className="mt-4 text-[13.5px]" style={{ color: BODY }}>Please note our tiered policy below.</p>
-            <div className="grid grid-cols-3 gap-2 mt-4">
+            <style>{`@media (min-width: 640px) { .tiers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }`}</style>
+            <div className="tiers-grid gap-2 mt-4" style={{ display: 'grid', gridTemplateColumns: '1fr' }}>
               {tiers.map((t) => (
                 <div key={t.title} className="rounded-xl p-3 text-center" style={{ backgroundColor: t.bg }}>
                   <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white font-bold text-[15px]" style={{ color: t.markColor }} aria-hidden="true">{t.mark}</span>

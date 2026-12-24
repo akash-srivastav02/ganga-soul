@@ -44,10 +44,10 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
       <section className="max-w-7xl mx-auto px-4 pt-4">
         <div className="relative h-[480px] sm:h-[400px] rounded-2xl overflow-hidden">
           <Image src={heroImage[exp.slug] ?? exp.image} alt={exp.title} fill className="object-cover" priority />
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0.52) 55%, rgba(0,0,0,0.42))' }}></div>
           <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 text-white min-w-0">
             <p className="tracking-[0.18em] sm:tracking-[0.3em] text-xs sm:text-sm">{exp.n} — {exp.tag}</p>
-            <h1 className="text-4xl sm:text-5xl font-bold mt-3 leading-tight break-words">{exp.title}</h1>
+            <h1 className="text-4xl sm:text-5xl font-bold mt-3 leading-tight break-words">{exp.title.replace('on the Ganges', 'on the Ganges')}</h1>
             <p className="mt-2 text-base sm:text-lg italic max-w-2xl">{exp.desc}</p>
             <p className="mt-4 text-sm font-bold">{exp.best} • {exp.duration} • Varanasi</p>
           </div>

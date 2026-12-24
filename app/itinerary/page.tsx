@@ -61,11 +61,13 @@ export default function Journeys() {
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/journey-5day.jpg" alt="A journey along the Ganges in Varanasi at golden hour" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
+          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,236,0.55)' }} />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.75) 28%, rgba(255,248,236,0.35) 45%, rgba(255,248,236,0) 55%, rgba(255,248,236,0) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8EC, transparent)' }} />
         </div>
+        <style>{`@media (max-width: 639px){.journeys-hero{min-height:440px!important;padding-top:2rem!important;padding-bottom:2rem!important}}`}</style>
 
-        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-14 flex flex-col justify-center" style={{ minHeight: 560 }}>
+        <div className="journeys-hero relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-14 flex flex-col justify-center" style={{ minHeight: 560 }}>
           <p className="text-[14px]">
             <Link href="/" className="hover:underline" style={{ color: '#0B3D2E' }}>Home</Link>
             <span className="mx-2" style={{ color: '#7A6A58' }}>/</span>
@@ -143,7 +145,7 @@ export default function Journeys() {
               <article key={j.slug} className="group bg-white rounded-[24px] shadow-[0_14px_40px_rgba(107,15,26,0.10)] overflow-hidden hover:shadow-[0_22px_55px_rgba(107,15,26,0.17)] hover:-translate-y-1 transition duration-300 flex flex-col">
                 <div className="relative h-[210px] sm:h-[248px] overflow-hidden shrink-0">
                   <Link href={`/itinerary/${j.slug}`} className="block absolute inset-0" aria-label={`View ${j.title} ${j.title2}`}>
-                    <Image src={j.image} alt={`${j.title} ${j.title2}`} fill className="object-cover group-hover:scale-105 transition duration-700" />
+                    <Image src={j.image} alt={`${j.title} ${j.title2}`} fill className="object-cover group-hover:scale-105 transition duration-700" style={{ objectPosition: j.image.includes('sarnath') ? 'center 20%' : 'center center' }} />
                   </Link>
                   <span className="absolute top-4 left-4 inline-flex items-center gap-2 bg-[#FFF6E3]/95 text-[#6B0F1A] px-3.5 py-1.5 rounded-full text-[12px] font-bold tracking-[0.12em] pointer-events-none">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" strokeLinecap="round" /></svg>

@@ -61,6 +61,7 @@ export default function Places() {
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8E7' }}>
         <div className="absolute inset-0">
           <Image src="/images/places-header.jpg" alt="Varanasi ghats at sunset" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
+          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,231,0.55)' }} />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8E7 0%, rgba(255,248,231,0.75) 28%, rgba(255,248,231,0.35) 45%, rgba(255,248,231,0) 55%, rgba(255,248,231,0) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8E7, transparent)' }} />
         </div>
@@ -74,10 +75,10 @@ export default function Places() {
             <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: '#B98A2F' }}>EXPLORE VARANASI &amp; BEYOND <span className="h-px w-10" style={{ backgroundColor: '#C9A24B' }} /></p>
             <h1 className="font-serif mt-5" style={{ color: '#0B3D2E', fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>Places <span className="italic" style={{ color: '#C9A24B' }}>to Discover</span></h1>
             <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: '#5C4A38' }}>From the 84 ghats of the Ganga to sacred temples and ancient sites — handpicked places that hold the soul of Kashi and its timeless neighbours. Each one carries its story, what to expect, and the small etiquette that helps you arrive at ease.</p>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-sm font-medium" style={{ color: '#2B2118' }}>
+            <div className="mt-8 flex flex-wrap gap-x-4 gap-y-3 text-[13px] sm:text-sm font-medium" style={{ color: '#2B2118' }}>
               {[{ icon: paths.lotus, label: 'Curated Local Experiences' }, { icon: paths.compass, label: 'Authentic & Slow Travel' }, { icon: paths.heart, label: 'Soulful Journeys' }].map((chip, i) => (
-                <span key={chip.label} className={`flex items-center gap-2.5 ${i > 0 ? 'sm:border-l sm:border-[#E3CFA3] sm:pl-6' : ''}`}>
-                  <span className="w-9 h-9 rounded-full bg-[#FBEED3] flex items-center justify-center shrink-0" style={{ color: '#0B3D2E' }}><Icon d={chip.icon} className="w-5 h-5" /></span>{chip.label}
+                <span key={chip.label} className={`flex items-center gap-2 min-w-0 shrink ${i > 0 ? 'sm:border-l sm:border-[#E3CFA3] sm:pl-6' : ''}`}>
+                  <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FBEED3] flex items-center justify-center shrink-0" style={{ color: '#0B3D2E' }}><Icon d={chip.icon} className="w-4 h-4 sm:w-5 sm:h-5" /></span><span className="min-w-0 break-words">{chip.label}</span>
                 </span>
               ))}
             </div>

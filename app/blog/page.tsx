@@ -26,13 +26,14 @@ type Post = {
   date: string
   read: string
   href?: string
+  pos?: string
 }
 
 const posts: Post[] = [
-  { image: '/images/boat-ride.jpg', alt: 'A wooden boat on the Ganges at sunrise', category: 'GUIDES', title: 'A Sunrise Boat Ride: Seeing Varanasi Wake Up', summary: 'Glide past ghats and temples as lamps fade and the first light touches the water — a quiet, unhurried way to arrive.', date: '8 November 2024', read: '5 min read', href: '/experience/sunrise-boat-ride' },
+  { image: '/images/boat-ride.jpg', alt: 'A wooden boat on the Ganges at sunrise', category: 'GUIDES', title: 'A Sunrise Boat Ride: Seeing Varanasi Wake Up', summary: 'Glide past ghats and temples as lamps fade and the first light touches the water — a quiet, unhurried way to arrive.', date: '8 November 2024', read: '5 min read', href: '/experience/sunrise-boat-ride', pos: 'center 25%' },
   { image: '/images/kashi-vishwanath.jpg', alt: 'The golden spire of Kashi Vishwanath Temple', category: 'PLACES', title: "Kashi Vishwanath Temple: A First-Time Visitor's Guide", summary: 'Shiva as Vishwanath, Lord of the Universe — with clear guidance on dress, queues and darshan.', date: '28 October 2024', read: '7 min read', href: '/experience/kashi-vishwanath-temple' },
   { image: '/images/silk-weaving.jpg', alt: 'Hands weaving Banarasi silk on a loom', category: 'CULTURE & CRAFT', title: 'Woven Stories: Inside the World of Banarasi Silk Weavers', summary: 'How Banarasi silk is woven by hand, loom by loom, in the workshops of the old city.', date: '18 October 2024', read: '6 min read' },
-  { image: '/images/home-timeless.jpg', alt: 'The timeless ghats of Varanasi', category: 'TRAVEL TIPS', title: 'Best Time to Visit Varanasi: Month by Month', summary: 'When to come for cool mornings, clear skies and the festivals that fill the ghats.', date: '5 October 2024', read: '8 min read' },
+  { image: '/images/home-timeless.jpg', alt: 'The timeless ghats of Varanasi', category: 'TRAVEL TIPS', title: 'Best Time to Visit Varanasi: Month by Month', summary: 'When to come for cool mornings, clear skies and the festivals that fill the ghats.', date: '5 October 2024', read: '8 min read' },
   { image: '/images/exp-table.jpg', alt: 'A vegetarian home thali in Varanasi', category: 'FOOD & FLAVOURS', title: 'A Vegetarian Food Guide to Old Kashi', summary: 'In Varanasi, food is simple, sattvic and deeply seasonal — flavours, stories and rituals behind every plate.', date: '22 September 2024', read: '5 min read', href: '/experience/banarasi-food-experience' },
   { image: '/images/assi-ghat.jpg', alt: 'Steps down to the river at Assi Ghat', category: 'WELLNESS', title: 'Yoga on the Ghats: Morning Practice by the River', summary: 'Start the day in stillness — yoga and meditation on the ghats at dawn, as the city wakes and the river turns gold.', date: '10 September 2024', read: '4 min read', href: '/experience/yoga-meditation' },
   { image: '/images/sarnath.jpg', alt: 'The Dhamek Stupa at Sarnath', category: 'PLACES', title: 'Sarnath: Where the Buddha First Taught', summary: 'A quiet morning among stupas and deer park — the place where the Buddha gave his first sermon, ten kilometres from Varanasi.', date: '28 August 2024', read: '6 min read', href: '/places/sarnath-dhamek-stupa' },
@@ -46,7 +47,8 @@ export default function Blog() {
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/blog-hero-old-city.jpg" alt="The old city's lanes, alive at dusk in Varanasi" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.75) 28%, rgba(255,248,236,0.35) 45%, rgba(255,248,236,0) 55%, rgba(255,248,236,0) 100%)' }} />
+          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,236,0.55)' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.9) 30%, rgba(255,248,236,0.65) 50%, rgba(255,248,236,0.45) 70%, rgba(255,248,236,0.35) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8EC, transparent)' }} />
         </div>
         <div className="relative mx-auto px-3 sm:px-5 py-12 sm:py-14 flex flex-col justify-center" style={{ maxWidth: 1400, minHeight: 560 }}>
@@ -59,9 +61,9 @@ export default function Blog() {
             <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: GOLD_DARK }}>STORIES FROM KASHI <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
             <h1 className="font-serif mt-5" style={{ color: GREEN, fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>Travel <span className="italic" style={{ color: GOLD }}>Blog</span></h1>
             <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: BODY }}>Stories, rituals and travel notes from Kashi — what the aarti feels like from a boat, how to visit the temples with ease, and the small details that make a journey here stay with you.</p>
-            <div className="flex flex-wrap gap-3 mt-7">
-              <Link href="/itinerary" className="inline-flex min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Explore Journeys <span aria-hidden="true">→</span></Link>
-              <Link href="/experience/evening-ganga-aarti" className="inline-flex min-h-[48px] items-center gap-2 border transition duration-300 hover:bg-white px-6 py-3 rounded-full font-semibold text-[15px]" style={{ borderColor: 'rgba(11,61,46,0.4)', color: GREEN }}>Read the Featured Story</Link>
+            <div className="flex flex-col gap-3 mt-7 sm:flex-row sm:flex-wrap">
+              <Link href="/itinerary" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Explore Journeys <span aria-hidden="true">→</span></Link>
+              <Link href="/experience/evening-ganga-aarti" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 border transition duration-300 hover:bg-white px-6 py-3 rounded-full font-semibold text-[15px]" style={{ borderColor: 'rgba(11,61,46,0.4)', color: GREEN, backgroundColor: '#FFFDF7' }}>Read the Featured Story</Link>
             </div>
           </div>
         </div>
@@ -95,7 +97,7 @@ export default function Blog() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>LATEST FROM THE BLOG</p>
-            <h2 className="font-serif mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Stories from <span className="italic" style={{ color: GOLD }}>Kashi</span></h2>
+            <h2 className="font-serif mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Stories from&nbsp;<span className="italic" style={{ color: GOLD }}>Kashi</span></h2>
             <p className="mt-3 max-w-[560px] text-sm leading-relaxed" style={{ color: BODY }}>Short, practical notes from our guides and hosts — written after real mornings on the river and real evenings at the aarti, so you arrive knowing what to expect.</p>
           </div>
         </div>
@@ -104,7 +106,7 @@ export default function Blog() {
             const body = (
               <>
                 <div className="relative overflow-hidden" style={{ height: 200 }}>
-                  <Image src={p.image} alt={p.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" />
+                  <Image src={p.image} alt={p.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" style={{ objectPosition: p.pos || '50% 50%' }} />
                 </div>
                 <div className="p-5">
                   <p className="tracking-[0.2em] text-[11px] font-bold" style={{ color: GOLD_DARK }}>{p.category}</p>

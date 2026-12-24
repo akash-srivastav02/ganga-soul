@@ -100,8 +100,12 @@ export default function Navbar() {
           >
             Plan My Trip <span aria-hidden="true">→</span>
           </Link>
-          <button onClick={() => setOpen(!open)} className="md:hidden text-sm font-semibold min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center cursor-pointer" aria-label="Menu" aria-expanded={open}>
-            {open ? 'Close' : 'Menu'}
+          <button onClick={() => setOpen(!open)} className="md:hidden min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center cursor-pointer" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
+            {open ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-6 h-6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-6 h-6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            )}
           </button>
         </div>
       </nav>

@@ -17,6 +17,7 @@ export default function About() {
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8E7' }}>
         <div className="absolute inset-0">
           <Image src="/images/about-hero.jpg" alt="A boatman at sunrise on the Ganges in Varanasi" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
+          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,231,0.55)' }} />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8E7 0%, rgba(255,248,231,0.75) 28%, rgba(255,248,231,0.35) 45%, rgba(255,248,231,0) 55%, rgba(255,248,231,0) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8E7, transparent)' }} />
         </div>
@@ -67,7 +68,7 @@ export default function About() {
       <section className="bg-[#FDF1DC]/70 border-y border-[#F0DFC2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-12 md:py-14">
           <p className="flex items-center justify-center gap-2 sm:gap-3 tracking-[0.16em] sm:tracking-[0.32em] text-[11px] font-bold text-[#B45A12] text-center"><span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" />WHY TRAVEL WITH SOUL OF KASHI<span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" /></p>
-          <h2 className="font-serif text-[28px] leading-tight sm:text-3xl md:text-4xl text-center mt-3 text-[#3A2418]">Travel the way Varanasi <span className="italic text-[#E67E22]">deserves</span> to be travelled.</h2>
+          <h2 className="font-serif text-[28px] leading-tight sm:text-3xl md:text-4xl text-center mt-3 text-[#3A2418]">Travel the way Varanasi <span className="italic text-[#E67E22]">deserves</span>.</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-9">
             {aboutValues.map((c) => (
               <Link key={c.slug} href={`/about/${c.slug}`} className="relative bg-white border border-[#EFE0C6] p-5 sm:p-6 pt-7 rounded-2xl shadow-sm text-center min-w-0 hover:shadow-xl hover:-translate-y-1 transition block group">

@@ -124,7 +124,7 @@ export default function Home() {
           Varanasi is not a place you simply visit. It is a place you carry within you — in quiet moments, in prayer, in wonder.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mt-8 sm:mt-10 min-w-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-start gap-5 sm:gap-6 mt-8 sm:mt-10 min-w-0">
           {feelings.map((c) => (
             <Link key={c.slug} href={`/feelings/${c.slug}`} className="group block bg-white rounded-[20px] shadow-[0_10px_35px_rgba(107,15,26,0.08)] overflow-hidden hover:shadow-[0_18px_45px_rgba(107,15,26,0.16)] hover:-translate-y-1 transition duration-300">
               <div className="relative h-[168px] overflow-hidden">
@@ -135,7 +135,7 @@ export default function Home() {
                   {feelingIcons[c.slug]}
                 </span>
                 <h3 className="font-serif text-[24px] text-[#4A0E16] pt-10">{c.title}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#6B554B] min-h-[63px]">{c.desc}</p>
+                <p className="mt-2 text-[14px] leading-relaxed text-[#6B554B]">{c.desc}</p>
                 <span className="mt-3 flex justify-end text-[#C96A24] group-hover:translate-x-1 transition" aria-hidden="true">→</span>
               </div>
             </Link>
@@ -161,16 +161,16 @@ export default function Home() {
             {packages.map((p) => (
               <Link key={p.href} href={p.href} className="group block bg-white rounded-[20px] shadow-[0_10px_35px_rgba(107,15,26,0.08)] overflow-hidden hover:shadow-[0_18px_45px_rgba(107,15,26,0.16)] hover:-translate-y-1 transition duration-300">
                 <div className="relative h-[205px] overflow-hidden">
-                  <Image src={p.img} alt={p.title} fill className="object-cover group-hover:scale-105 transition duration-700" />
+                  <Image src={p.img} alt={p.title} fill className="object-cover group-hover:scale-105 transition duration-700" style={{ objectPosition: p.img === '/images/sarnath.jpg' ? 'center 20%' : 'center' }} />
                   <span className="absolute top-4 left-4 bg-[#FFF3D9]/95 text-[#6B0F1A] px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-[0.18em]">{p.days}</span>
                   <span className="absolute top-4 right-4 bg-[#6B0F1A]/95 text-white px-3.5 py-1.5 rounded-full text-[12px] font-bold">From {p.price}</span>
                 </div>
                 <div className="p-5 sm:p-6 min-w-0">
                   <h3 className="font-serif text-[22px] sm:text-[24px] leading-snug text-[#4A0E16] break-words">{p.title}</h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-[#6B554B] min-h-[63px]">{p.desc}</p>
-                  <div className="flex items-center justify-between gap-3 mt-4">
-                    <div className="flex gap-2 flex-wrap" style={{ minHeight: 56 }}>
-                      {p.tags.map((t) => <span key={t} className="bg-[#FFF1DA] text-[#7A4A22] px-3 py-1.5 rounded-full text-[12px]">{t}</span>)}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mt-4">
+                    <div className="flex gap-1.5 sm:gap-2 flex-wrap min-w-0" style={{ minHeight: 56 }}>
+                      {p.tags.map((t) => <span key={t} className="bg-[#FFF1DA] text-[#7A4A22] px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] sm:text-[12px] whitespace-nowrap">{t}</span>)}
                     </div>
                     <span className="shrink-0 w-9 h-9 rounded-full border border-[#E8C9A8] text-[#C96A24] flex items-center justify-center group-hover:bg-[#E8762D] group-hover:text-white transition" aria-hidden="true">↗</span>
                   </div>

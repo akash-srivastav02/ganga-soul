@@ -27,11 +27,12 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
 
       <section className="max-w-7xl mx-auto px-4 pt-4">
         <div className="relative h-[520px] sm:h-[440px] rounded-2xl overflow-hidden">
-          <Image src={journey.image} alt={`${journey.title} ${journey.title2}`} fill className="object-cover" priority />
+          <Image src={journey.image} alt={`${journey.title} ${journey.title2}`} fill className="object-cover" priority style={{ objectPosition: journey.slug === 'kashi-sarnath' ? 'center 20%' : journey.slug === 'kashi-spiritual' ? 'center 70%' : 'center' }} />
           <div className="absolute inset-0 bg-black/45"></div>
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.15) 55%, transparent)' }} />
           <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 text-white max-w-3xl min-w-0">
             <span className="inline-block border border-white/60 px-3 py-1 rounded-full text-[11px] sm:text-xs tracking-widest uppercase">{journey.tag}</span>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3 leading-tight break-words">{journey.title} <span className="italic text-[#E67E22]">{journey.title2}</span></h1>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3 leading-tight break-words">{journey.title}&nbsp;<span className="italic text-[#E67E22]">{journey.title2}</span></h1>
             <p className="mt-2 text-base sm:text-lg italic">{journey.feeling}</p>
             <p className="mt-2 text-sm sm:text-base text-gray-100">{journey.desc}</p>
             <div className="flex gap-3 flex-wrap mt-4 text-sm">

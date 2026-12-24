@@ -25,6 +25,7 @@ type Item = {
   video?: boolean
   duration?: string
   href?: string
+  pos?: string
 }
 
 const items: Item[] = [
@@ -41,7 +42,7 @@ const items: Item[] = [
   { image: '/images/about-priests.jpg', alt: 'Priests preparing for the evening aarti', tag: 'FILM', category: 'Aarti', title: 'Evening Aarti at Dashashwamedh', place: 'Watch the film — 3:40', video: true, duration: '3:40', href: '/experience/evening-ganga-aarti' },
   { image: '/images/kedar-ghat.jpg', alt: 'Kedar Ghat in the southern ghats', tag: 'GHATS', category: 'Ghats', title: 'Kedar Ghat', place: 'Southern Ghats, Varanasi' },
   { image: '/images/vt-bhu-temple.jpg', alt: 'Vishwanath Temple on the BHU campus', tag: 'TEMPLES', category: 'Temples', title: 'Vishwanath Temple, BHU', place: 'BHU Campus, Varanasi' },
-  { image: '/images/alamgir-mosque.jpg', alt: 'Alamgir Mosque above Panchganga Ghat', tag: 'HERITAGE', category: 'Other', title: 'Alamgir Mosque', place: 'Panchganga Ghat, Varanasi' },
+  { image: '/images/alamgir-mosque.jpg', alt: 'Alamgir Mosque above Panchganga Ghat', tag: 'HERITAGE', category: 'Other', title: 'Alamgir Mosque', place: 'Panchganga Ghat, Varanasi', pos: 'center 30%' },
   { image: '/images/contact-river.jpg', alt: 'Diyas floating on the Ganges at dusk', tag: 'BOAT RIDES', category: 'Boat Rides', title: 'Diyas on the Ganges', place: 'Dashashwamedh Ghat, Varanasi' },
 ]
 
@@ -54,7 +55,8 @@ export default function Gallery() {
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/gallery-hero-ghats-dawn.jpg" alt="The ghats of Varanasi at dawn, boats on the Ganges in golden light" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.75) 28%, rgba(255,248,236,0.35) 45%, rgba(255,248,236,0) 55%, rgba(255,248,236,0) 100%)' }} />
+          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,236,0.55)' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.9) 30%, rgba(255,248,236,0.65) 50%, rgba(255,248,236,0.45) 70%, rgba(255,248,236,0.35) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8EC, transparent)' }} />
         </div>
         <div className="relative mx-auto px-3 sm:px-5 py-12 sm:py-14 flex flex-col justify-center" style={{ maxWidth: 1400, minHeight: 560 }}>
@@ -67,9 +69,9 @@ export default function Gallery() {
             <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: GOLD_DARK }}>MOMENTS FROM KASHI <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
             <h1 className="font-serif mt-5" style={{ color: GREEN, fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>Gallery &amp; <br /><span className="italic" style={{ color: GOLD }}>Travel Videos</span></h1>
             <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: BODY }}>Moments from the ghats, temples and timeless lanes of Kashi — captured in light, prayer and stillness.</p>
-            <div className="flex flex-wrap gap-3 mt-7">
-              <Link href="/experience/sunrise-boat-ride" className="inline-flex min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Watch Our Film <span className="text-white/80 text-[13px]">2:14 min</span></Link>
-              <Link href="/itinerary" className="inline-flex min-h-[48px] items-center gap-2 border transition duration-300 hover:bg-white px-6 py-3 rounded-full font-semibold text-[15px]" style={{ borderColor: 'rgba(11,61,46,0.4)', color: GREEN }}>Explore Journeys <span aria-hidden="true">→</span></Link>
+            <div className="flex flex-col gap-3 mt-7 sm:flex-row sm:flex-wrap">
+              <Link href="/experience/sunrise-boat-ride" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Watch Our Film <span className="text-white/80 text-[13px]">2:14 min</span></Link>
+              <Link href="/itinerary" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 border transition duration-300 hover:bg-white px-6 py-3 rounded-full font-semibold text-[15px]" style={{ borderColor: 'rgba(11,61,46,0.4)', color: GREEN, backgroundColor: '#FFFDF7' }}>Explore Journeys <span aria-hidden="true">→</span></Link>
             </div>
             <div className="flex flex-wrap gap-x-6 mt-8 pt-6 border-t text-[12.5px]" style={{ rowGap: 12, borderColor: 'rgba(11,61,46,0.1)', color: BODY }}>
               <p><span className="font-bold" style={{ color: GREEN }}>15 Moments</span><br />Photos &amp; films from Kashi</p>
@@ -89,7 +91,7 @@ export default function Gallery() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>— CAPTURED IN KASHI —</p>
-            <h2 className="font-serif mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Every frame tells a <span className="italic" style={{ color: GOLD }}>story</span></h2>
+            <h2 className="font-serif mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Every frame tells a&nbsp;<span className="italic" style={{ color: GOLD }}>story</span></h2>
           </div>
           <p className="text-sm" style={{ color: MUTED }}>From sacred mornings to flame-lit evenings, every frame tells a story of devotion, heritage and quiet wonder.</p>
         </div>
@@ -103,7 +105,7 @@ export default function Gallery() {
           {shown.map((item) => {
             const inner = (
               <>
-                <Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" />
+                <Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" style={{ objectPosition: item.pos || '50% 50%' }} />
                 <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.15) 55%, transparent)' }} />
                 <span className="absolute text-[11px] font-bold tracking-[0.14em]" style={{ backgroundColor: 'rgba(255,255,255,0.95)', color: GREEN, top: 12, left: 12, padding: '6px 12px', borderRadius: 999 }}>{item.tag}</span>
                 {item.video && (

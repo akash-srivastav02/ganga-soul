@@ -7,7 +7,7 @@ export const metadata = {
   description: 'Six spiritual experiences in Varanasi — sunrise boat ride, evening Ganga Aarti, Kashi Vishwanath Temple, yoga & meditation, old city walking tour and Banarasi food.'
 }
 
-const extra: Record<string, { subtitle: string; navLabel: string; navSub: string; thumb: string; inset: string; insetAlt: string; caption: string; linkLabel: string; icons: string[]; photo?: string }> = {
+const extra: Record<string, { subtitle: string; navLabel: string; navSub: string; thumb: string; inset: string; insetAlt: string; caption: string; linkLabel: string; icons: string[]; photo?: string; pos?: string }> = {
   'sunrise-boat-ride': {
     subtitle: 'Dawn & dusk journeys',
     navLabel: 'Sunrise Boat',

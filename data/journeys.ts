@@ -40,7 +40,7 @@ export const journeys: Journey[] = [
   {
     slug: 'kashi-discovery',
     id: 'kashi-discovery',
-    days: '2 DAYS',
+    days: '2 Days · 1 Night',
     daysCount: 2,
     tag: 'TOUR PACKAGE • STARTING PRICE',
     title: 'Kashi Discovery',
@@ -50,21 +50,21 @@ export const journeys: Journey[] = [
     desc: 'The essentials only, in 2 days: one sunrise boat ride, Kashi Vishwanath, the old city, one evening aarti and Banarasi food. No Sarnath, no yoga, no silk workshop.',
     image: '/images/hero-varanasi.jpg',
     cats: ['varanasi'],
-    popular: true,
+    popular: false,
     story: [
       { time: 'Morning', text: 'One sunrise boat ride past the ghats, from Assi to Manikarnika — the only boat ride on this trip, first thing on Day 2.' },
       { time: 'Afternoon', text: 'Kashi Vishwanath darshan and a short old-city walk — temples and lanes only, no Sarnath, no yoga, no silk workshop.' },
       { time: 'Evening', text: 'Dashashwamedh Ganga Aarti from a boat on your first evening — the trip\'s single aarti.' },
     ],
     highlights: ['Essentials only', '1 sunrise boat ride', '1 evening aarti', 'No Sarnath'],
-    stay: '1 Night Stay',
+    stay: '1 Night',
     group: 'Small Group',
     place: 'Varanasi',
     price: '$149 / person',
     price2: '2 Days - Starting price',
-    tiers: 'Standard, Premium and Luxury tiers available - ask us for your dates.',
+    tiers: 'Standard and Premium tiers available - ask us for your dates.',
     overview:
-      'Kashi Discovery is the shortest way to see Kashi, and it covers only the essentials: the sunrise boat ride on the Ganges, Kashi Vishwanath Temple, the old city lanes, the evening Ganga Aarti at Dashashwamedh Ghat, and Banarasi food. Two days is enough for the river, the temple and the aarti — it is not enough for Sarnath, for yoga, or for a silk workshop, and this package does not pretend otherwise.\n\nDay 1 is arrival, the old city and the evening aarti. Day 2 is the sunrise boat ride, Kashi Vishwanath Temple and a Banarasi food walk before departure. Hotel, airport pickup and drop, private AC car, English guide, one sunrise boat ride, one evening aarti, meals and personal assistance are included as per the tier you choose.',
+      'Kashi Discovery is our shortest trip, and it is deliberately small: two days built around the river, the temple and the aarti, with Banarasi food woven through both. It does not try to be everything — Sarnath, yoga and the silk loom are left for the longer journeys, and this package is honest about that. What it does, it does unhurried: one sunrise on the water, one evening of lamps, and the old city on foot in between.\n\nDay 1 is arrival, the old city and the evening aarti. Day 2 is the sunrise boat ride, Kashi Vishwanath Temple and a Banarasi food walk before departure. Hotel, airport pickup and drop, private AC car, English guide, one sunrise boat ride, one evening aarti, meals and personal assistance are included as per the tier you choose.',
     whoFor: [
       'Travellers with only a weekend in Varanasi who want the essentials and nothing rushed',
       'First-time visitors on a short stop between Delhi, Agra or Kolkata',
@@ -123,7 +123,7 @@ export const journeys: Journey[] = [
   {
     slug: 'kashi-spiritual',
     id: 'kashi-spiritual',
-    days: '3 DAYS',
+    days: '3 Days · 2 Nights',
     daysCount: 3,
     tag: 'SPIRITUAL EXPERIENCE • STARTING PRICE',
     title: 'Kashi Spiritual',
@@ -140,7 +140,7 @@ export const journeys: Journey[] = [
       { time: 'Evening', text: 'Dashashwamedh aarti on Day 1, and the quieter Assi Ghat aarti on Day 2 — two different aartis, two different moods.' },
     ],
     highlights: ['Adds Sarnath', '2 different aartis', 'Standard $179 / Premium $279 / Luxury $449'],
-    stay: '2 Nights Stay',
+    stay: '2 Nights',
     group: 'Small Group',
     place: 'Varanasi',
     price: '$179 / person',
@@ -219,7 +219,7 @@ export const journeys: Journey[] = [
   {
     slug: 'sacred-kashi',
     id: 'sacred-kashi',
-    days: '4 DAYS',
+    days: '4 Days · 3 Nights',
     daysCount: 4,
     tag: 'TOUR PACKAGE • STARTING PRICE',
     title: 'Sacred Kashi',
@@ -236,12 +236,12 @@ export const journeys: Journey[] = [
       { time: 'Evening', text: 'Three aartis in four days — Dashashwamedh, Assi, and a final evening by the river.' },
     ],
     highlights: ['Adds yoga at dawn', 'Full temple day', 'Silk-weaving workshop', '3 aartis'],
-    stay: '3 Nights Stay',
+    stay: '3 Nights',
     group: 'Small Group',
     place: 'Varanasi',
     price: '$229 / person',
     price2: '4 Days - Starting price',
-    tiers: 'Standard, Premium and Luxury tiers available - ask us for your dates.',
+    tiers: 'Standard and Premium tiers available - ask us for your dates.',
     overview:
       'Sacred Kashi is the 3-day Spiritual journey with a fourth day used for depth, not repetition. The new layers are yoga and meditation at dawn on Assi Ghat, a full temple day — Sankat Mochan, Durga, Annapurna and Vishalakshi — and a silk-weaving workshop where you watch a Banarasi sari grow thread by thread. Sarnath is still there, on the last morning, before the food walk and departure.\n\nDay 1 is arrival, the old city and the Dashashwamedh aarti. Day 2 is the sunrise boat ride, Kashi Vishwanath Temple and the Assi Ghat aarti. Day 3 is yoga at dawn, the temple day and the silk workshop. Day 4 is Sarnath in the morning, Banarasi food in the afternoon and departure. Hotel, airport pickup and drop, private AC car, English guide, sunrise boat ride, Ganga Aarti, meals and personal assistance are included as per the tier you choose.',
     whoFor: [
@@ -329,7 +329,7 @@ export const journeys: Journey[] = [
   {
     slug: 'kashi-sarnath',
     id: 'kashi-sarnath',
-    days: '5 DAYS',
+    days: '5 Days · 4 Nights',
     daysCount: 5,
     tag: 'TOUR PACKAGE • STARTING PRICE',
     title: 'Kashi & Sarnath',
@@ -346,12 +346,12 @@ export const journeys: Journey[] = [
       { time: 'Evening', text: 'A slow day by the ghats with no new sights — time to sit, reflect and return to the river.' },
     ],
     highlights: ['Full Sarnath day', 'Yoga on 2 mornings', 'Slow ghat day', 'Silk workshop included'],
-    stay: '4 Nights Stay',
+    stay: '4 Nights',
     group: 'Small Group',
     place: 'Varanasi',
     price: '$299 / person',
     price2: '5 Days - Starting price',
-    tiers: 'Standard, Premium and Luxury tiers available - ask us for your dates.',
+    tiers: 'Standard and Premium tiers available - ask us for your dates.',
     overview:
       'Kashi & Sarnath is the 4-day Sacred Kashi with the fifth day used for one thing: Sarnath, properly. Where the 3-day and 4-day trips give Sarnath an afternoon or a morning, this one gives it a full day — Dhamek Stupa, Chaukhandi Stupa, monastery ruins, the museum and Wat Thai, with quiet gardens and time for meditation. The extra day also buys a slow day by the ghats, with no new sights and no hurry.\n\nDay 1 is arrival, the old city and the Dashashwamedh aarti. Day 2 is the sunrise boat ride and Kashi Vishwanath. Day 3 is yoga at dawn, the temple day and the silk workshop. Day 4 is the full Sarnath day. Day 5 is a slow ghat morning, the Banarasi food walk and departure. Hotel, airport pickup and drop, private AC car, English guide, sunrise boat ride, Ganga Aarti, meals and personal assistance are included as per the tier you choose.',
     whoFor: [
@@ -453,7 +453,7 @@ export const journeys: Journey[] = [
   {
     slug: 'complete-spiritual-journey',
     id: 'complete-spiritual-journey',
-    days: '7 DAYS',
+    days: '7 Days · 6 Nights',
     daysCount: 7,
     tag: 'TOUR PACKAGE • STARTING PRICE',
     title: 'Complete Spiritual',
@@ -461,7 +461,7 @@ export const journeys: Journey[] = [
     fullTitle: 'Complete Spiritual Journey - 7 Days',
     feeling: 'A full week: two sunrise boat rides, yoga on three mornings, and a day for food alone.',
     desc: 'Everything above, plus a second sunrise boat ride, yoga on 3 mornings, a dedicated Banarasi food day, a full old-city deep walk and a rest half-day. The complete, unhurried journey.',
-    image: '/images/hero-varanasi.jpg',
+    image: '/images/preview-day2.jpg',
     cats: ['varanasi'],
     popular: false,
     story: [
@@ -470,12 +470,12 @@ export const journeys: Journey[] = [
       { time: 'Evening', text: 'Aarti on five evenings, ending with a farewell aarti and lamps on the river.' },
     ],
     highlights: ['2 sunrise boat rides', 'Yoga on 3 mornings', 'Dedicated food day', 'Rest half-day', '5 aartis'],
-    stay: '6 Nights Stay',
+    stay: '6 Nights',
     group: 'Small Group',
     place: 'Varanasi',
     price: '$449 / person',
     price2: '7 Days - Starting price',
-    tiers: 'Standard, Premium and Luxury tiers available - ask us for your dates.',
+    tiers: 'Standard and Premium tiers available - ask us for your dates.',
     overview:
       'Complete Spiritual Journey is the full week — the 5-day Kashi & Sarnath with two more days used for depth, not for new cities. The new layers are a second sunrise boat ride on the last morning, yoga on three mornings instead of two, a dedicated Banarasi food day, a full old-city deep walk through bazaars and heritage houses, and a rest half-day with nothing scheduled. It is the only package with all of these together, and the only one that ends with a farewell aarti.\n\nDay 1 is arrival, the old city and the Dashashwamedh aarti. Day 2 is the sunrise boat ride and Kashi Vishwanath. Day 3 is yoga at dawn, the temple day and the silk workshop. Day 4 is the full Sarnath day. Day 5 is the dedicated food day. Day 6 is the old-city deep walk and a rest half-day. Day 7 is a second sunrise boat ride, a farewell aarti and departure. Hotel, airport pickup and drop, private AC car, English guide, sunrise boat rides, Ganga Aarti, meals and personal assistance are included as per the tier you choose.',
     whoFor: [

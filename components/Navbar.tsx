@@ -67,18 +67,19 @@ export default function Navbar() {
 
         <div className="hidden md:flex gap-7 text-[15px]">
           {links.map((l) => {
-            const active = pathname === l.href
+            const active = l.href === '/' ? pathname === '/' : pathname === l.href || pathname.startsWith(l.href + '/')
             return (
               <Link
                 key={l.href}
                 href={l.href}
+                aria-current={active ? 'page' : undefined}
                 className={
                   isHome
                     ? active
-                      ? 'font-semibold text-white border-b-2 border-[#E8762D] pb-1'
+                      ? 'font-semibold text-white border-b-2 border-[#C9A24B] pb-1'
                       : 'text-white/90 hover:text-white transition'
                     : active
-                      ? 'font-semibold text-[#6B0F1A] border-b-2 border-[#E8762D] pb-1'
+                      ? 'font-semibold text-[#6B0F1A] border-b-2 border-[#C9A24B] pb-1'
                       : 'text-[#3A241C] hover:text-[#6B0F1A] transition'
                 }
               >
@@ -97,7 +98,7 @@ export default function Navbar() {
                 : 'hidden md:inline-flex items-center gap-2 bg-[#0B3D2E] hover:brightness-110 transition text-white min-h-[48px] px-6 rounded-full font-semibold text-sm shadow-lg'
             }
           >
-            {isJourneys ? 'Plan My Journey' : 'Plan My Trip'} <span aria-hidden="true">→</span>
+            Plan My Trip <span aria-hidden="true">→</span>
           </Link>
           <button onClick={() => setOpen(!open)} className="md:hidden text-sm font-semibold min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center cursor-pointer" aria-label="Menu" aria-expanded={open}>
             {open ? 'Close' : 'Menu'}
@@ -107,11 +108,14 @@ export default function Navbar() {
 
       {open && (
         <div className="md:hidden bg-[#FFF8EC] text-[#2A1410] border-t border-[#e8dcc8] px-4 sm:px-6 py-3 shadow-xl max-w-full">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="flex items-center min-h-[48px] py-2 font-semibold text-[#6B0F1A]">
-              {l.label}
-            </Link>
-          ))}
+          {links.map((l) => {
+            const active = l.href === '/' ? pathname === '/' : pathname === l.href || pathname.startsWith(l.href + '/')
+            return (
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={active ? 'page' : undefined} className="flex items-center min-h-[48px] py-2 font-semibold" style={{ color: active ? '#0B3D2E' : '#6B0F1A', borderLeft: active ? '4px solid #C9A24B' : '4px solid transparent', paddingLeft: 12 }}>
+                {l.label}
+              </Link>
+            )
+          })}
           <Link href="/contact" onClick={() => setOpen(false)} className="flex items-center justify-center min-h-[48px] mt-2 bg-[#0B3D2E] text-white text-center px-5 py-3 rounded-full font-semibold">
             Plan My Trip →
           </Link>

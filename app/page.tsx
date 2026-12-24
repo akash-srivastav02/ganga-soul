@@ -33,23 +33,12 @@ const feelingIcons: Record<string, React.ReactNode> = {
   ),
 }
 
-function Lotus({ className = 'w-16 h-10' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 64 40" fill="none" stroke="currentColor" strokeWidth="1.4" className={className} aria-hidden="true">
-      <path d="M32 4c3 6 3 12 0 18-3-6-3-12 0-18Z" />
-      <path d="M18 10c5 3 8 8 9 14-6-1-10-5-12-11M46 10c-5 3-8 8-9 14 6-1 10-5 12-11" />
-      <path d="M6 22c7 7 16 10 26 10s19-3 26-10c-8 1-14 0-20-3M6 22c8 1 14 0 20-3" />
-      <path d="M14 36c6 2 12 3 18 3s12-1 18-3" strokeLinecap="round" />
-    </svg>
-  )
-}
-
 const packages = [
-  { days: '2 DAYS', href: '/itinerary/kashi-discovery', title: 'Kashi Discovery', desc: 'The essentials of Kashi in two days — sunrise boat, Kashi Vishwanath and the evening aarti.', img: '/images/journey-2day.jpg', price: '$149 / person', tags: ['Sunrise Boat Ride', 'Ganga Aarti'] },
-  { days: '3 DAYS / 2 NIGHTS', href: '/itinerary/kashi-spiritual', title: 'Kashi Spiritual Experience', desc: 'Our signature spiritual journey — river, temples, old city and Sarnath.', img: '/images/ganga-aarti.jpg', price: '$179 / person', tags: ['Sunrise Boat Ride', 'Sarnath', 'Ganga Aarti'] },
-  { days: '4 DAYS', href: '/itinerary/sacred-kashi', title: 'Sacred Kashi', desc: 'Four days to go deeper — more temples, more river time, more of the old city.', img: '/images/journey-3day.jpg', price: '$229 / person', tags: ['Sarnath', 'Temple Walk'] },
-  { days: '5 DAYS', href: '/itinerary/kashi-sarnath', title: 'Kashi & Sarnath', desc: 'Kashi and Sarnath together — the Buddha’s first sermon and the sacred city.', img: '/images/sarnath.jpg', price: '$299 / person', tags: ['Sarnath', 'Yoga & Meditation'] },
-  { days: '7 DAYS', href: '/itinerary/complete-spiritual-journey', title: 'Complete Spiritual Journey', desc: 'The complete spiritual journey — a full week in Kashi and Sarnath.', img: '/images/hero-varanasi.jpg', price: '$449 / person', tags: ['Sunrise Boat Ride', 'Old City Walk', 'Banarasi Food'] },
+  { days: '2 Days · 1 Night', href: '/itinerary/kashi-discovery', title: 'Kashi Discovery', desc: 'The essentials of Kashi in two days — sunrise boat, Kashi Vishwanath and the evening aarti.', img: '/images/journey-2day.jpg', price: '$149 / person', tags: ['Sunrise Boat Ride', 'Ganga Aarti'] },
+  { days: '3 Days · 2 Nights', href: '/itinerary/kashi-spiritual', title: 'Kashi Spiritual Experience', desc: 'Our signature spiritual journey — river, temples, old city and Sarnath.', img: '/images/ganga-aarti.jpg', price: '$179 / person', tags: ['Sunrise Boat Ride', 'Sarnath', 'Ganga Aarti'] },
+  { days: '4 Days · 3 Nights', href: '/itinerary/sacred-kashi', title: 'Sacred Kashi', desc: 'Four days to go deeper — more temples, more river time, more of the old city.', img: '/images/journey-3day.jpg', price: '$229 / person', tags: ['Sarnath', 'Temple Walk'] },
+  { days: '5 Days · 4 Nights', href: '/itinerary/kashi-sarnath', title: 'Kashi & Sarnath', desc: 'Kashi and Sarnath together — the Buddha’s first sermon and the sacred city.', img: '/images/sarnath.jpg', price: '$299 / person', tags: ['Sarnath', 'Yoga & Meditation'] },
+  { days: '7 Days · 6 Nights', href: '/itinerary/complete-spiritual-journey', title: 'Complete Spiritual Journey', desc: 'The complete spiritual journey — a full week in Kashi and Sarnath.', img: '/images/preview-day2.jpg', price: '$449 / person', tags: ['Sunrise Boat Ride', 'Old City Walk', 'Banarasi Food'] },
 ]
 
 export default function Home() {
@@ -78,9 +67,9 @@ export default function Home() {
             <Link href="/itinerary" className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-3 bg-[#C9A24B] hover:brightness-110 transition px-6 sm:px-7 py-3.5 rounded-full font-semibold text-[15px] text-[#0B3D2E] shadow-lg shadow-black/25 text-center">
               Explore Journeys <span aria-hidden="true">→</span>
             </Link>
-            <a href="https://www.youtube.com/watch?v=103tGZgSrg8" target="_blank" rel="noopener noreferrer" className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-3 border border-white/80 hover:bg-white/10 transition px-6 sm:px-7 py-3.5 rounded-full font-semibold text-[15px] backdrop-blur-sm text-center">
-              Watch the Film
-            </a>
+            <Link href="/gallery" className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-3 border border-white/80 hover:bg-white/10 transition px-6 sm:px-7 py-3.5 rounded-full font-semibold text-[15px] backdrop-blur-sm text-center">
+              Watch Our Films
+            </Link>
           </div>
 
           <div className="mt-auto pt-10 sm:pt-14 flex flex-col items-stretch gap-6 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-8 max-w-full min-w-0">
@@ -109,7 +98,7 @@ export default function Home() {
               <span>
                 <span className="block text-[13px] text-white/85">Next Aarti at</span>
                 <span className="block font-serif text-[16px] sm:text-[17px] leading-tight break-words">Dashashwamedh Ghat</span>
-                <span className="block text-[12px] text-white/80 mt-0.5">Sunset • 6:42 PM</span>
+                <span className="block text-[12px] text-white/80 mt-0.5">7:00 PM</span>
               </span>
               <span className="text-[#F2A65A] group-hover:translate-x-1 transition" aria-hidden="true">→</span>
             </Link>
@@ -129,11 +118,11 @@ export default function Home() {
             <p className="flex flex-wrap items-center gap-2 sm:gap-3 tracking-[0.25em] sm:tracking-[0.35em] text-[11px] font-semibold text-[#C96A24]"><span className="h-px w-5 sm:w-7 bg-[#C96A24]" /> THE FEELING <span className="h-px w-5 sm:w-7 bg-[#C96A24]" /></p>
             <h2 className="font-serif text-[34px] sm:text-[40px] md:text-[52px] leading-[1.08] mt-3 text-[#4A0E16] break-words">What you will <span className="italic text-[#E8762D]">feel</span></h2>
           </div>
-          <p className="max-w-[340px] text-[15px] leading-relaxed text-[#5C463C]">
-            Varanasi is not a place you simply visit. It is a place you carry within you — in quiet moments, in prayer, in wonder.
-          </p>
-          <Link href="/experience" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#6B0F1A] text-[15px] hover:text-[#E8762D] transition">View All Experiences <span aria-hidden="true">→</span></Link>
+          <Link href="/experience" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#6B0F1A] text-[15px] hover:text-[#E8762D] transition shrink-0">View All Experiences <span aria-hidden="true">→</span></Link>
         </div>
+        <p className="max-w-[640px] text-[15px] leading-relaxed text-[#5C463C] mt-4">
+          Varanasi is not a place you simply visit. It is a place you carry within you — in quiet moments, in prayer, in wonder.
+        </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mt-8 sm:mt-10 min-w-0">
           {feelings.map((c) => (
@@ -162,11 +151,11 @@ export default function Home() {
               <p className="flex flex-wrap items-center gap-2 sm:gap-3 tracking-[0.25em] sm:tracking-[0.35em] text-[11px] font-semibold text-[#C96A24]">TOUR PACKAGES <span className="h-px w-5 sm:w-7 bg-[#C96A24]" /></p>
               <h2 className="font-serif text-[32px] sm:text-[38px] md:text-[48px] leading-[1.1] mt-3 text-[#4A0E16] break-words">Choose your <span className="text-[#E8762D]">spiritual journey</span></h2>
             </div>
-            <p className="max-w-[360px] text-[15px] leading-relaxed text-[#5C463C]">
-              Five priced packages, from two days to a full week — each one built around the sunrise boat ride, Kashi Vishwanath, the evening Ganga Aarti and Sarnath.
-            </p>
-            <Link href="/itinerary" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#6B0F1A] text-[15px] hover:text-[#E8762D] transition">View All Journeys <span aria-hidden="true">→</span></Link>
+            <Link href="/itinerary" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#6B0F1A] text-[15px] hover:text-[#E8762D] transition shrink-0">View All Journeys <span aria-hidden="true">→</span></Link>
           </div>
+          <p className="max-w-[640px] text-[15px] leading-relaxed text-[#5C463C] mt-4">
+            Five priced packages, from two days to a full week — each one built around the sunrise boat ride, Kashi Vishwanath, the evening Ganga Aarti and Sarnath.
+          </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-8 sm:mt-10 min-w-0">
             {packages.map((p) => (
@@ -180,7 +169,7 @@ export default function Home() {
                   <h3 className="font-serif text-[22px] sm:text-[24px] leading-snug text-[#4A0E16] break-words">{p.title}</h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-[#6B554B] min-h-[63px]">{p.desc}</p>
                   <div className="flex items-center justify-between gap-3 mt-4">
-                    <div className="flex gap-2 flex-wrap">
+                    <div className="flex gap-2 flex-wrap" style={{ minHeight: 56 }}>
                       {p.tags.map((t) => <span key={t} className="bg-[#FFF1DA] text-[#7A4A22] px-3 py-1.5 rounded-full text-[12px]">{t}</span>)}
                     </div>
                     <span className="shrink-0 w-9 h-9 rounded-full border border-[#E8C9A8] text-[#C96A24] flex items-center justify-center group-hover:bg-[#E8762D] group-hover:text-white transition" aria-hidden="true">↗</span>
@@ -188,6 +177,12 @@ export default function Home() {
                 </div>
               </Link>
             ))}
+            <Link href="/contact" className="group flex flex-col justify-center rounded-[20px] shadow-[0_10px_35px_rgba(107,15,26,0.08)] overflow-hidden hover:shadow-[0_18px_45px_rgba(107,15,26,0.16)] hover:-translate-y-1 transition duration-300 p-6 sm:p-8 text-white" style={{ backgroundColor: '#0B3D2E' }}>
+              <p className="tracking-[0.25em] text-[11px] font-semibold" style={{ color: '#C9A24B' }}>CAN&apos;T DECIDE?</p>
+              <h3 className="font-serif text-[28px] sm:text-[32px] leading-snug mt-3">Talk to a local expert</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-white/85">Tell us your dates and your pace — we will match you with the journey that fits, or craft one around you.</p>
+              <span className="mt-6 inline-flex min-h-[48px] w-fit items-center gap-2 rounded-full px-6 py-3 font-semibold text-[15px]" style={{ backgroundColor: '#C9A24B', color: '#0B3D2E' }}>Design My Trip <span aria-hidden="true">→</span></span>
+            </Link>
           </div>
         </div>
       </section>
@@ -201,9 +196,10 @@ export default function Home() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mt-8 sm:mt-9 min-w-0">
           {questions.map((item) => (
-            <article key={item.q} className="bg-white rounded-[20px] border border-[#F0DFC4] p-5 sm:p-7 shadow-[0_8px_30px_rgba(107,15,26,0.06)] min-w-0">
+            <article key={item.q} className="bg-white rounded-[20px] border border-[#F0DFC4] p-5 sm:p-7 shadow-[0_8px_30px_rgba(107,15,26,0.06)] min-w-0 flex flex-col">
               <h3 className="font-serif text-[22px] leading-snug text-[#4A0E16]">{item.q}</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-[#6B554B]">{item.a}</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-[#6B554B] flex-1">{item.a}</p>
+              <Link href="/faqs" className="inline-flex items-center gap-2 font-semibold text-[#6B0F1A] text-[14px] hover:text-[#E8762D] transition pt-4" style={{ marginTop: 'auto' }}>Read Answer <span aria-hidden="true">→</span></Link>
             </article>
           ))}
         </div>
@@ -226,10 +222,6 @@ export default function Home() {
           <div className="relative min-h-[240px] sm:min-h-[280px] lg:min-h-[340px] min-w-0 max-w-full">
             <Image src="/images/home-cta.jpg" alt="Evening lamps and boats on the ghats of Varanasi" fill className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#560B14] via-[#560B14]/25 to-transparent" />
-            <div className="absolute bottom-5 right-4 sm:bottom-6 sm:right-8 text-center text-[#FBE3BC] max-w-[calc(100%-2rem)]">
-              <Lotus className="w-20 h-12 sm:w-24 sm:h-14 mx-auto max-w-full" />
-              <p className="tracking-[0.35em] text-[11px] mt-1">SOUL OF KASHI</p>
-            </div>
           </div>
         </div>
       </section>

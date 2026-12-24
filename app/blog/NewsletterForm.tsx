@@ -45,7 +45,7 @@ export default function NewsletterForm() {
         </form>
       )}
       {tried && !valid && !done && (
-        <p className="text-[12px] mt-2" style={{ color: '#F2C48D' }}>Please enter a valid email address</p>
+        <p className="text-[12px] mt-2" style={{ color: '#C0392B' }}>Please enter a valid email address</p>
       )}
     </div>
   )

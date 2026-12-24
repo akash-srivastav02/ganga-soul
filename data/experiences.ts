@@ -9,7 +9,7 @@ export const experiences = [
     points: ['Sunrise boat rides on the Ganges', 'Traditional wooden boats, private & shared', 'Time for stillness, photography & listening'],
     image: '/images/boat-ride.jpg', best: 'Best at sunrise', 
     duration: '1.5–2 hours',
-    includes: ['Traditional wooden boat with an experienced boatman', 'Local host who explains the ghats, temples and rituals', 'Cushions, and blankets in winter', 'Chai on board', 'Life jackets on request'],
+    includes: ['Traditional wooden boat with an experienced boatman', 'Local host who explains the ghats, temples and rituals', 'Cushions and blankets in winter', 'Chai on board', 'Life jackets on request'],
     foreignerTips: ['Meet in the dark for sunrise — set an alarm and lay out warm layers the night before; winter mornings on the water are cold.', 'Wear shoes you can slip off easily if you step onto the ghats, and keep valuables in a zipped bag.', 'Agree the boat, route and price before boarding if you arrange one yourself; with us, it is settled in advance.', 'The river is sacred: do not throw plastic or food waste into the water, and ask before close-up photos of bathers.'],
     relatedPlaces: [
       { name: 'Assi Ghat', slug: 'assi-ghat' },

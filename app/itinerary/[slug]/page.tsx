@@ -146,8 +146,8 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
             <div className="border-t mt-5 pt-5 space-y-2">
               {journey.daysPlan.map((d) => (
                 <Link key={d.day} href={`/itinerary/${journey.slug}/day-${d.day}`} className="flex justify-between gap-3 text-sm py-1 hover:text-[#7B1E1E]">
-                  <span className="font-bold">Day {d.day}</span>
-                  <span className="text-gray-600 text-right">{d.title}</span>
+                  <span className="font-bold shrink-0" style={{ whiteSpace: 'nowrap' }}>Day {d.day}</span>
+                  <span className="text-gray-600 text-right min-w-0" title={d.title} style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{d.title}</span>
                 </Link>
               ))}
             </div>

@@ -29,14 +29,14 @@ const categoryOf: Record<string, string> = {
 
 const extraFaqs = [
   { q: 'What is included in the tour price?', a: 'Every Soul of Kashi itinerary typically includes handpicked boutique or luxury stays, private transfers and chauffeur, daily breakfast and select meals as mentioned, expert local guides and spiritual hosts, the sunrise boat ride on the Ganges, priority darshan assistance at Kashi Vishwanath Temple, and all taxes and entrance fees. International flights, visa fees, personal expenses and tips are not included unless specified. A detailed inclusions list is shared with your custom itinerary before you confirm.', category: 'Payments' },
-  { q: 'How do I book my journey?', a: 'Simply send us a message with your dates, how many of you are travelling, and where you are staying — or tell us you need help choosing. We will reply personally, suggest the journey that fits your days best, and shape the plan around your arrival and departure. Reserve with a 20% advance, and the balance is payable 7 days before your arrival. Full details are on the Booking & Cancellation Policy page.', category: 'Booking' },
-  { q: 'What is your cancellation policy?', a: 'Cancellation is free up to 7 days before your journey, with a full refund of the advance paid. Between 3 and 7 days before, 50% of the total amount is refunded. Under 72 hours before travel, no refund applies. Refunds are processed within 7–10 business days to the original payment method. Please read the full Booking & Cancellation Policy page before you book.', category: 'Booking' },
+  { q: 'How do I book my journey?', a: 'Simply send us a message with your dates, how many of you are travelling, and where you are staying — or tell us you need help choosing. We will reply personally, suggest the journey that fits your days best, and shape the plan around your arrival and departure. Reserve with a 20% advance, and the balance is payable 7 days before your arrival. Full details are on the Booking & Cancellation Policy page. No complicated forms — just tell us when the river is calling you, and we will be waiting on the ghats to welcome you.', category: 'Booking' },
+  { q: 'What is your cancellation policy?', a: 'Cancellation is free 7 or more days before your journey, with a full refund of the advance paid. Between 3 and 6 days before, 50% of the total amount is refunded. Less than 72 hours before travel, no refund applies. Refunds are processed within 7–10 business days to the original payment method. Please read the full Booking & Cancellation Policy page before you book.', category: 'Booking' },
   { q: 'Do I need a visa to travel to India?', a: 'Most foreign travellers need a visa for India. Many nationalities can apply for an e-Visa online before travel — please check the official Indian visa website for your country and apply well in advance. Your passport should be valid for at least six months beyond your travel dates. If you are unsure, ask us and we will point you to the right official guidance.', category: 'Travel Tips' },
   { q: 'Can I customise my itinerary?', a: 'Yes — every journey is shaped around you. Tell us your interests — spiritual, cultural, wellness or photography — and your pace, and we will build a customised itinerary with private guides, flexible timings and the experiences that matter most to you. Date or itinerary changes are complimentary when requested at least 7 days before travel, subject to availability.', category: 'Booking' },
 ]
 
 const allFaqs = [
-  ...siteFaqs.map((f) => ({ q: f.q, a: f.a, category: categoryOf[f.q] || 'Tours' })),
+  ...siteFaqs.filter((f) => f.q !== 'How do I book?').map((f) => ({ q: f.q, a: f.a, category: categoryOf[f.q] || 'Tours' })),
   ...extraFaqs,
 ]
 
@@ -75,7 +75,7 @@ export default function Faqs() {
 
       {/* SEARCH + CATEGORIES + ACCORDION */}
       <section className="mx-auto px-3 sm:px-5 py-12 sm:py-14" style={{ maxWidth: 1000 }}>
-        <p className="text-sm leading-relaxed mb-6" style={{ color: BODY }}>Browse all the questions below, or search for one word — booking, visa, safety, food — and jump straight to the answer.</p>
+        <p className="text-sm leading-relaxed mb-6" style={{ color: BODY }}>Browse all the questions below, or search for one word — booking, tours, payments, safety — and jump straight to the answer.</p>
         <div className="flex gap-2 rounded-full border bg-white px-5 py-2 shadow-lg" style={{ borderColor: LINE }}>
           <input id="faq-search" value={query} onChange={(e) => setQuery(e.target.value)} type="text" placeholder="Search your question..." className="flex-1 min-w-0 min-h-[44px] bg-transparent text-[15px] outline-none" style={{ color: INK }} />
           <button type="button" onClick={() => document.getElementById('faq-search')?.focus()} className="hidden sm:flex items-center min-h-[44px] px-5 rounded-full font-semibold text-[14px] text-white transition duration-300 hover:brightness-110 cursor-pointer" style={{ backgroundColor: GREEN }}>Search</button>

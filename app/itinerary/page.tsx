@@ -6,7 +6,6 @@ import { journeys } from '@/data/journeys'
 
 const filters: [string, string][] = [
   ['all', 'All Journeys'],
-  ['varanasi', 'Varanasi Only'],
 ]
 
 function Lotus({ className = 'w-10 h-7' }: { className?: string }) {

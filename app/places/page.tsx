@@ -44,7 +44,7 @@ const paths = {
   spark: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z',
 }
 const catIcon: Record<string, string> = { All: paths.lotus, Ghats: paths.waves, Temples: paths.temple, Sarnath: paths.stupa, Other: paths.spark, Expansion: paths.compass }
-const badgeColour: Record<string, string> = { Ghats: '#C9A24B', Temples: '#0B3D2E', Sarnath: '#C9A24B', Other: '#0B3D2E', Expansion: '#0B3D2E' }
+const badgeColour: Record<string, string> = { Ghats: '#C9A24B', Temples: '#0B3D2E', Sarnath: '#7B1E1E', Other: '#B98A2F', Expansion: '#0B3D2E' }
 
 export default function Places() {
   const [cat, setCat] = useState('All')
@@ -73,7 +73,7 @@ export default function Places() {
             </p>
             <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: '#B98A2F' }}>EXPLORE VARANASI &amp; BEYOND <span className="h-px w-10" style={{ backgroundColor: '#C9A24B' }} /></p>
             <h1 className="font-serif mt-5" style={{ color: '#0B3D2E', fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>Places <span className="italic" style={{ color: '#C9A24B' }}>to Discover</span></h1>
-            <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: '#5C4A38' }}>From the timeless ghats of the Ganga to sacred temples and ancient sites — handpicked places that hold the soul of Kashi and its timeless neighbours. Each one carries its story, what to expect, and the small etiquette that helps you arrive at ease.</p>
+            <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: '#5C4A38' }}>From the 84 ghats of the Ganga to sacred temples and ancient sites — handpicked places that hold the soul of Kashi and its timeless neighbours. Each one carries its story, what to expect, and the small etiquette that helps you arrive at ease.</p>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-sm font-medium" style={{ color: '#2B2118' }}>
               {[{ icon: paths.lotus, label: 'Curated Local Experiences' }, { icon: paths.compass, label: 'Authentic & Slow Travel' }, { icon: paths.heart, label: 'Soulful Journeys' }].map((chip, i) => (
                 <span key={chip.label} className={`flex items-center gap-2.5 ${i > 0 ? 'sm:border-l sm:border-[#E3CFA3] sm:pl-6' : ''}`}>
@@ -130,14 +130,11 @@ export default function Places() {
                 <p className="mt-1.5 flex items-start sm:items-center gap-1.5 text-sm text-[#6B5138] break-words"><Icon d={paths.pin} className="w-4 h-4 mt-0.5 sm:mt-0 text-[#B85C0E] shrink-0" />{locationLine[place.slug] || `Varanasi • ${place.category}`}</p>
                 <p className="mt-3 text-[15px] text-[#55453A] leading-relaxed line-clamp-3 break-words">{place.desc}</p>
                 <div className="mt-auto pt-5">
-                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-4 border-t border-[#EFE0C0] text-[13px]">
-                    <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[#55453A] min-w-0">
-                      <span className="flex items-center gap-1.5 break-words"><Icon d={paths.clock} className="w-4 h-4 text-[#7B1E1E] shrink-0" />Best: {place.bestTime}</span>
-                      <span className="hidden xl:flex items-center gap-1.5"><Icon d={paths.walk} className="w-4 h-4 text-[#7B1E1E]" />{place.time}</span>
-                    </span>
-                    <span className="font-semibold text-[#7B1E1E] whitespace-nowrap group-hover:gap-2 flex items-center gap-1 transition-all">Explore Place <span aria-hidden="true">→</span></span>
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-4 border-t border-[#EFE0C0] text-[13px]">
+                    <span className="flex items-center gap-1.5 text-[#55453A] min-w-0"><Icon d={paths.clock} className="w-4 h-4 text-[#7B1E1E] shrink-0" />Best: {place.bestTime}</span>
+                    <span className="font-semibold text-[#7B1E1E] whitespace-nowrap flex items-center gap-1">Explore Place <span aria-hidden="true">→</span></span>
                   </div>
-                  <p className="xl:hidden mt-2 flex items-center gap-1.5 text-[13px] text-[#55453A]"><Icon d={paths.walk} className="w-4 h-4 text-[#7B1E1E]" />Allow {place.time}</p>
+                  <p className="mt-2 flex items-center gap-1.5 text-[13px] text-[#55453A]"><Icon d={paths.walk} className="w-4 h-4 text-[#7B1E1E] shrink-0" />Allow {place.time}</p>
                 </div>
               </div>
             </article>

@@ -17,9 +17,9 @@ const MUTED = '#7A6A58'
 const LINE = '#EFE3C8'
 
 const tiers = [
-  { mark: '✓', title: 'Up to 7 Days Before', big: 'Free Cancellation', note: 'Full refund of advance paid', bg: '#EAF3EC', markColor: GREEN },
-  { mark: '½', title: '3 – 7 Days Before', big: '50% Refund', note: '50% of total amount refunded', bg: '#FBF3DC', markColor: GOLD_DARK },
-  { mark: '✕', title: 'Under 72 Hours', big: 'No Refund', note: 'No refund applicable', bg: '#FBEDEA', markColor: '#9B2C2C' },
+  { mark: '✓', title: '7 or More Days Before', big: 'Free Cancellation', note: 'Full refund of the advance paid', bg: '#EAF3EC', markColor: GREEN },
+  { mark: '½', title: '3 to 6 Days Before', big: '50% Refund', note: '50% of total amount refunded', bg: '#FBF3DC', markColor: GOLD_DARK },
+  { mark: '✕', title: 'Less than 72 Hours', big: 'No Refund', note: 'No refund applicable', bg: '#FBEDEA', markColor: '#9B2C2C' },
 ]
 
 export default function BookingPolicy() {
@@ -153,7 +153,7 @@ export default function BookingPolicy() {
         <div className="mt-5 rounded-2xl border px-6 sm:px-8 py-6 shadow-lg" style={{ backgroundColor: CARD, borderColor: LINE }}>
           <p className="tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>GOOD TO KNOW</p>
           <div className="grid sm:grid-cols-3 gap-4 mt-4">
-            <p className="text-[14px] leading-relaxed" style={{ color: BODY }}><span className="font-semibold" style={{ color: GREEN }}>Dates held 48 hours.</span> Your dates are held for 48 hours while we confirm availability.</p>
+            <p className="text-[14px] leading-relaxed" style={{ color: BODY }}><span className="font-semibold" style={{ color: GREEN }}>Price held for 48 hours.</span> Your quoted price is held for 48 hours.</p>
             <p className="text-[14px] leading-relaxed" style={{ color: BODY }}><span className="font-semibold" style={{ color: GREEN }}>Changes are complimentary.</span> Date or itinerary changes are complimentary when requested at least 7 days before travel.</p>
             <p className="text-[14px] leading-relaxed" style={{ color: BODY }}><span className="font-semibold" style={{ color: GREEN }}>Refunds in 7–10 days.</span> Refunds are processed within 7–10 business days to the original payment method.</p>
           </div>

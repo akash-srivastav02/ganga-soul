@@ -28,20 +28,20 @@ type Item = {
 }
 
 const items: Item[] = [
-  { image: '/images/ghat-sunrise.jpg', alt: 'The ghats at sunrise', tag: 'GHATS', category: 'Ghats', title: 'Ghats at Sunrise', place: 'Assi Ghat, Varanasi' },
+  { image: '/images/faqs-hero-ganges-dawn.jpg', alt: 'The Ganges at dawn, boats on the river', tag: 'GHATS', category: 'Ghats', title: 'Ghats at Sunrise', place: 'Assi Ghat, Varanasi' },
   { image: '/images/old-city.jpg', alt: 'A quiet lane in the old city', tag: 'GHATS', category: 'Ghats', title: 'Old City Lanes', place: "Kashi's Sacred By-Lanes" },
   { image: '/images/sankat-mochan.jpg', alt: 'Sankat Mochan Hanuman Temple in Varanasi', tag: 'TEMPLES', category: 'Temples', title: 'Sankat Mochan Temple', place: 'Sankat Mochan, Varanasi' },
-  { image: '/images/tulsi-manas.jpg', alt: 'Tulsi Manas Temple in Varanasi', tag: 'TEMPLES', category: 'Temples', title: 'Tulsi Manas Temple', place: 'Tulsi Ghat, Varanasi' },
+  { image: '/images/tulsi-manas.jpg', alt: 'Tulsi Manas Temple in Varanasi', tag: 'TEMPLES', category: 'Temples', title: 'Tulsi Manas Temple', place: 'Tulsi Manas Temple, Varanasi' },
   { image: '/images/sarnath.jpg', alt: 'The Dhamek Stupa at Sarnath', tag: 'TEMPLES', category: 'Temples', title: 'Sarnath — Where Buddha Taught', place: 'Sarnath, near Varanasi' },
   { image: '/images/evening-ghat.jpg', alt: 'The ghats glowing at dusk', tag: 'GHATS', category: 'Ghats', title: 'Ghats at Dusk', place: 'Dashashwamedh Ghat' },
   { image: '/images/bharat-mata.jpg', alt: 'Bharat Mata Temple in Varanasi', tag: 'TEMPLES', category: 'Temples', title: 'Bharat Mata Temple', place: 'Bharat Mata Mandir, Varanasi' },
   { image: '/images/durga-temple.jpg', alt: 'Durga Temple in Varanasi', tag: 'TEMPLES', category: 'Temples', title: 'Durga Temple', place: 'Durga Kund, Varanasi' },
-  { image: '/images/food-lassi.jpg', alt: 'A thick lassi in a clay cup', tag: 'FOOD', category: 'Food', title: 'Street Food of Kashi', place: 'Kachori, Chaat & Kulhad Chai' },
+  { image: '/images/food-lassi.jpg', alt: 'A thick lassi in a clay cup', tag: 'FOOD', category: 'Food', title: 'Street Food of Kashi', place: 'Lassi, Kachori & Kulhad Chai — Street Food of Kashi' },
   { image: '/images/home-stillness.jpg', alt: 'Quiet morning stillness on the ghats', tag: 'FILM', category: 'Boat Rides', title: 'Sunrise on the Ganges', place: 'Watch the film — 2:14', video: true, duration: '2:14', href: '/experience/sunrise-boat-ride' },
   { image: '/images/about-priests.jpg', alt: 'Priests preparing for the evening aarti', tag: 'FILM', category: 'Aarti', title: 'Evening Aarti at Dashashwamedh', place: 'Watch the film — 3:40', video: true, duration: '3:40', href: '/experience/evening-ganga-aarti' },
   { image: '/images/kedar-ghat.jpg', alt: 'Kedar Ghat in the southern ghats', tag: 'GHATS', category: 'Ghats', title: 'Kedar Ghat', place: 'Southern Ghats, Varanasi' },
   { image: '/images/vt-bhu-temple.jpg', alt: 'Vishwanath Temple on the BHU campus', tag: 'TEMPLES', category: 'Temples', title: 'Vishwanath Temple, BHU', place: 'BHU Campus, Varanasi' },
-  { image: '/images/alamgir-mosque.jpg', alt: 'Alamgir Mosque above Panchganga Ghat', tag: 'TEMPLES', category: 'Temples', title: 'Alamgir Mosque', place: 'Panchganga Ghat, Varanasi' },
+  { image: '/images/alamgir-mosque.jpg', alt: 'Alamgir Mosque above Panchganga Ghat', tag: 'HERITAGE', category: 'Other', title: 'Alamgir Mosque', place: 'Panchganga Ghat, Varanasi' },
   { image: '/images/contact-river.jpg', alt: 'Diyas floating on the Ganges at dusk', tag: 'BOAT RIDES', category: 'Boat Rides', title: 'Diyas on the Ganges', place: 'Dashashwamedh Ghat, Varanasi' },
 ]
 

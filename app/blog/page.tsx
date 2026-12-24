@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import NewsletterForm from './NewsletterForm'
 
 export const metadata = {
   title: 'Travel Blog | Soul of Kashi, Varanasi',
@@ -44,7 +45,7 @@ export default function Blog() {
       {/* HERO — blended like the Experience page */}
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
-          <Image src="/images/blog-hero-old-city.jpg" alt="A quiet lane in the old city of Varanasi at golden hour" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
+          <Image src="/images/blog-hero-old-city.jpg" alt="The old city's lanes, alive at dusk in Varanasi" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.75) 28%, rgba(255,248,236,0.35) 45%, rgba(255,248,236,0) 55%, rgba(255,248,236,0) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8EC, transparent)' }} />
         </div>
@@ -81,7 +82,7 @@ export default function Blog() {
             <p className="tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>RITUALS &amp; CEREMONIES</p>
             <h2 className="font-serif mt-3" style={{ color: GREEN, fontSize: 'clamp(26px, 2.6vw, 36px)', lineHeight: 1.15 }}>The Evening Aarti: What to Expect at Dashashwamedh Ghat</h2>
             <p className="mt-4 text-[15px] leading-relaxed" style={{ color: BODY }}>As dusk settles over the Ganga, fire, chant and bells transform the ghat into a living prayer. Here is how to experience the Aarti with reverence, comfort and a little local wisdom.</p>
-            <p className="mt-4 text-[13px]" style={{ color: MUTED }}>12 November 2024 &nbsp;&nbsp;•&nbsp;&nbsp; 6 min read</p>
+            <p className="mt-4 text-[13px]" style={{ color: MUTED }}>12 November 2024 &nbsp;•&nbsp; 6 min read</p>
             <div className="mt-6">
               <Link href="/experience/evening-ganga-aarti" className="inline-flex min-h-[48px] items-center gap-2 border transition duration-300 hover:bg-white px-6 py-3 rounded-full font-semibold text-[15px]" style={{ borderColor: 'rgba(11,61,46,0.4)', color: GREEN }}>Read the Story <span aria-hidden="true">→</span></Link>
             </div>
@@ -107,9 +108,9 @@ export default function Blog() {
                 </div>
                 <div className="p-5">
                   <p className="tracking-[0.2em] text-[11px] font-bold" style={{ color: GOLD_DARK }}>{p.category}</p>
-                  <h3 className="font-serif text-[19px] leading-snug mt-2" style={{ color: GREEN }}>{p.title}</h3>
+                  <h3 className="font-serif text-[19px] leading-snug mt-2" style={{ color: GREEN, minHeight: 52 }}>{p.title}</h3>
                   <p className="mt-2 text-[14px] leading-relaxed" style={{ color: BODY }}>{p.summary}</p>
-                  <p className="flex items-center justify-between gap-3 mt-3 text-[12.5px]" style={{ color: MUTED }}><span>{p.date} &nbsp;•&nbsp; {p.read}</span><span className="flex items-center justify-center w-8 h-8 shrink-0 rounded-full border" style={{ borderColor: LINE, color: GOLD_DARK }} aria-hidden="true">→</span></p>
+                  <p className="flex items-center justify-between gap-3 mt-3 text-[12.5px]" style={{ color: MUTED }}><span>{p.date} &nbsp;•&nbsp; {p.read}</span>{p.href && (<span className="flex items-center justify-center w-8 h-8 shrink-0 rounded-full border" style={{ borderColor: LINE, color: GOLD_DARK }} aria-hidden="true">→</span>)}</p>
                 </div>
               </>
             )
@@ -120,7 +121,17 @@ export default function Blog() {
             )
           })}
         </div>
+      </section>
 
+      {/* NEWSLETTER — cream, not green */}
+      <section className="mx-auto px-3 sm:px-5 pb-12 sm:pb-14" style={{ maxWidth: 1400 }}>
+        <div className="rounded-2xl border px-6 sm:px-10 py-8 sm:py-10 shadow-lg" style={{ backgroundColor: CARD, borderColor: LINE }}>
+          <h2 className="font-serif" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Stay <span className="italic" style={{ color: GOLD }}>Inspired</span></h2>
+          <p className="mt-3 text-sm leading-relaxed" style={{ color: BODY }}>Stories from the ghats, once a month. No noise.</p>
+          <div className="mt-6">
+            <NewsletterForm />
+          </div>
+        </div>
       </section>
     </div>
   )

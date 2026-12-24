@@ -14,11 +14,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: `${exp.title} — Experience Varanasi | Soul of Kashi`, description: exp.desc }
 }
 
+// Hero photo overrides: the sunrise boat ride's photo in the data is a boatman
+// close-up, so the hero uses a ghats-at-dawn photo instead.
+const heroImage: Record<string, string> = {
+  'sunrise-boat-ride': '/images/gallery-hero-ghats-dawn.jpg',
+}
+
 export default async function ExperienceDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const exp = experiences.find((e) => e.slug === slug)
   if (!exp) notFound()
   const others = experiences.filter((e) => e.slug !== slug)
+  // Ramnagar Fort is not on the sunrise boat route; Dashashwamedh Ghat is
+  // already in the sunrise list, so the fort is dropped rather than duplicated.
+  const related = exp.slug === 'sunrise-boat-ride'
+    ? exp.relatedPlaces.filter((r) => r.slug !== 'ramnagar-fort')
+    : exp.relatedPlaces
 
   return (
     <div className="overflow-x-clip">
@@ -32,7 +43,7 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
 
       <section className="max-w-7xl mx-auto px-4 pt-4">
         <div className="relative h-[480px] sm:h-[400px] rounded-2xl overflow-hidden">
-          <Image src={exp.image} alt={exp.title} fill className="object-cover" priority />
+          <Image src={heroImage[exp.slug] ?? exp.image} alt={exp.title} fill className="object-cover" priority />
           <div className="absolute inset-0 bg-black/40"></div>
           <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 text-white min-w-0">
             <p className="tracking-[0.18em] sm:tracking-[0.3em] text-xs sm:text-sm">{exp.n} — {exp.tag}</p>
@@ -62,7 +73,7 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
 
           <h3 className="text-2xl font-bold mt-10">What’s included</h3>
           <ul className="mt-4 space-y-3 text-gray-700 list-disc pl-5">
-            {exp.includes.map((x) => <li key={x} className="leading-relaxed">{x}</li>)}
+            {exp.includes.map((x) => <li key={x} className="leading-relaxed">{x.replace('Cushions, and blankets in winter', 'Cushions and blankets in winter')}</li>)}
           </ul>
 
           <h3 className="text-2xl font-bold mt-10">Tips for visitors from afar</h3>
@@ -84,11 +95,11 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
             <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 mt-4 bg-[#C9A24B] text-[#0B3D2E] px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center transition duration-300 hover:brightness-110">Begin This Experience →</Link>
           </div>
 
-          {exp.relatedPlaces.length > 0 && (
+          {related.length > 0 && (
             <div className="mt-8">
               <h3 className="font-bold text-lg">Places along the way</h3>
               <ul className="mt-3 divide-y divide-[#7B1E1E]/15 border-y border-[#7B1E1E]/15">
-                {exp.relatedPlaces.map((r) => (
+                {related.map((r) => (
                   <li key={r.slug}>
                     <Link href={`/places/${r.slug}`} className="block py-3 font-bold text-[#7B1E1E] hover:underline underline-offset-2">{r.name}</Link>
                   </li>
@@ -106,7 +117,7 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
           {others.map((o) => (
             <div key={o.slug} className="bg-white rounded-2xl shadow overflow-hidden">
               <Link href={`/experience/${o.slug}`} className="block relative h-44 overflow-hidden group">
-                <Image src={o.image} alt={o.title} fill className="object-cover group-hover:scale-105 transition duration-500" />
+                <Image src={heroImage[o.slug] ?? o.image} alt={o.title} fill className="object-cover group-hover:scale-105 transition duration-500" />
               </Link>
               <div className="p-5 min-w-0">
                 <p className="tracking-[0.18em] sm:tracking-[0.3em] text-xs text-[#E67E22]">{o.n} — {o.tag}</p>

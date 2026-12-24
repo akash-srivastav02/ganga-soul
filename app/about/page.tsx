@@ -27,7 +27,7 @@ export default function About() {
               <span className="mx-2" style={{ color: '#7A6A58' }}>/</span>
               <span className="font-medium" style={{ color: '#B98A2F' }}>About</span>
             </p>
-            <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: '#B98A2F' }}>ABOUT US — SINCE VARANASI <span className="h-px w-10" style={{ backgroundColor: '#C9A24B' }} /></p>
+            <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: '#B98A2F' }}>ABOUT US — SINCE 2012 <span className="h-px w-10" style={{ backgroundColor: '#C9A24B' }} /></p>
             <h1 className="font-serif mt-5" style={{ color: '#0B3D2E', fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>We grew up on<br /><span className="italic" style={{ color: '#C9A24B' }}>these ghats.</span></h1>
             <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: '#5C4A38' }}>Soul of Kashi was born here — not in an office, but on wooden boats, temple steps and quiet lanes along the river we call home.</p>
             <div className="flex flex-wrap gap-3 mt-7">
@@ -37,7 +37,7 @@ export default function About() {
         </div>
         <div className="absolute bottom-6 right-6 hidden sm:block backdrop-blur rounded-2xl px-5 py-3.5 shadow-lg" style={{ backgroundColor: 'rgba(255,255,255,0.9)', maxWidth: 260, zIndex: 10 }}>
           <p className="font-serif text-[17px] leading-snug" style={{ color: '#0B3D2E' }}>Dawn on the Ganges</p>
-          <p className="text-[12px] mt-0.5" style={{ color: '#7A6A58' }}>near Dasaswamedh Ghat</p>
+          <p className="text-[12px] mt-0.5" style={{ color: '#7A6A58' }}>near Dashashwamedh Ghat</p>
         </div>
       </section>
 
@@ -52,13 +52,13 @@ export default function About() {
             <p>This is not sightseeing. This is coming home to a city that lives in us.</p>
           </div>
           <p className="font-serif italic text-2xl text-[#5E1414] mt-7">— The Soul of Kashi Family</p>
-          <p className="tracking-[0.28em] text-[10px] text-[#8A6D55] mt-1 ml-6">VARANASI • EST. ON THE RIVER</p>
+          <p className="tracking-[0.28em] text-[10px] text-[#8A6D55] mt-1 ml-6">VARANASI • EST. 2012</p>
         </div>
         <div className="relative mr-3 mb-8 lg:mb-6">
           <div className="absolute -top-3 -right-3 w-full h-full rounded-[28px] bg-[#F2B879]" aria-hidden="true" />
           <div className="relative h-[320px] sm:h-[380px] md:h-[440px] rounded-[28px] overflow-hidden">
             <Image src="/images/about-story.jpg" alt="A Soul of Kashi guide smiling on the ghats of Varanasi" fill className="object-cover" />
-            <p className="absolute bottom-4 right-4 sm:right-5 text-[11px] text-white border-l border-white/70 pl-2 leading-relaxed drop-shadow">Dawn on the Ganges,<br />near Dasaswamedh Ghat</p>
+            <p className="absolute bottom-4 right-4 sm:right-5 text-[11px] text-white border-l border-white/70 pl-2 leading-relaxed drop-shadow">Our guides, on the ground in Varanasi</p>
           </div>
         </div>
       </section>
@@ -73,7 +73,7 @@ export default function About() {
               <Link key={c.slug} href={`/about/${c.slug}`} className="relative bg-white border border-[#EFE0C6] p-5 sm:p-6 pt-7 rounded-2xl shadow-sm text-center min-w-0 hover:shadow-xl hover:-translate-y-1 transition block group">
                 <span className="mx-auto w-14 h-14 rounded-full bg-[#FBEED3] text-[#B45A12] flex items-center justify-center">{icons[c.slug]}</span>
                 <h3 className="font-serif text-lg mt-4 group-hover:text-[#7B1E1E]">{c.title}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-[#6B5543]">{c.desc}</p>
+                <p className="mt-2 text-[13px] leading-relaxed text-[#6B5543]" style={{ minHeight: 63 }}>{c.desc}</p>
                 <span className="absolute -bottom-[5px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E67E22]" />
               </Link>
             ))}

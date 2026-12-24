@@ -17,7 +17,7 @@ const MUTED = '#7A6A58'
 const LINE = '#EFE3C8'
 
 const bars = [
-  { stars: 5, count: 2387 },
+  { stars: 5, count: 2344 },
   { stars: 4, count: 48 },
   { stars: 3, count: 6 },
   { stars: 2, count: 1 },
@@ -95,7 +95,7 @@ export default function Reviews() {
             {bars.map((b) => (
               <p key={b.stars} style={{ display: 'flex', alignItems: 'center', gap: 8, margin: 0, color: BODY, fontSize: 12.5 }}>
                 <span style={{ width: 12, textAlign: 'right', fontWeight: 600 }}>{b.stars}</span>
-                <span style={{ flex: 1, height: 8, borderRadius: 999, overflow: 'hidden', backgroundColor: '#EFE3C8' }}><span style={{ display: 'block', height: '100%', borderRadius: 999, width: `${(b.count / 2387) * 100}%`, backgroundColor: GOLD }} /></span>
+                <span style={{ flex: 1, height: 8, borderRadius: 999, overflow: 'hidden', backgroundColor: '#EFE3C8' }}><span style={{ display: 'block', height: '100%', borderRadius: 999, width: `${(b.count / 2344) * 100}%`, backgroundColor: GOLD }} /></span>
                 <span style={{ width: 40, textAlign: 'right', color: MUTED }}>{b.count.toLocaleString('en-IN')}</span>
               </p>
             ))}

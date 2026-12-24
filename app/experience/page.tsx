@@ -7,9 +7,12 @@ export const metadata = {
   description: 'Six spiritual experiences in Varanasi — sunrise boat ride, evening Ganga Aarti, Kashi Vishwanath Temple, yoga & meditation, old city walking tour and Banarasi food.'
 }
 
-const extra: Record<string, { subtitle: string; thumb: string; inset: string; insetAlt: string; caption: string; linkLabel: string; icons: string[] }> = {
+const extra: Record<string, { subtitle: string; navLabel: string; navSub: string; thumb: string; inset: string; insetAlt: string; caption: string; linkLabel: string; icons: string[]; photo?: string }> = {
   'sunrise-boat-ride': {
     subtitle: 'Dawn & dusk journeys',
+    navLabel: 'Sunrise Boat',
+    navSub: 'Dawn on the river',
+    photo: '/images/gallery-hero-ghats-dawn.jpg',
     thumb: '/images/ghat-sunrise.jpg',
     inset: '/images/evening-ghat.jpg',
     insetAlt: 'The ghats glowing at dusk',
@@ -19,6 +22,8 @@ const extra: Record<string, { subtitle: string; thumb: string; inset: string; in
   },
   'evening-ganga-aarti': {
     subtitle: 'Fire, bells & prayer',
+    navLabel: 'Evening Aarti',
+    navSub: 'Fire, bells & prayer',
     thumb: '/images/ganga-aarti.jpg',
     inset: '/images/home-devotion.jpg',
     insetAlt: 'Devotion at the ghats',
@@ -28,6 +33,8 @@ const extra: Record<string, { subtitle: string; thumb: string; inset: string; in
   },
   'kashi-vishwanath-temple': {
     subtitle: 'Shiva, lord of Kashi',
+    navLabel: 'Temple Visit',
+    navSub: 'Shiva, lord of Kashi',
     thumb: '/images/kashi-vishwanath.jpg',
     inset: '/images/exp-temples.jpg',
     insetAlt: 'Temple visit in the old city',
@@ -37,6 +44,8 @@ const extra: Record<string, { subtitle: string; thumb: string; inset: string; in
   },
   'yoga-meditation': {
     subtitle: 'Dawn stillness on the ghats',
+    navLabel: 'Yoga',
+    navSub: 'Dawn stillness',
     thumb: '/images/assi-ghat.jpg',
     inset: '/images/home-stillness.jpg',
     insetAlt: 'Quiet morning on the ghats',
@@ -46,6 +55,8 @@ const extra: Record<string, { subtitle: string; thumb: string; inset: string; in
   },
   'old-city-walking-tour': {
     subtitle: 'Lanes, ghats & stories',
+    navLabel: 'Old City Walk',
+    navSub: 'Lanes & stories',
     thumb: '/images/old-city.jpg',
     inset: '/images/assi-ghat.jpg',
     insetAlt: 'Steps down to the river at Assi Ghat',
@@ -55,6 +66,8 @@ const extra: Record<string, { subtitle: string; thumb: string; inset: string; in
   },
   'banarasi-food-experience': {
     subtitle: 'Vegetarian home cooking',
+    navLabel: 'Food Experience',
+    navSub: 'Home cooking',
     thumb: '/images/food-lassi.jpg',
     inset: '/images/exp-table.jpg',
     insetAlt: 'A home thali in Varanasi',
@@ -146,8 +159,8 @@ export default function Experience() {
               </span>
               <span className="min-w-0">
                 <span className="block text-[11px] font-bold tracking-widest text-[#D96C06]">{e.n}</span>
-                <span className="block truncate font-serif text-[17px] leading-tight text-[#5e1414]">{e.title}</span>
-                <span className="block truncate text-xs text-[#7a6753]">{extra[e.slug].subtitle}</span>
+                <span className="block font-serif text-[17px] leading-tight text-[#5e1414]">{extra[e.slug].navLabel}</span>
+                <span className="block text-xs text-[#7a6753]">{extra[e.slug].navSub}</span>
               </span>
               <span className="ml-auto hidden h-px flex-1 bg-[#e0cda6] xl:block" aria-hidden="true" />
             </a>
@@ -206,16 +219,14 @@ export default function Experience() {
                     {x.linkLabel} <span aria-hidden="true">→</span>
                   </Link>
                   <span className="text-xs font-bold tracking-wide text-[#7a6753]">{e.best} • {e.duration}</span>
-                  <Link href={`/experience/${e.slug}`} className="text-sm font-medium text-[#7a6753] transition hover:text-[#7B1E1E]">Read more →</Link>
                 </div>
               </div>
 
               <div className={`relative lg:col-span-7 ${imageRight ? '' : 'lg:order-1'}`}>
                 <Link href={`/experience/${e.slug}`} aria-label={`${e.title} — read more`} className="group relative block h-72 overflow-hidden rounded-xl shadow-md sm:h-96 lg:h-[420px]">
-                  <Image src={e.image} alt={e.title} fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
+                  <Image src={x.photo ?? e.image} alt={e.title} fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
                   <span className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/65 to-transparent" aria-hidden="true" />
                   <span className={`absolute bottom-4 z-10 max-w-[calc(100%-2rem)] text-xs leading-snug text-white drop-shadow sm:max-w-[calc(73%-2.75rem)] sm:text-sm ${imageRight ? 'left-4' : 'left-4 sm:left-auto sm:right-4 sm:text-right'}`}>{x.caption}</span>
-                  <span className="absolute right-4 top-4 rounded-full bg-black/45 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">{e.best}</span>
                 </Link>
                 <Link href={`/experience/${e.slug}`} aria-label={`${e.title} — read more`} className={`absolute bottom-4 z-20 hidden w-[27%] overflow-hidden rounded-lg border-4 border-[#FFF8E7] shadow-lg transition hover:-translate-y-0.5 sm:block ${imageRight ? 'right-4' : 'left-4'}`}>
                   <span className="relative block aspect-[4/3]">

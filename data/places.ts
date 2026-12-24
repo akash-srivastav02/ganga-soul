@@ -10,7 +10,7 @@ export const places = [
     tips: 'Best from a boat: you see the whole ghat lit up and avoid the crush. Arrive 30–45 minutes early, carry water, keep valuables zipped away, and note the aarti start time shifts with sunset — your host will confirm the day’s timing.',
   },
   {
-    slug: 'assi-ghat', name: 'Assi Ghat', category: 'Ghats', time: '1–2 hours', bestTime: 'Sunrise', image: '/images/assi-ghat.jpg',
+    slug: 'assi-ghat', name: 'Assi Ghat', category: 'Ghats', time: '1–2 hours', bestTime: 'Sunrise', image: '/images/home-stillness.jpg',
     desc: 'The calm, creative end of the ghats — sunrise aarti, yoga on the steps, chai, cafés and locals starting their day.',
     detail: 'Assi is where Varanasi exhales. At the southern end of the waterfront, where the small Assi river meets the Ganga, the mood is slower and more local than at Dashashwamedh. At dawn there is a gentle morning aarti, followed by yoga and meditation on the steps, wrestlers training, students reading, and the famous “Subah-e-Banaras” morning cultural programme. Cafés and bookshops in the lanes behind the ghat make it a favourite base for long-stay travellers, writers and yoga students from abroad.',
     story: 'Assi takes its name from the Assi river, one of the two streams — Assi and Varuna — that give Varanasi its name (Varuna + Assi). Tradition holds that the goddess Durga threw her sword (asi) here after defeating demons, and the stream sprang from where it landed. The ghat is also linked to the poet Tulsidas, who is said to have lived nearby and written parts of the Ramcharitmanas, the beloved Hindi retelling of the Ramayana, in this neighbourhood.',
@@ -20,7 +20,7 @@ export const places = [
     tips: 'Go at sunrise — by 9 AM the magic thins and the heat builds. It pairs perfectly with a boat ride north to Dashashwamedh and breakfast in an Assi café.',
   },
   {
-    slug: 'manikarnika-ghat', name: 'Manikarnika Ghat', category: 'Ghats', time: '30–45 minutes', bestTime: 'Morning, with a guide', image: '/images/ghat-sunrise.jpg',
+    slug: 'manikarnika-ghat', name: 'Manikarnika Ghat', category: 'Ghats', time: '30–45 minutes', bestTime: 'Morning, with a guide', image: '/images/evening-ghat.jpg',
     desc: 'The sacred cremation ghat where Hindus believe the soul is liberated. Visit quietly, with a guide, and never with a camera.',
     detail: 'Manikarnika is the most confronting and, for many visitors, the most unforgettable place in Varanasi. Here, funeral pyres burn day and night — they are said never to have gone out — as families cremate their dead on the banks of the Ganga. Hindus believe that dying in Kashi, and being cremated here, grants moksha: liberation from the cycle of rebirth. A few steps away, life continues — children fly kites, men bathe, tea is sold. That nearness of life and death is the essence of this city, and seeing it with a thoughtful local guide can be a profound, humbling experience rather than a spectacle.',
     story: 'The name comes from a legend: the goddess Parvati’s earring (manikarnika) fell here while she bathed, and Shiva dug a well — the Manikarnika Kund — searching for it. Another belief holds that Shiva whispers the taraka mantra, the prayer of liberation, into the ear of everyone who dies in Kashi. The eternal flame used to light the pyres is tended by the Dom community, whose role in Varanasi’s cremation tradition stretches back centuries.',
@@ -30,7 +30,7 @@ export const places = [
     tips: 'Visit in the morning with your guide, keep it brief, and balance it with something life-affirming afterwards — chai at Assi or a walk in the lanes. If you prefer not to go ashore, viewing from the river is a respectful alternative.',
   },
   {
-    slug: 'kashi-vishwanath-temple', name: 'Kashi Vishwanath Temple', category: 'Temples', time: '2 hours', bestTime: 'Early morning', image: '/images/kashi-vishwanath.jpg',
+    slug: 'kashi-vishwanath-temple', name: 'Kashi Vishwanath Temple', category: 'Temples', time: '2 hours', bestTime: 'Early morning', image: '/images/exp-temples.jpg',
     desc: 'The golden temple of Shiva, lord of Kashi — one of the twelve Jyotirlingas and the spiritual centre of the city.',
     detail: 'Kashi Vishwanath — “Shiva, Lord of the Universe” — is the temple Varanasi exists around. Its gold-plated spire rises above the old-city lanes, and inside sits a Jyotirlinga, one of twelve sacred forms of Shiva across India. Pilgrims queue for hours for a few seconds of darshan, a glimpse of the deity. The new Kashi Vishwanath Corridor, opened in 2021, now links the temple directly to the Ganga with broad courtyards, so you can walk from the river to the sanctum — a route devotees dreamed of for centuries. Even if you are not Hindu, the devotion, bells, flowers and river of people make it an essential Varanasi experience.',
     story: 'Temples have stood on this spot for over a thousand years; the present temple was built in 1780 by Ahilyabai Holkar, the remarkable queen of Indore, after earlier temples were destroyed. The gold for the spire was donated by Maharaja Ranjit Singh of Punjab. Legend says Shiva himself resides in Kashi and never leaves — which is why the city is called Avimukta, “never forsaken,” and why Hindus believe death here brings liberation.',

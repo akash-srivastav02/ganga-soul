@@ -24,18 +24,18 @@ const socials = [
 ]
 
 const explore = [
+  { href: '/about', label: 'About' },
   { href: '/', label: 'Home' },
-  { href: '/itinerary', label: 'Itineraries' },
+  { href: '/itinerary', label: 'Journeys' },
   { href: '/places', label: 'Places' },
-  { href: '/experience', label: 'Experiences' },
+  { href: '/experience', label: 'Experience' },
   { href: '/private-luxury', label: 'Private & Luxury' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/reviews', label: 'Guest Reviews' },
   { href: '/blog', label: 'Travel Blog' },
   { href: '/faqs', label: 'FAQs' },
-  { href: '/booking-policy', label: 'Booking Policy' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Plan my trip' },
+  { href: '/booking-policy', label: 'Booking & Cancellation Policy' },
+  { href: '/contact', label: 'Plan My Trip' },
 ]
 
 export default function Footer() {

@@ -3,6 +3,10 @@ import Image from 'next/image'
 import { places } from '@/data/places'
 import { notFound } from 'next/navigation'
 
+export function generateStaticParams() {
+  return places.map((p) => ({ slug: p.slug }))
+}
+
 const locationLine: Record<string, string> = {
   'dashashwamedh-ghat': 'Central Ghats, Varanasi',
   'assi-ghat': 'Southern End, Varanasi',

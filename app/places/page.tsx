@@ -51,7 +51,7 @@ export default function Places() {
   const [q, setQ] = useState('')
   const [sort, setSort] = useState('loved')
   useEffect(() => { const c = new URLSearchParams(window.location.search).get('category'); if (c && cats.includes(c)) setCat(c) }, [])
-  const pickCat = (c: string) => { setCat(c); const url = c === 'All' ? '/places' : `/places?category=${encodeURIComponent(c)}`; window.history.replaceState(null, '', url) }
+  const pickCat = (c: string) => { setCat(c); const url = c === 'All' ? window.location.pathname : `${window.location.pathname}?category=${encodeURIComponent(c)}`; window.history.replaceState(null, '', url) }
   const filtered = places.filter((p) => (cat === 'All' || p.category === cat) && (p.name + ' ' + p.desc + ' ' + p.category).toLowerCase().includes(q.toLowerCase()))
   const shown = [...filtered].sort((a, b) => sort === 'az' ? a.name.localeCompare(b.name) : sort === 'category' ? a.category.localeCompare(b.category) || a.name.localeCompare(b.name) : 0)
 

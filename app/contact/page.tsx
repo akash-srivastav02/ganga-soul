@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 const inputCls = 'w-full border border-[#E3D2B8] bg-white rounded-lg px-4 py-2.5 mt-1.5 text-[15px] outline-none focus:border-[#E67E22] focus:ring-2 focus:ring-[#E67E22]/20'
 const labelCls = 'font-semibold block text-sm text-[#3A2418]'
 
@@ -59,7 +61,7 @@ export default function Contact() {
         {/* Right: image + speak */}
         <div>
           <div className="relative h-[340px] md:h-[400px] rounded-3xl overflow-hidden shadow-sm">
-            <img src="/images/contact-river.jpg" alt="Diyas floating on the Ganges at dusk near Dashashwamedh Ghat" className="w-full h-full object-cover" />
+            <Image src="/images/contact-river.jpg" alt="Diyas floating on the Ganges at dusk near Dashashwamedh Ghat" fill className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
             <div className="absolute bottom-0 left-0 p-6 text-white">
               <p className="text-[26px] leading-tight font-serif italic">The river at dusk,<br />as it glows for you.</p>

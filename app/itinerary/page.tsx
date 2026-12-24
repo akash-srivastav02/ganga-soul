@@ -59,7 +59,7 @@ export default function Journeys() {
   const shown = journeys.filter((j) => filter === 'all' || j.cats.includes(filter))
 
   return (
-    <div className="bg-[#FFF8EC] text-[#2A1410]">
+    <div className="bg-[#FFF8EC] text-[#2A1410] overflow-x-clip">
       {/* HEADER */}
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute right-0 top-0 h-[340px] w-[62%] hidden md:block" aria-hidden="true">
@@ -72,7 +72,7 @@ export default function Journeys() {
           <circle cx="640" cy="42" r="16" />
         </svg>
 
-        <div className="relative max-w-[1280px] mx-auto px-6 lg:px-10 pt-8 lg:pt-10">
+        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 pt-8 lg:pt-10">
           <p className="text-[14px]">
             <Link href="/" className="hover:underline">Home</Link>
             <span className="mx-2 text-[#9A7B68]">/</span>
@@ -85,7 +85,7 @@ export default function Journeys() {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5 text-[#C96A24]" aria-hidden="true"><path d="M3 18c4-1 6-4 7-8 2 3 5 4 9 4-2 3-5 5-9 5-3 0-5 0-7-1Z" strokeLinejoin="round" /></svg>
                 CURATED JOURNEYS
               </p>
-              <h1 className="font-serif text-[48px] md:text-[68px] leading-[1.05] mt-3 text-[#4A0E16]">
+              <h1 className="font-serif text-[40px] sm:text-[48px] md:text-[68px] leading-[1.05] mt-3 text-[#4A0E16]">
                 Choose Your <span className="italic text-[#E8762D]">Journey</span>
               </h1>
               <div className="flex items-center gap-3 mt-4 text-[#C96A24]" aria-hidden="true">
@@ -102,7 +102,7 @@ export default function Journeys() {
             <div className="flex items-end lg:pb-1">
               <div className="grid grid-cols-3 divide-x divide-[#E8C9A8] w-full">
                 {trustTop.map((t) => (
-                  <div key={t.title} className="px-4 first:pl-0 text-center">
+                  <div key={t.title} className="px-2 sm:px-4 first:pl-0 text-center min-w-0">
                     <span className="flex justify-center text-[#C96A24]">
                       {t.icon === 'lotus' && <Lotus className="w-11 h-7" />}
                       {t.icon === 'temple' && (
@@ -112,8 +112,8 @@ export default function Journeys() {
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8" aria-hidden="true"><path d="M12 4c1.2 2.2 2.8 3.4 2.8 5.4a2.8 2.8 0 0 1-5.6 0C9.2 7.4 10.8 6.2 12 4Z" strokeLinejoin="round" /><path d="M4 16c2 2.6 4.8 4 8 4s6-1.4 8-4H4Z" strokeLinejoin="round" /></svg>
                       )}
                     </span>
-                    <p className="font-serif text-[17px] text-[#4A0E16] mt-2">{t.title}</p>
-                    <p className="text-[12px] leading-snug text-[#7A5F52] mt-1">{t.text}</p>
+                    <p className="font-serif text-[15px] sm:text-[17px] leading-tight text-[#4A0E16] mt-2">{t.title}</p>
+                    <p className="text-[11px] sm:text-[12px] leading-snug text-[#7A5F52] mt-1">{t.text}</p>
                   </div>
                 ))}
               </div>
@@ -122,7 +122,7 @@ export default function Journeys() {
 
           {/* FILTERS */}
           <div className="flex flex-wrap items-center justify-between gap-4 mt-10">
-            <div className="flex gap-3 flex-wrap" role="group" aria-label="Filter journeys">
+            <div className="flex gap-2 sm:gap-3 flex-wrap" role="group" aria-label="Filter journeys">
               {filters.map(([v, l]) => (
                 <button
                   key={v}
@@ -130,8 +130,8 @@ export default function Journeys() {
                   aria-pressed={filter === v}
                   className={
                     filter === v
-                      ? 'bg-[#6B0F1A] text-white px-6 py-2.5 rounded-full text-[14px] font-semibold cursor-pointer shadow'
-                      : 'border border-[#D9B98F] bg-white/60 px-6 py-2.5 rounded-full text-[14px] cursor-pointer hover:border-[#6B0F1A] hover:text-[#6B0F1A] transition'
+                      ? 'bg-[#6B0F1A] text-white px-4 sm:px-6 py-2.5 rounded-full text-[13px] sm:text-[14px] font-semibold cursor-pointer shadow'
+                      : 'border border-[#D9B98F] bg-white/60 px-4 sm:px-6 py-2.5 rounded-full text-[13px] sm:text-[14px] cursor-pointer hover:border-[#6B0F1A] hover:text-[#6B0F1A] transition'
                   }
                 >
                   {l}
@@ -147,14 +147,14 @@ export default function Journeys() {
       </section>
 
       {/* CARDS */}
-      <section className="max-w-[1280px] mx-auto px-6 lg:px-10 py-9">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-9">
         {shown.length === 0 ? (
           <p className="text-center py-16 text-[#6B554B]">No journeys in this collection yet — try another filter, or <Link href="/contact" className="underline font-semibold text-[#6B0F1A]">ask us to craft one</Link>.</p>
         ) : (
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-7 items-stretch">
             {shown.map((j) => (
               <article key={j.slug} className="group bg-white rounded-[24px] shadow-[0_14px_40px_rgba(107,15,26,0.10)] overflow-hidden hover:shadow-[0_22px_55px_rgba(107,15,26,0.17)] hover:-translate-y-1 transition duration-300 flex flex-col">
-                <div className="relative h-[248px] overflow-hidden shrink-0">
+                <div className="relative h-[210px] sm:h-[248px] overflow-hidden shrink-0">
                   <Link href={`/itinerary/${j.slug}`} className="block absolute inset-0" aria-label={`View ${j.title} ${j.title2}`}>
                     <Image src={j.image} alt={`${j.title} ${j.title2}`} fill className="object-cover group-hover:scale-105 transition duration-700" />
                   </Link>
@@ -167,13 +167,13 @@ export default function Journeys() {
                   )}
                 </div>
 
-                <div className="p-7 flex flex-col flex-1">
+                <div className="p-5 sm:p-7 flex flex-col flex-1 min-w-0">
                   <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-[#7A5F52]">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-4 h-4 text-[#C96A24]" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /></svg>
                     {j.tag}
                   </p>
                   <Link href={`/itinerary/${j.slug}`}>
-                    <h2 className="font-serif text-[36px] leading-[1.12] mt-3 text-[#4A0E16]">
+                    <h2 className="font-serif text-[30px] sm:text-[36px] leading-[1.12] mt-3 text-[#4A0E16]">
                       {j.title}<br /><span className="italic text-[#E8762D]">{j.title2}</span>
                     </h2>
                   </Link>
@@ -212,11 +212,11 @@ export default function Journeys() {
                         {j.place}
                       </span>
                     </p>
-                    <div className="flex items-center gap-5 mt-5">
-                      <Link href={`/itinerary/${j.slug}`} className="flex-1 inline-flex justify-center items-center gap-3 bg-[#6B0F1A] hover:bg-[#560B14] transition text-white px-6 py-3.5 rounded-full font-semibold text-[15px]">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 mt-5">
+                      <Link href={`/itinerary/${j.slug}`} className="w-full sm:w-auto flex-1 inline-flex justify-center items-center gap-3 bg-[#6B0F1A] hover:bg-[#560B14] transition text-white px-6 py-3.5 rounded-full font-semibold text-[15px]">
                         View Journey <span aria-hidden="true">→</span>
                       </Link>
-                      <Link href={`/itinerary/${j.slug}`} className="text-[14px] font-medium underline underline-offset-4 decoration-[#C96A24] hover:text-[#6B0F1A] whitespace-nowrap">
+                      <Link href={`/itinerary/${j.slug}`} className="text-[14px] font-medium underline underline-offset-4 decoration-[#C96A24] hover:text-[#6B0F1A] whitespace-nowrap text-center sm:text-left py-1 sm:py-0">
                         View itinerary
                       </Link>
                     </div>
@@ -229,8 +229,8 @@ export default function Journeys() {
       </section>
 
       {/* TRUST STRIP */}
-      <section className="max-w-[1280px] mx-auto px-6 lg:px-10 pb-12">
-        <div className="bg-[#FFF3DF] border border-[#F0DFC4] rounded-[20px] px-7 py-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 pb-12">
+        <div className="bg-[#FFF3DF] border border-[#F0DFC4] rounded-[20px] px-5 sm:px-7 py-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {trustBottom.map((t, i) => (
             <div key={t.title} className={`flex gap-4 ${i > 0 ? 'lg:border-l lg:border-[#E8C9A8] lg:pl-6' : ''}`}>
               <span className="text-[#C96A24] shrink-0 pt-0.5">
@@ -257,25 +257,25 @@ export default function Journeys() {
       {/* CTA */}
       <section className="relative overflow-hidden bg-[#560B14] text-white">
         <div className="grid lg:grid-cols-2">
-          <div className="relative z-10 px-6 lg:pl-[max(2.5rem,calc((100vw_-_1280px)/2_+_2.5rem))] lg:pr-10 py-14 lg:py-16 flex flex-col justify-center">
+          <div className="relative z-10 px-4 sm:px-6 lg:pl-[max(2.5rem,calc((100vw_-_1280px)/2_+_2.5rem))] lg:pr-10 py-12 sm:py-14 lg:py-16 flex flex-col justify-center min-w-0">
             <p className="flex items-center gap-3 tracking-[0.35em] text-[11px] font-semibold text-[#F2C48D]">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5" aria-hidden="true"><path d="M3 18c4-1 6-4 7-8 2 3 5 4 9 4-2 3-5 5-9 5-3 0-5 0-7-1Z" strokeLinejoin="round" /></svg>
               NOT SURE WHERE TO BEGIN?
             </p>
-            <h2 className="font-serif text-[36px] md:text-[46px] leading-[1.12] mt-4">
+            <h2 className="font-serif text-[32px] sm:text-[36px] md:text-[46px] leading-[1.12] mt-4">
               Let the Ganga <span className="italic text-[#F09A4A]">guide you.</span>
             </h2>
             <p className="mt-4 text-white/85 leading-relaxed max-w-[480px]">
               Tell us your pace and interests — we’ll craft a journey that feels like yours.
             </p>
-            <Link href="/contact" className="mt-7 inline-flex w-fit items-center gap-3 border border-[#F2C48D]/70 hover:bg-white/10 transition px-7 py-3.5 rounded-full font-semibold text-[15px]">
+            <Link href="/contact" className="mt-7 inline-flex w-full sm:w-fit justify-center sm:justify-start text-center items-center gap-3 border border-[#F2C48D]/70 hover:bg-white/10 transition px-5 sm:px-7 py-3.5 rounded-full font-semibold text-[15px]">
               Talk to a Journey Designer <span aria-hidden="true">→</span>
             </Link>
           </div>
           <div className="relative min-h-[280px] lg:min-h-[340px]">
             <Image src="/images/contact-river.jpg" alt="A floating diya lamp on the Ganges at dusk" fill className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#560B14] via-[#560B14]/25 to-transparent" />
-            <div className="absolute bottom-6 right-8 text-center text-[#FBE3BC]">
+            <div className="absolute bottom-5 right-4 sm:bottom-6 sm:right-8 text-center text-[#FBE3BC]">
               <Lotus className="w-16 h-10 mx-auto" />
               <p className="font-serif italic text-[15px] mt-1">Ganga Soul • Journeys<br />with meaning</p>
             </div>

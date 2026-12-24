@@ -79,7 +79,7 @@ function Icon({ name }: { name: string }) {
 
 export default function Experience() {
   return (
-    <div className="bg-[#FFF8E7] text-[#2b2118]">
+    <div className="bg-[#FFF8E7] text-[#2b2118] overflow-x-clip">
       {/* Hero — image bleeds in from the right and melts into the cream */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
@@ -87,24 +87,24 @@ export default function Experience() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#FFF8E7] via-[#FFF8E7]/88 to-[#FFF8E7]/5 md:via-[#FFF8E7]/55" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FFF8E7] to-transparent" />
         </div>
-        <div className="relative mx-auto flex min-h-[540px] max-w-7xl flex-col justify-center px-4 py-14 md:min-h-[600px] md:px-8">
-          <div className="max-w-2xl">
-            <h1 className="font-serif text-5xl leading-[1.04] text-[#5e1414] sm:text-6xl lg:text-7xl">
+        <div className="relative mx-auto flex min-h-[540px] max-w-7xl flex-col justify-center px-4 py-12 sm:py-14 md:min-h-[600px] md:px-8">
+          <div className="max-w-2xl min-w-0">
+            <h1 className="font-serif text-[40px] leading-[1.04] text-[#5e1414] sm:text-6xl lg:text-7xl">
               Varanasi is not seen.<br />
               <span className="italic text-[#D96C06]">It is experienced.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4a3a2c] md:text-lg">
               Five ways to be present — on the river, in the lanes, at prayer, at the table and with the people who make this city.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#exp-01" className="rounded-md bg-[#7B1E1E] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#5e1414]">Explore the Experiences <span aria-hidden="true">↓</span></a>
-              <a href="https://www.youtube.com/watch?v=lQWrxP3Ol-k" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-md border border-[#7B1E1E]/50 bg-white/70 px-6 py-3 text-sm font-bold text-[#5e1414] backdrop-blur transition hover:border-[#7B1E1E] hover:bg-white">
+            <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+              <a href="#exp-01" className="rounded-md bg-[#7B1E1E] px-6 py-3 text-sm font-bold text-white text-center shadow-sm transition hover:bg-[#5e1414]">Explore the Experiences <span aria-hidden="true">↓</span></a>
+              <a href="https://www.youtube.com/watch?v=lQWrxP3Ol-k" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center sm:justify-start gap-2 rounded-md border border-[#7B1E1E]/50 bg-white/70 px-5 sm:px-6 py-3 text-sm font-bold text-[#5e1414] text-center backdrop-blur transition hover:border-[#7B1E1E] hover:bg-white">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current text-[9px]" aria-hidden="true">▶</span>
                 Watch a Morning on the Ganga
               </a>
             </div>
           </div>
-          <div className="mt-14 flex items-end justify-between gap-4">
+          <div className="mt-10 sm:mt-14 flex items-end justify-between gap-4">
             <p className="flex items-center gap-3 text-xs text-[#5e4a38] sm:text-sm">
               <span className="hidden h-px w-8 bg-[#c9a87c] sm:block" aria-hidden="true" />
               <span className="rounded bg-[#f3e3c3]/85 px-3 py-1.5 backdrop-blur">Sunrise boat ride • Dashashwamedh Ghat to Assi Ghat</span>
@@ -118,7 +118,7 @@ export default function Experience() {
       </section>
 
       {/* Breadcrumb + scroll cue */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 pt-5 text-sm md:px-8">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 pt-5 text-sm md:px-8">
         <nav aria-label="Breadcrumb" className="text-[#7a6753]">
           <Link href="/" className="hover:text-[#7B1E1E]">Home</Link>
           <span className="mx-2" aria-hidden="true">/</span>
@@ -129,9 +129,9 @@ export default function Experience() {
 
       {/* Five-item jump nav */}
       <nav aria-label="Experiences" className="mx-auto max-w-7xl px-4 pt-5 md:px-8">
-        <div className="flex gap-2 overflow-x-auto pb-3 lg:grid lg:grid-cols-5 lg:overflow-visible">
+        <div className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 lg:grid lg:grid-cols-5 lg:overflow-visible">
           {exps.map((e) => (
-            <a key={e.slug} href={`#exp-${e.n}`} className="group flex min-w-[218px] items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-white/70 lg:min-w-0">
+            <a key={e.slug} href={`#exp-${e.n}`} className="group flex min-w-[218px] snap-start items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-white/70 lg:min-w-0">
               <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-[#e8dcc8] transition group-hover:ring-[#E67E22]">
                 <Image src={extra[e.slug].thumb} alt="" fill sizes="56px" className="object-cover" />
               </span>
@@ -157,7 +157,7 @@ export default function Experience() {
                 <p className="flex items-center gap-2 text-xs font-bold tracking-[0.28em] text-[#D96C06]">
                   <span className="font-serif text-base tracking-normal" aria-hidden="true">≈</span> {e.n} — {e.tag}
                 </p>
-                <h2 className="mt-2 font-serif text-4xl text-[#5e1414] md:text-[44px] md:leading-tight">
+                <h2 className="mt-2 font-serif text-[32px] leading-tight sm:text-4xl text-[#5e1414] md:text-[44px] md:leading-tight">
                   <Link href={`/experience/${e.slug}`} className="transition hover:text-[#7B1E1E]">{e.title}</Link>
                 </h2>
                 <p className="mt-3 max-w-xl leading-relaxed text-[#4a3a2c]">{e.desc}</p>
@@ -192,7 +192,7 @@ export default function Experience() {
                   </div>
                 </details>
 
-                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2">
                   <Link href={`/experience/${e.slug}`} className="font-bold text-[#7B1E1E] underline decoration-[#E67E22] decoration-2 underline-offset-4 transition hover:text-[#D96C06]">
                     {x.linkLabel} <span aria-hidden="true">→</span>
                   </Link>
@@ -205,7 +205,7 @@ export default function Experience() {
                 <Link href={`/experience/${e.slug}`} aria-label={`${e.title} — read more`} className="group relative block h-72 overflow-hidden rounded-xl shadow-md sm:h-96 lg:h-[420px]">
                   <Image src={e.image} alt={e.title} fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
                   <span className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/65 to-transparent" aria-hidden="true" />
-                  <span className={`absolute bottom-4 z-10 max-w-[70%] text-xs leading-snug text-white drop-shadow sm:max-w-[calc(73%-2.75rem)] sm:text-sm ${imageRight ? 'left-4' : 'right-4 text-right'}`}>{x.caption}</span>
+                  <span className={`absolute bottom-4 z-10 max-w-[calc(100%-2rem)] text-xs leading-snug text-white drop-shadow sm:max-w-[calc(73%-2.75rem)] sm:text-sm ${imageRight ? 'left-4' : 'left-4 sm:left-auto sm:right-4 sm:text-right'}`}>{x.caption}</span>
                   <span className="absolute right-4 top-4 rounded-full bg-black/45 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">{e.best}</span>
                 </Link>
                 <Link href={`/experience/${e.slug}`} aria-label={`${e.title} — read more`} className={`absolute bottom-4 z-20 hidden w-[27%] overflow-hidden rounded-lg border-4 border-[#FFF8E7] shadow-lg transition hover:-translate-y-0.5 sm:block ${imageRight ? 'right-4' : 'left-4'}`}>
@@ -223,15 +223,15 @@ export default function Experience() {
       <section className="relative overflow-hidden bg-[#6d1616] text-white">
         <span className="pointer-events-none absolute -right-6 top-1/2 -translate-y-1/2 select-none font-serif text-[220px] leading-none text-white/5" aria-hidden="true">≈</span>
         <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-7 px-4 py-12 md:px-8">
-          <div className="max-w-2xl">
-            <h2 className="font-serif text-3xl leading-tight md:text-4xl">Let the river set the pace of your journey.</h2>
+          <div className="max-w-2xl min-w-0">
+            <h2 className="font-serif text-[28px] leading-tight sm:text-3xl md:text-4xl">Let the river set the pace of your journey.</h2>
             <p className="mt-3 leading-relaxed text-[#f3e3c3]">
               Tell us how you travel, and we will shape the experiences around you — slowly, personally, and with care.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/contact" className="rounded-full bg-[#E67E22] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#D96C06]">Plan Your Journey <span aria-hidden="true">→</span></Link>
-            <Link href="/contact" className="rounded-full border border-white/60 px-7 py-3.5 text-sm font-bold text-white transition hover:border-white hover:bg-white/10">Talk to a Local Host</Link>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+            <Link href="/contact" className="rounded-full bg-[#E67E22] px-7 py-3.5 text-sm font-bold text-white text-center transition hover:bg-[#D96C06]">Plan Your Journey <span aria-hidden="true">→</span></Link>
+            <Link href="/contact" className="rounded-full border border-white/60 px-7 py-3.5 text-sm font-bold text-white text-center transition hover:border-white hover:bg-white/10">Talk to a Local Host</Link>
           </div>
         </div>
       </section>

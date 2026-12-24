@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-const inputCls = 'w-full border border-[#E3D2B8] bg-white rounded-lg px-4 py-2.5 mt-1.5 text-[15px] outline-none focus:border-[#E67E22] focus:ring-2 focus:ring-[#E67E22]/20'
+const inputCls = 'block w-full min-w-0 max-w-full border border-[#E3D2B8] bg-white rounded-lg px-4 py-2.5 mt-1.5 text-base sm:text-[15px] outline-none focus:border-[#E67E22] focus:ring-2 focus:ring-[#E67E22]/20'
 const labelCls = 'font-semibold block text-sm text-[#3A2418]'
 
 const trust = [
@@ -18,17 +18,17 @@ const rows = [
 
 export default function Contact() {
   return (
-    <div className="bg-[#FFF8E7] text-[#3A2418]">
-      <div className="max-w-7xl mx-auto px-5 md:px-8 py-10 md:py-12 grid lg:grid-cols-[1.12fr_0.88fr] gap-8 items-start">
+    <div className="bg-[#FFF8E7] text-[#3A2418] overflow-x-clip">
+      <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-10 md:py-12 grid lg:grid-cols-[1.12fr_0.88fr] gap-8 items-start">
         {/* Left: hero + form */}
         <div>
           <div className="text-center px-2">
-            <p className="flex items-center justify-center gap-3 tracking-[0.32em] text-[11px] md:text-xs font-bold text-[#7B1E1E]"><span className="w-10 h-px bg-[#E67E22]" />CONTACT&nbsp;&nbsp;/&nbsp;&nbsp;PLAN MY TRIP<span className="w-10 h-px bg-[#E67E22]" /></p>
-            <h1 className="font-serif text-[42px] md:text-6xl leading-[1.08] text-[#5E1414] mt-4">Tell us your dates,<br />we will <span className="italic text-[#E67E22] underline decoration-[#E67E22]/50 decoration-2 underline-offset-8">design</span> your days.</h1>
+            <p className="flex items-center justify-center gap-2 sm:gap-3 tracking-[0.16em] sm:tracking-[0.32em] text-[11px] md:text-xs font-bold text-[#7B1E1E]"><span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]" />CONTACT&nbsp;&nbsp;/&nbsp;&nbsp;PLAN MY TRIP<span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]" /></p>
+            <h1 className="font-serif text-[36px] sm:text-[42px] md:text-6xl leading-[1.08] text-[#5E1414] mt-4">Tell us your dates,<br />we will <span className="italic text-[#E67E22] underline decoration-[#E67E22]/50 decoration-2 underline-offset-8">design</span> your days.</h1>
             <p className="mt-5 text-[15px] leading-relaxed text-[#5A4636] max-w-lg mx-auto">Share a few details and our Varanasi-based team will craft a calm, personal journey around the ghats, aartis, lanes and river — at your pace.</p>
-            <div className="flex flex-wrap justify-center mt-7 text-left">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-center items-start w-fit sm:w-auto mx-auto mt-7 text-left gap-3 sm:gap-0">
               {trust.map((t, i) => (
-                <div key={t.title} className={`flex items-center gap-3 px-4 py-1 text-[#B45A12] ${i > 0 ? 'border-l border-[#E3D2B8]' : ''}`}>
+                <div key={t.title} className={`flex items-center gap-3 px-0 sm:px-4 py-1 text-[#B45A12] ${i > 0 ? 'sm:border-l border-[#E3D2B8]' : ''}`}>
                   {t.icon}
                   <span><b className="block text-sm text-[#3A2418]">{t.title}</b><span className="text-xs text-[#6B5543]">{t.sub}</span></span>
                 </div>
@@ -36,12 +36,12 @@ export default function Contact() {
             </div>
           </div>
 
-          <form className="bg-white border border-[#EFE0C6] p-6 md:p-8 rounded-3xl shadow-sm mt-9">
+          <form className="bg-white border border-[#EFE0C6] p-5 sm:p-6 md:p-8 rounded-3xl shadow-sm mt-9 min-w-0">
             <div className="flex flex-wrap items-end justify-between gap-2">
-              <h2 className="font-serif text-3xl text-[#5E1414]">Begin your enquiry</h2>
+              <h2 className="font-serif text-[26px] sm:text-3xl text-[#5E1414]">Begin your enquiry</h2>
               <p className="text-xs text-[#6B5543] pb-1">◷&nbsp; We usually reply within 12 hours.</p>
             </div>
-            <div className="grid sm:grid-cols-2 gap-x-5 gap-y-4 mt-6">
+            <div className="grid sm:grid-cols-2 gap-x-5 gap-y-4 mt-6 [&>*]:min-w-0">
               <div><label htmlFor="name" className={labelCls}>Name <span className="text-[#C0392B]">*</span></label><input id="name" name="name" type="text" required autoComplete="name" placeholder="Your full name" className={inputCls} /></div>
               <div><label htmlFor="country" className={labelCls}>Country <span className="text-[#C0392B]">*</span></label><input id="country" name="country" type="text" required autoComplete="country-name" placeholder="Where you are travelling from" className={inputCls} /></div>
               <div><label htmlFor="email" className={labelCls}>Email <span className="text-[#C0392B]">*</span></label><input id="email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={inputCls} /></div>
@@ -60,21 +60,21 @@ export default function Contact() {
 
         {/* Right: image + speak */}
         <div>
-          <div className="relative h-[340px] md:h-[400px] rounded-3xl overflow-hidden shadow-sm">
+          <div className="relative h-[300px] sm:h-[340px] md:h-[400px] rounded-3xl overflow-hidden shadow-sm">
             <Image src="/images/contact-river.jpg" alt="Diyas floating on the Ganges at dusk near Dashashwamedh Ghat" fill className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-            <div className="absolute bottom-0 left-0 p-6 text-white">
-              <p className="text-[26px] leading-tight font-serif italic">The river at dusk,<br />as it glows for you.</p>
+            <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 text-white">
+              <p className="text-2xl sm:text-[26px] leading-tight font-serif italic">The river at dusk,<br />as it glows for you.</p>
               <p className="mt-2 text-sm text-white/90">Ganga Aarti, Dashashwamedh Ghat</p>
             </div>
           </div>
 
-          <div className="bg-[#FFFBF0] border border-[#EFE0C6] p-6 md:p-7 rounded-3xl shadow-sm mt-6">
-            <h2 className="font-serif text-[28px] text-[#5E1414]">Speak with us</h2>
+          <div className="bg-[#FFFBF0] border border-[#EFE0C6] p-5 sm:p-6 md:p-7 rounded-3xl shadow-sm mt-6 min-w-0">
+            <h2 className="font-serif text-[26px] sm:text-[28px] text-[#5E1414]">Speak with us</h2>
             <p className="text-sm text-[#6B5543] mt-1">Prefer to talk first? Reach us directly —</p>
             <div className="space-y-4 mt-5">
               {rows.map((r) => {
-                const inner = (<><span className="w-11 h-11 rounded-full bg-[#FBEED3] text-[#7B1E1E] flex items-center justify-center shrink-0">{r.icon}</span><span><span className="block text-xs text-[#6B5543]">{r.label}</span><b className="block text-[15px] text-[#3A2418]">{r.value}</b><span className="block text-xs text-[#6B5543]">{r.sub}</span></span></>)
+                const inner = (<><span className="w-11 h-11 rounded-full bg-[#FBEED3] text-[#7B1E1E] flex items-center justify-center shrink-0">{r.icon}</span><span className="min-w-0"><span className="block text-xs text-[#6B5543]">{r.label}</span><b className="block text-[15px] text-[#3A2418] break-words">{r.value}</b><span className="block text-xs text-[#6B5543]">{r.sub}</span></span></>)
                 return r.href ? <a key={r.label} href={r.href} className="flex items-center gap-4 hover:opacity-80 transition">{inner}</a> : <div key={r.label} className="flex items-center gap-4">{inner}</div>
               })}
             </div>
@@ -86,7 +86,7 @@ export default function Contact() {
             <p className="text-xs text-[#6B5543] text-center mt-3">Prefer email? Write to <a href="mailto:hello@gangasoul.com" className="underline text-[#7B1E1E]">hello@gangasoul.com</a></p>
           </div>
 
-          <div className="flex items-center gap-3 mt-5 px-1">
+          <div className="flex flex-wrap items-center gap-3 mt-5 px-1">
             <span className="flex -space-x-2">{['A', 'M', 'S'].map((n) => <span key={n} className="w-9 h-9 rounded-full bg-[#7B1E1E] text-[#FFF3D6] border-2 border-[#FFF8E7] flex items-center justify-center text-xs font-bold">{n}</span>)}</span>
             <span className="text-xs leading-relaxed text-[#6B5543]"><b className="text-[#3A2418]">Trusted by travellers</b><br />from 20+ countries&nbsp; <span className="text-[#E67E22] tracking-widest">★★★★★</span></span>
           </div>

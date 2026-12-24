@@ -12,25 +12,25 @@ const icons: Record<string, ReactNode> = {
 
 export default function About() {
   return (
-    <div className="bg-[#FFF8E7] text-[#3A2418]">
+    <div className="bg-[#FFF8E7] text-[#3A2418] overflow-x-clip">
       {/* Hero */}
       <section className="relative min-h-[380px] md:min-h-[430px] flex items-center text-[#FFF3D6] overflow-hidden">
         <Image src="/images/about-hero.jpg" alt="A boatman at sunrise on the Ganges in Varanasi" fill className="object-cover" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent" />
-        <div className="relative max-w-7xl mx-auto px-5 md:px-8 w-full py-14">
-          <p className="flex items-center gap-3 tracking-[0.32em] text-[11px] md:text-xs font-semibold"><span className="w-8 h-px bg-[#E67E22]" />ABOUT US&nbsp;&nbsp;—&nbsp;&nbsp;SINCE VARANASI</p>
-          <h1 className="font-serif text-5xl md:text-6xl leading-[1.05] mt-4">We grew up on<br /><span className="italic font-light">these ghats.</span></h1>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-5 md:px-8 w-full pt-14 pb-20 sm:py-14 min-w-0">
+          <p className="flex items-center gap-3 tracking-[0.18em] sm:tracking-[0.32em] text-[11px] md:text-xs font-semibold"><span className="w-6 sm:w-8 shrink-0 h-px bg-[#E67E22]" />ABOUT US&nbsp;&nbsp;—&nbsp;&nbsp;SINCE VARANASI</p>
+          <h1 className="font-serif text-[40px] sm:text-5xl md:text-6xl leading-[1.05] mt-4">We grew up on<br /><span className="italic font-light">these ghats.</span></h1>
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/90">Ganga Soul was born here — not in an office, but on wooden boats, temple steps and quiet lanes along the river we call home.</p>
           <a href="#our-story" className="inline-block mt-6 text-sm border-b border-[#E67E22] pb-1 hover:text-white">Discover our story&nbsp; ↓</a>
         </div>
-        <p className="absolute bottom-5 right-6 md:right-10 text-xs text-white/90 border-l border-white/60 pl-3 leading-relaxed">Dawn on the Ganges,<br />near Dasaswamedh Ghat</p>
+        <p className="absolute bottom-5 right-4 sm:right-6 md:right-10 text-[11px] sm:text-xs text-white/90 border-l border-white/60 pl-3 leading-relaxed">Dawn on the Ganges,<br />near Dasaswamedh Ghat</p>
       </section>
 
       {/* Story */}
-      <section id="our-story" className="max-w-7xl mx-auto px-5 md:px-8 py-12 md:py-16 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center scroll-mt-24">
+      <section id="our-story" className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-12 md:py-16 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center scroll-mt-24">
         <div>
-          <p className="flex items-center gap-3 tracking-[0.32em] text-[11px] font-bold text-[#E67E22]">OUR STORY<span className="w-10 h-px bg-[#E67E22]/60" /></p>
-          <h2 className="font-serif text-4xl md:text-[44px] leading-[1.12] text-[#5E1414] mt-3">Slow travel, rooted in<br />the <span className="italic text-[#E67E22]">soul</span> of Varanasi.</h2>
+          <p className="flex items-center gap-3 tracking-[0.22em] sm:tracking-[0.32em] text-[11px] font-bold text-[#E67E22]">OUR STORY<span className="w-8 sm:w-10 h-px bg-[#E67E22]/60" /></p>
+          <h2 className="font-serif text-[32px] sm:text-4xl md:text-[44px] leading-[1.12] text-[#5E1414] mt-3">Slow travel, rooted in<br />the <span className="italic text-[#E67E22]">soul</span> of Varanasi.</h2>
           <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-[#5A4636] max-w-xl">
             <p>We are not a tour company that visits Varanasi. We are sons and daughters of this city — boatmen, guides, teachers and hosts who have spent our lives on its ghats, in its galis and beside the river.</p>
             <p>We started Ganga Soul because we believe Varanasi cannot be rushed or reduced to a checklist. It is to be felt — in the first aarti lamp at dawn, in a conversation over chai, in the weave of a saree and the quiet of an old temple courtyard. Our journeys are small, unhurried and deeply personal, shaped by the people and places that made us.</p>
@@ -41,12 +41,12 @@ export default function About() {
         </div>
         <div className="relative mr-3 mb-8 lg:mb-6">
           <div className="absolute -top-3 -right-3 w-full h-full rounded-[28px] bg-[#F2B879]" aria-hidden="true" />
-          <div className="relative h-[380px] md:h-[440px] rounded-[28px] overflow-hidden">
+          <div className="relative h-[320px] sm:h-[380px] md:h-[440px] rounded-[28px] overflow-hidden">
             <Image src="/images/about-story.jpg" alt="A Ganga Soul guide smiling on the ghats of Varanasi" fill className="object-cover" />
-            <p className="absolute bottom-4 right-5 text-[11px] text-white border-l border-white/70 pl-2 leading-relaxed drop-shadow">Dawn on the Ganges,<br />near Dasaswamedh Ghat</p>
+            <p className="absolute bottom-4 right-4 sm:right-5 text-[11px] text-white border-l border-white/70 pl-2 leading-relaxed drop-shadow">Dawn on the Ganges,<br />near Dasaswamedh Ghat</p>
           </div>
-          <figure className="absolute -bottom-8 -left-2 md:-left-8 bg-[#FFFBF0] border border-[#EAD9BE] rounded-2xl shadow-lg px-5 py-4 max-w-[280px]">
-            <blockquote className="font-serif text-[17px] leading-snug text-[#5E1414]">“Varanasi is not a place you visit. It is a feeling you carry with you.”</blockquote>
+          <figure className="absolute -bottom-8 left-0 sm:-left-2 md:-left-8 bg-[#FFFBF0] border border-[#EAD9BE] rounded-2xl shadow-lg px-4 sm:px-5 py-4 max-w-[min(280px,calc(100vw-2.5rem))]">
+            <blockquote className="font-serif text-base sm:text-[17px] leading-snug text-[#5E1414]">“Varanasi is not a place you visit. It is a feeling you carry with you.”</blockquote>
             <figcaption className="tracking-[0.18em] text-[9px] text-[#8A6D55] mt-3 leading-relaxed">RAJESH MISHRA —<br />FOUNDER &amp; LEAD GUIDE, GANGA SOUL</figcaption>
           </figure>
         </div>
@@ -54,12 +54,12 @@ export default function About() {
 
       {/* Why */}
       <section className="bg-[#FDF1DC]/70 border-y border-[#F0DFC2]">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 py-12 md:py-14">
-          <p className="flex items-center justify-center gap-3 tracking-[0.32em] text-[11px] font-bold text-[#B45A12] text-center"><span className="w-10 h-px bg-[#E67E22]/60" />WHY TRAVEL WITH GANGA SOUL<span className="w-10 h-px bg-[#E67E22]/60" /></p>
-          <h2 className="font-serif text-3xl md:text-4xl text-center mt-3 text-[#3A2418]">Travel the way Varanasi <span className="italic text-[#E67E22]">deserves</span> to be travelled.</h2>
+        <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-12 md:py-14">
+          <p className="flex items-center justify-center gap-2 sm:gap-3 tracking-[0.16em] sm:tracking-[0.32em] text-[11px] font-bold text-[#B45A12] text-center"><span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" />WHY TRAVEL WITH GANGA SOUL<span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" /></p>
+          <h2 className="font-serif text-[28px] leading-tight sm:text-3xl md:text-4xl text-center mt-3 text-[#3A2418]">Travel the way Varanasi <span className="italic text-[#E67E22]">deserves</span> to be travelled.</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-9">
             {aboutValues.map((c) => (
-              <Link key={c.slug} href={`/about/${c.slug}`} className="relative bg-white border border-[#EFE0C6] p-6 pt-7 rounded-2xl shadow-sm text-center hover:shadow-xl hover:-translate-y-1 transition block group">
+              <Link key={c.slug} href={`/about/${c.slug}`} className="relative bg-white border border-[#EFE0C6] p-5 sm:p-6 pt-7 rounded-2xl shadow-sm text-center min-w-0 hover:shadow-xl hover:-translate-y-1 transition block group">
                 <span className="mx-auto w-14 h-14 rounded-full bg-[#FBEED3] text-[#B45A12] flex items-center justify-center">{icons[c.slug]}</span>
                 <h3 className="font-serif text-lg mt-4 group-hover:text-[#7B1E1E]">{c.title}</h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-[#6B5543]">{c.desc}</p>
@@ -73,7 +73,7 @@ export default function About() {
             {aboutPeople.map((c) => (
               <Link key={c.slug} href={`/about/${c.slug}`} className="bg-[#FFFBF0] border border-[#EFE0C6] rounded-2xl overflow-hidden group hover:shadow-xl hover:-translate-y-1 transition block">
                 <div className="relative h-44 overflow-hidden"><Image src={c.image} alt={c.title} fill className="object-cover group-hover:scale-105 transition duration-500" /></div>
-                <div className="p-5"><p className="text-[10px] tracking-[0.24em] font-bold text-[#B45A12]">{c.eyebrow}</p><h3 className="font-serif text-lg mt-1 group-hover:text-[#7B1E1E]">{c.title}</h3><p className="text-[13px] leading-relaxed text-[#6B5543] mt-1">{c.desc}</p></div>
+                <div className="p-5 min-w-0"><p className="text-[10px] tracking-[0.18em] sm:tracking-[0.24em] font-bold text-[#B45A12]">{c.eyebrow}</p><h3 className="font-serif text-lg mt-1 group-hover:text-[#7B1E1E]">{c.title}</h3><p className="text-[13px] leading-relaxed text-[#6B5543] mt-1">{c.desc}</p></div>
               </Link>
             ))}
           </div>

@@ -56,14 +56,14 @@ export default function Places() {
   const shown = [...filtered].sort((a, b) => sort === 'az' ? a.name.localeCompare(b.name) : sort === 'category' ? a.category.localeCompare(b.category) || a.name.localeCompare(b.name) : 0)
 
   return (
-    <div className="bg-[#FFF8E7]">
+    <div className="bg-[#FFF8E7] overflow-x-clip">
       {/* Hero */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 lg:pt-14">
-        <div className="grid lg:grid-cols-2 gap-10 items-center">
-          <div>
-            <p className="flex items-center gap-3 tracking-[0.28em] text-xs sm:text-sm font-semibold text-[#B85C0E]"><span className="inline-block w-8 h-px bg-[#E67E22]" />EXPLORE VARANASI &amp; BEYOND</p>
-            <h1 className="mt-4 text-6xl sm:text-7xl xl:text-8xl leading-[0.95] text-[#5E1414]">Places <span className="italic font-normal text-[#E67E22] text-5xl sm:text-6xl xl:text-7xl">to Discover</span></h1>
-            <p className="mt-6 text-lg text-[#4A3A2E] leading-relaxed max-w-xl">From the timeless ghats of the Ganga to sacred temples and ancient sites — handpicked places that hold the soul of Kashi and its timeless neighbours. Each one carries its story, what to expect, and the small etiquette that helps you arrive at ease.</p>
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 lg:pt-14">
+        <div className="grid lg:grid-cols-2 gap-7 sm:gap-10 items-center">
+          <div className="min-w-0">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-2 tracking-[0.18em] sm:tracking-[0.28em] text-[11px] sm:text-sm font-semibold text-[#B85C0E]"><span className="inline-block w-8 h-px bg-[#E67E22] shrink-0" />EXPLORE VARANASI &amp; BEYOND</p>
+            <h1 className="mt-4 text-5xl sm:text-7xl xl:text-8xl leading-[0.95] text-[#5E1414] break-words">Places <span className="italic font-normal text-[#E67E22] text-4xl sm:text-6xl xl:text-7xl">to Discover</span></h1>
+            <p className="mt-5 sm:mt-6 text-base sm:text-lg text-[#4A3A2E] leading-relaxed max-w-xl">From the timeless ghats of the Ganga to sacred temples and ancient sites — handpicked places that hold the soul of Kashi and its timeless neighbours. Each one carries its story, what to expect, and the small etiquette that helps you arrive at ease.</p>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-sm font-medium text-[#3A2A20]">
               {[{ icon: paths.lotus, label: 'Curated Local Experiences' }, { icon: paths.compass, label: 'Authentic & Slow Travel' }, { icon: paths.heart, label: 'Soulful Journeys' }].map((chip, i) => (
                 <span key={chip.label} className={`flex items-center gap-2.5 ${i > 0 ? 'sm:border-l sm:border-[#E3CFA3] sm:pl-6' : ''}`}>
@@ -74,30 +74,30 @@ export default function Places() {
           </div>
           <div className="relative h-72 sm:h-96 lg:h-[430px] rounded-[1.75rem] overflow-hidden shadow-xl">
             <Image src="/images/places-header.jpg" alt="Varanasi ghats at sunset" fill className="object-cover" priority sizes="(max-width:1024px) 100vw, 50vw" />
-            <span className="absolute bottom-5 left-5 flex items-center gap-2 bg-[#FFF3D6]/90 backdrop-blur px-4 py-2.5 rounded-full text-sm sm:text-base font-medium text-[#4A2A18] shadow"><Icon d={paths.pin} className="w-5 h-5 text-[#7B1E1E]" />Varanasi • Kashi • The Eternal City</span>
+            <span className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-auto max-w-[calc(100%-2rem)] sm:max-w-none flex flex-wrap items-center gap-2 bg-[#FFF3D6]/90 backdrop-blur px-4 py-2.5 rounded-2xl sm:rounded-full text-[13px] sm:text-base font-medium text-[#4A2A18] shadow"><Icon d={paths.pin} className="w-5 h-5 text-[#7B1E1E] shrink-0" />Varanasi • Kashi • The Eternal City</span>
           </div>
         </div>
       </section>
 
       {/* Filters */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex gap-2.5 flex-wrap" role="group" aria-label="Filter places by category">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-4">
+          <div className="flex gap-2 sm:gap-2.5 flex-wrap min-w-0" role="group" aria-label="Filter places by category">
             {cats.map((c) => (
-              <button key={c} onClick={() => pickCat(c)} aria-pressed={cat === c} className={cat === c ? 'flex items-center gap-2 bg-[#7B1E1E] text-white px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer shadow' : 'flex items-center gap-2 border border-[#D9C29A] bg-[#FFFDF6] text-[#3A2A20] px-5 py-2.5 rounded-full text-sm font-medium cursor-pointer hover:border-[#7B1E1E] hover:text-[#7B1E1E] transition'}>
-                <Icon d={catIcon[c]} className="w-[18px] h-[18px]" />{c}
+              <button key={c} onClick={() => pickCat(c)} aria-pressed={cat === c} className={cat === c ? 'flex items-center gap-2 bg-[#7B1E1E] text-white px-4 sm:px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer shadow' : 'flex items-center gap-2 border border-[#D9C29A] bg-[#FFFDF6] text-[#3A2A20] px-4 sm:px-5 py-2.5 rounded-full text-sm font-medium cursor-pointer hover:border-[#7B1E1E] hover:text-[#7B1E1E] transition'}>
+                <Icon d={catIcon[c]} className="w-[18px] h-[18px] shrink-0" />{c}
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap gap-3">
-            <label className="relative">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 w-full sm:w-auto min-w-0">
+            <label className="relative block w-full sm:w-auto min-w-0">
               <span className="sr-only">Search places</span>
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8A6D4F]"><Icon d={paths.search} /></span>
-              <input type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search places…" className="border border-[#D9C29A] bg-[#FFFDF6] rounded-full pl-11 pr-5 py-2.5 text-sm w-60 outline-none focus:border-[#7B1E1E]" />
+              <input type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search places…" className="border border-[#D9C29A] bg-[#FFFDF6] rounded-full pl-11 pr-5 py-2.5 text-sm w-full sm:w-60 max-w-full outline-none focus:border-[#7B1E1E]" />
             </label>
-            <label className="relative">
+            <label className="relative block w-full sm:w-auto min-w-0">
               <span className="sr-only">Sort places</span>
-              <select value={sort} onChange={(e) => setSort(e.target.value)} className="appearance-none border border-[#D9C29A] bg-[#FFFDF6] rounded-full pl-5 pr-10 py-2.5 text-sm font-medium cursor-pointer outline-none focus:border-[#7B1E1E]">
+              <select value={sort} onChange={(e) => setSort(e.target.value)} className="appearance-none border border-[#D9C29A] bg-[#FFFDF6] rounded-full pl-5 pr-10 py-2.5 text-sm font-medium cursor-pointer outline-none focus:border-[#7B1E1E] w-full sm:w-auto max-w-full">
                 <option value="loved">Sort: Most Loved</option>
                 <option value="az">Sort: Name A–Z</option>
                 <option value="category">Sort: Category</option>
@@ -111,22 +111,22 @@ export default function Places() {
 
       {/* Cards */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {shown.map((place) => (
-            <article key={place.slug} className="relative bg-[#FFFDF6] rounded-[1.35rem] border border-[#EFE0C0] shadow-sm overflow-hidden group hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
+            <article key={place.slug} className="relative bg-[#FFFDF6] rounded-[1.35rem] border border-[#EFE0C0] shadow-sm overflow-hidden group hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col min-w-0">
               <Link href={`/places/${place.slug}`} aria-label={`Explore ${place.name}`} className="absolute inset-0 z-10" />
               <div className="relative h-56 overflow-hidden shrink-0">
                 <Image src={place.image} alt={place.name} fill className="object-cover group-hover:scale-105 transition duration-500" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw" />
                 <span className={`absolute top-4 left-4 ${badgeColour[place.category] || 'bg-[#7B1E1E]'} text-white px-3 py-1 rounded-md text-[11px] font-bold tracking-widest uppercase shadow`}>{place.category}</span>
               </div>
-              <div className="p-6 flex flex-col grow">
-                <h2 className="text-[1.65rem] leading-tight text-[#5E1414]">{place.name}</h2>
-                <p className="mt-1.5 flex items-center gap-1.5 text-sm text-[#6B5138]"><Icon d={paths.pin} className="w-4 h-4 text-[#B85C0E] shrink-0" />{locationLine[place.slug] || `Varanasi • ${place.category}`}</p>
-                <p className="mt-3 text-[15px] text-[#55453A] leading-relaxed line-clamp-3">{place.desc}</p>
+              <div className="p-5 sm:p-6 flex flex-col grow min-w-0">
+                <h2 className="text-2xl sm:text-[1.65rem] leading-tight text-[#5E1414] break-words">{place.name}</h2>
+                <p className="mt-1.5 flex items-start sm:items-center gap-1.5 text-sm text-[#6B5138] break-words"><Icon d={paths.pin} className="w-4 h-4 mt-0.5 sm:mt-0 text-[#B85C0E] shrink-0" />{locationLine[place.slug] || `Varanasi • ${place.category}`}</p>
+                <p className="mt-3 text-[15px] text-[#55453A] leading-relaxed line-clamp-3 break-words">{place.desc}</p>
                 <div className="mt-auto pt-5">
-                  <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#EFE0C0] text-[13px]">
-                    <span className="flex items-center gap-4 text-[#55453A]">
-                      <span className="flex items-center gap-1.5"><Icon d={paths.clock} className="w-4 h-4 text-[#7B1E1E]" />Best: {place.bestTime}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-4 border-t border-[#EFE0C0] text-[13px]">
+                    <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[#55453A] min-w-0">
+                      <span className="flex items-center gap-1.5 break-words"><Icon d={paths.clock} className="w-4 h-4 text-[#7B1E1E] shrink-0" />Best: {place.bestTime}</span>
                       <span className="hidden xl:flex items-center gap-1.5"><Icon d={paths.walk} className="w-4 h-4 text-[#7B1E1E]" />{place.time}</span>
                     </span>
                     <span className="font-semibold text-[#7B1E1E] whitespace-nowrap group-hover:gap-2 flex items-center gap-1 transition-all">Explore Place <span aria-hidden="true">→</span></span>
@@ -142,15 +142,15 @@ export default function Places() {
 
       {/* Bottom CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-14 pt-2">
-        <div className="relative bg-[#FDF0D2] border border-[#EAD9B8] rounded-[1.75rem] px-6 py-8 sm:px-10 flex flex-wrap items-center gap-6 overflow-hidden">
-          <span className="w-16 h-16 rounded-full bg-[#7B1E1E] text-[#F5C97B] flex items-center justify-center shrink-0 shadow"><Icon d={paths.lotus} className="w-9 h-9" /></span>
-          <div className="grow min-w-56">
-            <h2 className="text-3xl sm:text-4xl text-[#5E1414]">Can’t decide where to begin?</h2>
-            <p className="mt-2 text-[#55453A] max-w-2xl">Let our local hosts craft a soulful itinerary around the places that move you — so nothing sacred is rushed, and nothing beautiful is missed.</p>
+        <div className="relative bg-[#FDF0D2] border border-[#EAD9B8] rounded-[1.75rem] px-5 py-7 sm:px-10 sm:py-8 flex flex-col items-start sm:flex-row sm:flex-wrap sm:items-center gap-5 sm:gap-6 overflow-hidden">
+          <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#7B1E1E] text-[#F5C97B] flex items-center justify-center shrink-0 shadow"><Icon d={paths.lotus} className="w-8 h-8 sm:w-9 sm:h-9" /></span>
+          <div className="grow min-w-0 sm:min-w-56">
+            <h2 className="text-[1.7rem] leading-tight sm:text-4xl text-[#5E1414] break-words">Can’t decide where to begin?</h2>
+            <p className="mt-2 text-[#55453A] max-w-2xl break-words">Let our local hosts craft a soulful itinerary around the places that move you — so nothing sacred is rushed, and nothing beautiful is missed.</p>
           </div>
-          <div className="flex gap-3 flex-wrap">
-            <Link href="/contact" className="border border-[#7B1E1E] text-[#7B1E1E] bg-[#FFFDF6]/60 px-6 py-3 rounded-full font-semibold hover:bg-[#7B1E1E] hover:text-white transition">Talk to a Local Expert →</Link>
-            <Link href="/experience" className="bg-[#7B1E1E] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#5E1414] transition shadow">View All Experiences →</Link>
+          <div className="flex flex-col sm:flex-row gap-3 sm:flex-wrap w-full sm:w-auto">
+            <Link href="/contact" className="border border-[#7B1E1E] text-[#7B1E1E] bg-[#FFFDF6]/60 px-6 py-3 rounded-full font-semibold hover:bg-[#7B1E1E] hover:text-white transition text-center">Talk to a Local Expert →</Link>
+            <Link href="/experience" className="bg-[#7B1E1E] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#5E1414] transition shadow text-center">View All Experiences →</Link>
           </div>
         </div>
       </section>

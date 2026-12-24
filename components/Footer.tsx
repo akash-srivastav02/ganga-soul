@@ -26,14 +26,14 @@ const socials = [
 export default function Footer() {
   return (
     <footer className="bg-[#FFF8E7] border-t border-[#e8dcc8] mt-0">
-      <div className="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 min-w-0">
         <div>
           <p className="font-serif text-xl font-bold text-[#7B1E1E]">GANGA SOUL</p>
           <p className="text-[10px] tracking-[0.4em] text-[#E67E22]">VARANASI</p>
           <p className="mt-3 text-gray-600 text-sm leading-relaxed">Varanasi, felt — not just seen. Sunrise boats on the sacred river, evenings of fire and prayer, lanes older than memory, and the people who keep this ancient city alive.</p>
           <div className="flex gap-3 mt-5">
             {socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Ganga Soul on ${s.label}`} className="w-10 h-10 rounded-full bg-[#7B1E1E] text-white flex items-center justify-center hover:bg-[#E67E22] hover:-translate-y-0.5 transition duration-300">
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Ganga Soul on ${s.label}`} className="w-11 h-11 md:w-10 md:h-10 shrink-0 rounded-full bg-[#7B1E1E] text-white flex items-center justify-center hover:bg-[#E67E22] hover:-translate-y-0.5 transition duration-300">
                 <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true"><path d={s.path} /></svg>
               </a>
             ))}
@@ -41,22 +41,22 @@ export default function Footer() {
         </div>
         <div>
           <h3 className="font-serif font-bold">Explore</h3>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li><Link href="/" className="hover:text-[#7B1E1E]">Home</Link></li>
-            <li><Link href="/itinerary" className="hover:text-[#7B1E1E]">Itineraries</Link></li>
-            <li><Link href="/places" className="hover:text-[#7B1E1E]">Places</Link></li>
-            <li><Link href="/experience" className="hover:text-[#7B1E1E]">Experiences</Link></li>
-            <li><Link href="/about" className="hover:text-[#7B1E1E]">About</Link></li>
-            <li><Link href="/contact" className="hover:text-[#7B1E1E]">Plan my trip</Link></li>
+          <ul className="mt-1 md:mt-3 space-y-0 md:space-y-2 text-sm">
+            <li><Link href="/" className="flex items-center min-h-[44px] md:min-h-0 hover:text-[#7B1E1E]">Home</Link></li>
+            <li><Link href="/itinerary" className="flex items-center min-h-[44px] md:min-h-0 hover:text-[#7B1E1E]">Itineraries</Link></li>
+            <li><Link href="/places" className="flex items-center min-h-[44px] md:min-h-0 hover:text-[#7B1E1E]">Places</Link></li>
+            <li><Link href="/experience" className="flex items-center min-h-[44px] md:min-h-0 hover:text-[#7B1E1E]">Experiences</Link></li>
+            <li><Link href="/about" className="flex items-center min-h-[44px] md:min-h-0 hover:text-[#7B1E1E]">About</Link></li>
+            <li><Link href="/contact" className="flex items-center min-h-[44px] md:min-h-0 hover:text-[#7B1E1E]">Plan my trip</Link></li>
           </ul>
         </div>
         <div>
           <h3 className="font-serif font-bold">Contact</h3>
           <p className="mt-3 text-gray-600 text-sm leading-relaxed">Varanasi, Uttar Pradesh, India<br />Tell us when the river is calling you, and we will reply with a day-by-day plan made around your dates and your dreams.</p>
-          <Link href="/contact" className="inline-block mt-4 font-bold text-[#7B1E1E] text-sm">Send an enquiry →</Link>
+          <Link href="/contact" className="inline-flex items-center min-h-[44px] md:min-h-0 mt-2 md:mt-4 font-bold text-[#7B1E1E] text-sm">Send an enquiry →</Link>
         </div>
       </div>
-      <p className="text-center py-4 text-gray-500 text-sm border-t font-serif italic">© 2026 Ganga Soul, Varanasi — where the river remembers everything.</p>
+      <p className="text-center px-5 py-4 text-gray-500 text-sm border-t font-serif italic break-words">© 2026 Ganga Soul, Varanasi — where the river remembers everything.</p>
     </footer>
   )
 }

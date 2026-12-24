@@ -13,6 +13,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -20,14 +22,23 @@ body {
   color: #1a1a1a;
   font-family: var(--font-inter), "Inter", system-ui, sans-serif;
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 h1, h2, h3 {
   font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
 }
 
-img {
+img,
+video {
   max-width: 100%;
+  height: auto;
+}
+
+/* Next/Image fill images are absolutely positioned; keep their fill height. */
+img[data-nimg="fill"] {
+  height: 100%;
 }
 
 @keyframes story-slide {

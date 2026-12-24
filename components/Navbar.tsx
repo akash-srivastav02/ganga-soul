@@ -39,8 +39,8 @@ export default function Navbar() {
     >
       {isJourneys && (
         <div className="bg-[#560B14] text-[#FBE3BC] text-[12.5px]">
-          <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-            <p className="flex items-center gap-2.5">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 min-w-0">
+            <p className="flex items-center gap-2.5 min-w-0 text-[11.5px] sm:text-[12.5px] leading-snug">
               <LotusMark className="w-6 h-4 text-[#F2A65A]" />
               <span>Varanasi <span className="text-[#F2A65A]">•</span> Ayodhya <span className="text-[#F2A65A]">•</span> Lucknow — Guided spiritual journeys</span>
             </p>
@@ -55,12 +55,12 @@ export default function Navbar() {
         </div>
       )}
 
-      <nav className="max-w-[1280px] mx-auto flex justify-between items-center px-6 lg:px-10 py-4">
-        <Link href="/" className="flex items-center gap-3 leading-none">
-          <LotusMark className={isHome ? 'w-12 h-9 text-[#F2C48D]' : 'w-12 h-9 text-[#C96A24]'} />
-          <span>
-            <span className={`block font-serif text-[24px] tracking-[0.08em] ${isHome ? 'text-white' : 'text-[#6B0F1A]'}`}>GANGA SOUL</span>
-            <span className={`block text-[10px] tracking-[0.45em] mt-1 ${isHome ? 'text-[#F2C48D]' : 'text-[#C96A24]'}`}>— VARANASI —</span>
+      <nav className="max-w-[1280px] mx-auto flex justify-between items-center gap-2 px-4 sm:px-6 lg:px-10 py-3 sm:py-4 min-w-0">
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 leading-none min-w-0 min-h-[44px]">
+          <LotusMark className={isHome ? 'w-10 h-8 sm:w-12 sm:h-9 shrink-0 text-[#F2C48D]' : 'w-10 h-8 sm:w-12 sm:h-9 shrink-0 text-[#C96A24]'} />
+          <span className="min-w-0">
+            <span className={`block font-serif text-[20px] sm:text-[24px] tracking-[0.06em] sm:tracking-[0.08em] whitespace-nowrap ${isHome ? 'text-white' : 'text-[#6B0F1A]'}`}>GANGA SOUL</span>
+            <span className={`block text-[9px] sm:text-[10px] tracking-[0.35em] sm:tracking-[0.45em] mt-1 whitespace-nowrap ${isHome ? 'text-[#F2C48D]' : 'text-[#C96A24]'}`}>— VARANASI —</span>
           </span>
         </Link>
 
@@ -98,20 +98,20 @@ export default function Navbar() {
           >
             {isJourneys ? 'Plan My Journey' : 'Plan My Trip'} <span aria-hidden="true">→</span>
           </Link>
-          <button onClick={() => setOpen(!open)} className="md:hidden text-2xl px-2 cursor-pointer" aria-label="Menu" aria-expanded={open}>
+          <button onClick={() => setOpen(!open)} className="md:hidden text-2xl min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center cursor-pointer" aria-label="Menu" aria-expanded={open}>
             {open ? '✕' : '☰'}
           </button>
         </div>
       </nav>
 
       {open && (
-        <div className="md:hidden bg-[#FFF8EC] text-[#2A1410] border-t border-[#e8dcc8] px-6 py-4 space-y-3 shadow-xl">
+        <div className="md:hidden bg-[#FFF8EC] text-[#2A1410] border-t border-[#e8dcc8] px-4 sm:px-6 py-3 shadow-xl max-w-full">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block font-semibold text-[#6B0F1A]">
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="flex items-center min-h-[48px] py-2 font-semibold text-[#6B0F1A]">
               {l.label}
             </Link>
           ))}
-          <Link href="/contact" onClick={() => setOpen(false)} className="block bg-[#6B0F1A] text-white text-center px-5 py-3 rounded-full font-semibold">
+          <Link href="/contact" onClick={() => setOpen(false)} className="flex items-center justify-center min-h-[48px] mt-2 bg-[#6B0F1A] text-white text-center px-5 py-3 rounded-full font-semibold">
             Plan My Trip →
           </Link>
         </div>

@@ -21,7 +21,7 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
   const others = experiences.filter((e) => e.slug !== slug)
 
   return (
-    <div>
+    <div className="overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 pt-6">
         <nav aria-label="Breadcrumb" className="text-sm flex items-center gap-1.5 flex-wrap">
           <Link href="/experience" className="hover:text-[#7B1E1E] hover:underline underline-offset-2">Experience</Link>
@@ -31,22 +31,22 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
       </div>
 
       <section className="max-w-7xl mx-auto px-4 pt-4">
-        <div className="relative h-[400px] rounded-2xl overflow-hidden">
+        <div className="relative h-[480px] sm:h-[400px] rounded-2xl overflow-hidden">
           <Image src={exp.image} alt={exp.title} fill className="object-cover" priority />
           <div className="absolute inset-0 bg-black/40"></div>
-          <div className="absolute bottom-0 left-0 p-8 text-white">
-            <p className="tracking-[0.3em] text-sm">{exp.n} — {exp.tag}</p>
-            <h1 className="text-5xl font-bold mt-3">{exp.title}</h1>
-            <p className="mt-2 text-lg italic max-w-2xl">{exp.desc}</p>
+          <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 text-white min-w-0">
+            <p className="tracking-[0.18em] sm:tracking-[0.3em] text-xs sm:text-sm">{exp.n} — {exp.tag}</p>
+            <h1 className="text-4xl sm:text-5xl font-bold mt-3 leading-tight break-words">{exp.title}</h1>
+            <p className="mt-2 text-base sm:text-lg italic max-w-2xl">{exp.desc}</p>
             <p className="mt-4 text-sm font-bold">{exp.best} • {exp.duration} • Varanasi</p>
           </div>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-10">
-        <div className="md:col-span-2">
-          <p className="tracking-[0.3em] text-sm text-[#E67E22]">BEFORE YOU COME</p>
-          <h2 className="text-3xl font-bold mt-2">The story behind it</h2>
+      <div className="max-w-7xl mx-auto px-4 py-10 sm:py-12 grid md:grid-cols-3 gap-8 md:gap-10">
+        <div className="md:col-span-2 min-w-0">
+          <p className="tracking-[0.2em] sm:tracking-[0.3em] text-sm text-[#E67E22]">BEFORE YOU COME</p>
+          <h2 className="text-[28px] sm:text-3xl font-bold mt-2 leading-tight">The story behind it</h2>
           <p className="mt-4 text-gray-700 leading-relaxed">{exp.story}</p>
 
           <h3 className="text-2xl font-bold mt-10">What to expect</h3>
@@ -70,18 +70,18 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
             {exp.foreignerTips.map((x) => <li key={x} className="leading-relaxed">{x}</li>)}
           </ul>
 
-          <div className="flex justify-between items-center flex-wrap gap-4 mt-10">
-            <Link href="/experience" className="font-bold text-[#7B1E1E]">← All Experiences</Link>
-            <Link href="/contact" className="bg-[#7B1E1E] text-white px-6 py-3 rounded-full font-bold">Begin This Experience →</Link>
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-10">
+            <Link href="/experience" className="font-bold text-[#7B1E1E] py-1">← All Experiences</Link>
+            <Link href="/contact" className="bg-[#7B1E1E] text-white px-6 py-3 rounded-full font-bold text-center">Begin This Experience →</Link>
           </div>
         </div>
 
-        <div>
-          <div className="bg-[#7B1E1E] text-white p-6 rounded-2xl">
+        <div className="min-w-0">
+          <div className="bg-[#7B1E1E] text-white p-5 sm:p-6 rounded-2xl">
             <h3 className="font-bold text-lg">{exp.title}</h3>
             <p className="mt-2 text-gray-200 text-sm">{exp.best} • {exp.duration}</p>
             <p className="mt-2 text-gray-200 text-sm">Share your dates and the size of your group, and we will shape this experience around your days in Kashi.</p>
-            <Link href="/contact" className="inline-block mt-4 bg-[#E67E22] text-white px-6 py-2 rounded-full font-bold text-sm">Begin This Experience →</Link>
+            <Link href="/contact" className="block sm:inline-block mt-4 bg-[#E67E22] text-white px-6 py-2.5 sm:py-2 rounded-full font-bold text-sm text-center">Begin This Experience →</Link>
           </div>
 
           {exp.relatedPlaces.length > 0 && (
@@ -100,16 +100,16 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
       </div>
 
       <section className="max-w-7xl mx-auto px-4 pb-12">
-        <p className="tracking-[0.3em] text-sm text-[#E67E22]">CONTINUE THE JOURNEY</p>
-        <h2 className="text-3xl font-bold mt-2">Other experiences</h2>
+        <p className="tracking-[0.2em] sm:tracking-[0.3em] text-sm text-[#E67E22]">CONTINUE THE JOURNEY</p>
+        <h2 className="text-[28px] sm:text-3xl font-bold mt-2 leading-tight">Other experiences</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
           {others.map((o) => (
             <div key={o.slug} className="bg-white rounded-2xl shadow overflow-hidden">
               <Link href={`/experience/${o.slug}`} className="block relative h-44 overflow-hidden group">
                 <Image src={o.image} alt={o.title} fill className="object-cover group-hover:scale-105 transition duration-500" />
               </Link>
-              <div className="p-5">
-                <p className="tracking-[0.3em] text-xs text-[#E67E22]">{o.n} — {o.tag}</p>
+              <div className="p-5 min-w-0">
+                <p className="tracking-[0.18em] sm:tracking-[0.3em] text-xs text-[#E67E22]">{o.n} — {o.tag}</p>
                 <h3 className="text-xl font-bold mt-2">
                   <Link href={`/experience/${o.slug}`} className="hover:text-[#7B1E1E]">{o.title}</Link>
                 </h3>

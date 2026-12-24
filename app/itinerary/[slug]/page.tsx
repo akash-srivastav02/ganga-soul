@@ -14,7 +14,7 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
   const others = journeys.filter((j) => j.slug !== slug)
 
   return (
-    <div>
+    <div className="overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 pt-6">
         <nav aria-label="Breadcrumb" className="text-sm flex items-center gap-1.5 flex-wrap">
           <Link href="/" className="hover:text-[#7B1E1E] hover:underline underline-offset-2">Home</Link>
@@ -26,14 +26,14 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
       </div>
 
       <section className="max-w-7xl mx-auto px-4 pt-4">
-        <div className="relative h-[440px] rounded-2xl overflow-hidden">
+        <div className="relative h-[520px] sm:h-[440px] rounded-2xl overflow-hidden">
           <Image src={journey.image} alt={`${journey.title} ${journey.title2}`} fill className="object-cover" priority />
           <div className="absolute inset-0 bg-black/45"></div>
-          <div className="absolute bottom-0 left-0 p-8 text-white max-w-3xl">
-            <span className="border border-white/60 px-3 py-1 rounded-full text-xs tracking-widest uppercase">{journey.tag}</span>
-            <h1 className="text-5xl md:text-6xl font-bold mt-3">{journey.title} <span className="italic text-[#E67E22]">{journey.title2}</span></h1>
-            <p className="mt-2 text-lg italic">{journey.feeling}</p>
-            <p className="mt-2 text-gray-100">{journey.desc}</p>
+          <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 text-white max-w-3xl min-w-0">
+            <span className="inline-block border border-white/60 px-3 py-1 rounded-full text-[11px] sm:text-xs tracking-widest uppercase">{journey.tag}</span>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3 leading-tight break-words">{journey.title} <span className="italic text-[#E67E22]">{journey.title2}</span></h1>
+            <p className="mt-2 text-base sm:text-lg italic">{journey.feeling}</p>
+            <p className="mt-2 text-sm sm:text-base text-gray-100">{journey.desc}</p>
             <div className="flex gap-3 flex-wrap mt-4 text-sm">
               <span className="bg-white/20 px-3 py-1 rounded-full">{journey.days}</span>
               <span className="bg-white/20 px-3 py-1 rounded-full">{journey.place}</span>
@@ -42,10 +42,10 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-10">
-        <div className="md:col-span-2">
-          <p className="tracking-[0.3em] text-sm text-[#E67E22]">THE JOURNEY</p>
-          <h2 className="text-3xl font-bold mt-2">A journey to be felt,<br /><span className="italic text-[#7B1E1E]">not just seen.</span></h2>
+      <div className="max-w-7xl mx-auto px-4 py-10 sm:py-12 grid md:grid-cols-3 gap-8 md:gap-10">
+        <div className="md:col-span-2 min-w-0">
+          <p className="tracking-[0.2em] sm:tracking-[0.3em] text-sm text-[#E67E22]">THE JOURNEY</p>
+          <h2 className="text-[28px] sm:text-3xl font-bold mt-2 leading-tight">A journey to be felt,<br /><span className="italic text-[#7B1E1E]">not just seen.</span></h2>
           {journey.overview.split('\n\n').map((para) => (
             <p key={para.slice(0, 40)} className="mt-4 text-gray-700 leading-relaxed">{para}</p>
           ))}
@@ -72,9 +72,9 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
                     <span className="absolute top-4 left-4 bg-[#FFF8E7] px-3 py-1 rounded-full text-xs font-bold">DAY {d.day} OF {journey.daysCount}</span>
                   </div>
                 </Link>
-                <div className="p-6">
+                <div className="p-5 sm:p-6 min-w-0">
                   <Link href={`/itinerary/${journey.slug}/day-${d.day}`} className="hover:text-[#7B1E1E]">
-                    <h4 className="text-2xl font-bold">Day {d.day}: {d.title}</h4>
+                    <h4 className="text-[22px] sm:text-2xl font-bold leading-tight break-words">Day {d.day}: {d.title}</h4>
                   </Link>
                   <p className="mt-3 text-gray-600 leading-relaxed line-clamp-3">{d.desc}</p>
                   <ul className="mt-4 space-y-2 text-sm text-gray-700">
@@ -83,7 +83,7 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
                     ))}
                     {d.items.length > 3 && <li className="text-gray-500 pl-5">+ {d.items.length - 3} more moments await on the day page</li>}
                   </ul>
-                  <Link href={`/itinerary/${journey.slug}/day-${d.day}`} className="inline-block mt-5 bg-[#7B1E1E] hover:bg-[#5e1414] transition text-white px-6 py-3 rounded-full font-bold text-sm">Open Day {d.day} →</Link>
+                  <Link href={`/itinerary/${journey.slug}/day-${d.day}`} className="block sm:inline-block mt-5 bg-[#7B1E1E] hover:bg-[#5e1414] transition text-white px-6 py-3 rounded-full font-bold text-sm text-center">Open Day {d.day} →</Link>
                 </div>
               </article>
             ))}
@@ -124,14 +124,14 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
             ))}
           </ul>
 
-          <div className="flex justify-between items-center flex-wrap gap-4 mt-12">
-            <Link href="/itinerary" className="font-bold text-[#7B1E1E]">← Back to all Journeys</Link>
-            <Link href="/contact" className="bg-[#7B1E1E] hover:bg-[#5e1414] transition text-white px-6 py-3 rounded-full font-bold">Plan This Journey →</Link>
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-12">
+            <Link href="/itinerary" className="font-bold text-[#7B1E1E] py-1">← Back to all Journeys</Link>
+            <Link href="/contact" className="bg-[#7B1E1E] hover:bg-[#5e1414] transition text-white px-6 py-3 rounded-full font-bold text-center">Plan This Journey →</Link>
           </div>
         </div>
 
-        <div>
-          <div className="bg-white p-6 rounded-2xl shadow">
+        <div className="min-w-0">
+          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow">
             <h3 className="font-bold text-lg">Journey at a glance</h3>
             <p className="text-sm text-gray-600 mt-1">Everything you need to picture your days by the river.</p>
             <dl className="mt-4 space-y-3 text-sm">
@@ -150,21 +150,21 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
             </div>
           </div>
 
-          <div className="bg-[#7B1E1E] text-white p-6 rounded-2xl mt-6">
+          <div className="bg-[#7B1E1E] text-white p-5 sm:p-6 rounded-2xl mt-6">
             <h3 className="font-bold text-lg">Begin this journey</h3>
             <p className="mt-2 text-gray-200 text-sm leading-relaxed">Share your dates and arrival time, and we will be waiting to welcome you to the ghats — your first evening ends with the aarti, your first morning with sunrise on the Ganga.</p>
-            <Link href="/contact" className="inline-block mt-4 bg-white text-[#7B1E1E] px-6 py-2 rounded-full font-bold text-sm">Plan This Journey →</Link>
+            <Link href="/contact" className="block sm:inline-block mt-4 bg-white text-[#7B1E1E] px-6 py-2.5 sm:py-2 rounded-full font-bold text-sm text-center">Plan This Journey →</Link>
           </div>
 
           <div className="mt-8">
             <h3 className="font-bold text-lg">Other journeys</h3>
             <div className="space-y-4 mt-4">
               {others.map((o) => (
-                <Link key={o.slug} href={`/itinerary/${o.slug}`} className="flex gap-4 bg-white p-3 rounded-xl shadow hover:shadow-lg transition">
-                  <div className="relative w-24 h-20 rounded-lg overflow-hidden shrink-0">
+                <Link key={o.slug} href={`/itinerary/${o.slug}`} className="flex gap-3 sm:gap-4 bg-white p-3 rounded-xl shadow hover:shadow-lg transition min-w-0">
+                  <div className="relative w-20 sm:w-24 h-20 rounded-lg overflow-hidden shrink-0">
                     <Image src={o.image} alt={`${o.title} ${o.title2}`} fill className="object-cover" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-bold">{o.title} {o.title2}</p>
                     <p className="text-sm text-gray-600">{o.days} • {o.place}</p>
                     <p className="text-sm text-gray-600 line-clamp-2">{o.desc}</p>

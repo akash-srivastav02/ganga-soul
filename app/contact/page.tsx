@@ -1,0 +1,95 @@
+const inputCls = 'w-full border border-[#E3D2B8] bg-white rounded-lg px-4 py-2.5 mt-1.5 text-[15px] outline-none focus:border-[#E67E22] focus:ring-2 focus:ring-[#E67E22]/20'
+const labelCls = 'font-semibold block text-sm text-[#3A2418]'
+
+const trust = [
+  { title: 'Private & personal', sub: 'Curated for you, not a group', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 shrink-0"><path d="M12 20c-4-2.5-7-5-7-9 2.5 0 5 1 7 3 2-2 4.5-3 7-3 0 4-3 6.5-7 9Z"/><path d="M12 14V6M9 9c0-2 1.3-3.5 3-4 1.7.5 3 2 3 4"/></svg>) },
+  { title: 'Local on the ground', sub: 'Born and based in Varanasi', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 shrink-0"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>) },
+  { title: 'No obligation', sub: 'No payment now', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 shrink-0"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15Zm0 0c3-6 7-10 12-12"/></svg>) },
+]
+
+const rows = [
+  { label: 'Email', value: 'hello@gangasoul.com (placeholder)', sub: 'For enquiries & itineraries', href: 'mailto:hello@gangasoul.com', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>) },
+  { label: 'WhatsApp', value: '+91 00000 00000 (placeholder)', sub: 'Chat with our travel designer', href: 'https://wa.me/910000000000', icon: (<svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-[#1FA855]"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>) },
+  { label: 'Our base in Varanasi', value: 'Varanasi, Uttar Pradesh, India', sub: 'Meet us at the ghats, over chai', icon: (<svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5"><path d="M12 22s-7-6-7-12a7 7 0 1 1 14 0c0 6-7 12-7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>) },
+  { label: 'We are here', value: 'Every day, 9 am – 8 pm IST', sub: 'We reply within 12 hours', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>) },
+]
+
+export default function Contact() {
+  return (
+    <div className="bg-[#FFF8E7] text-[#3A2418]">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 py-10 md:py-12 grid lg:grid-cols-[1.12fr_0.88fr] gap-8 items-start">
+        {/* Left: hero + form */}
+        <div>
+          <div className="text-center px-2">
+            <p className="flex items-center justify-center gap-3 tracking-[0.32em] text-[11px] md:text-xs font-bold text-[#7B1E1E]"><span className="w-10 h-px bg-[#E67E22]" />CONTACT&nbsp;&nbsp;/&nbsp;&nbsp;PLAN MY TRIP<span className="w-10 h-px bg-[#E67E22]" /></p>
+            <h1 className="font-serif text-[42px] md:text-6xl leading-[1.08] text-[#5E1414] mt-4">Tell us your dates,<br />we will <span className="italic text-[#E67E22] underline decoration-[#E67E22]/50 decoration-2 underline-offset-8">design</span> your days.</h1>
+            <p className="mt-5 text-[15px] leading-relaxed text-[#5A4636] max-w-lg mx-auto">Share a few details and our Varanasi-based team will craft a calm, personal journey around the ghats, aartis, lanes and river — at your pace.</p>
+            <div className="flex flex-wrap justify-center mt-7 text-left">
+              {trust.map((t, i) => (
+                <div key={t.title} className={`flex items-center gap-3 px-4 py-1 text-[#B45A12] ${i > 0 ? 'border-l border-[#E3D2B8]' : ''}`}>
+                  {t.icon}
+                  <span><b className="block text-sm text-[#3A2418]">{t.title}</b><span className="text-xs text-[#6B5543]">{t.sub}</span></span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <form className="bg-white border border-[#EFE0C6] p-6 md:p-8 rounded-3xl shadow-sm mt-9">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <h2 className="font-serif text-3xl text-[#5E1414]">Begin your enquiry</h2>
+              <p className="text-xs text-[#6B5543] pb-1">◷&nbsp; We usually reply within 12 hours.</p>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-x-5 gap-y-4 mt-6">
+              <div><label htmlFor="name" className={labelCls}>Name <span className="text-[#C0392B]">*</span></label><input id="name" name="name" type="text" required autoComplete="name" placeholder="Your full name" className={inputCls} /></div>
+              <div><label htmlFor="country" className={labelCls}>Country <span className="text-[#C0392B]">*</span></label><input id="country" name="country" type="text" required autoComplete="country-name" placeholder="Where you are travelling from" className={inputCls} /></div>
+              <div><label htmlFor="email" className={labelCls}>Email <span className="text-[#C0392B]">*</span></label><input id="email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={inputCls} /></div>
+              <div><label htmlFor="whatsapp" className={labelCls}>WhatsApp <span className="text-[#C0392B]">*</span></label><input id="whatsapp" name="whatsapp" type="tel" required autoComplete="tel" placeholder="Include your country code" className={inputCls} /></div>
+              <div><label htmlFor="start-date" className={labelCls}>Travel start date <span className="text-[#C0392B]">*</span></label><input id="start-date" name="startDate" type="date" required className={inputCls} /></div>
+              <div><label htmlFor="end-date" className={labelCls}>Travel end date <span className="text-[#C0392B]">*</span></label><input id="end-date" name="endDate" type="date" required className={inputCls} /></div>
+              <div><label htmlFor="travellers" className={labelCls}>Number of travellers <span className="text-[#C0392B]">*</span></label><select id="travellers" name="travellers" className={inputCls}><option>2 travellers</option><option>1 traveller</option><option>3 travellers</option><option>4+ travellers</option></select></div>
+            </div>
+            <div className="mt-4"><label htmlFor="plan" className={labelCls}>Journey <span className="text-[#C0392B]">*</span></label><select id="plan" name="plan" className={inputCls}><option>2-day — A Gentle Introduction</option><option>3-day — The Complete Varanasi</option><option>5-day — Varanasi, Ayodhya &amp; Lucknow</option><option>Custom — I will tell you</option></select><p className="text-xs text-[#6B5543] mt-1.5">Choose a starting point — we can tailor any duration.</p></div>
+            <div className="mt-4"><label htmlFor="notes" className={labelCls}>What do you want to feel or see most?</label><textarea id="notes" name="notes" rows={3} placeholder="Tell us what matters to you — sunrise boat, Ganga aarti, old lanes, silks, silence, food, photography..." className={inputCls}></textarea><p className="text-xs text-[#6B5543] mt-1 text-right">Optional, but helps us design better</p></div>
+            <button type="submit" className="w-full bg-[#7B1E1E] hover:bg-[#5E1414] transition text-white py-3.5 rounded-lg font-semibold mt-2">Design My Trip&nbsp;&nbsp;→</button>
+            <p className="text-xs text-[#6B5543] text-center mt-3">🔒&nbsp; Your details stay private. We only use them to plan your journey.</p>
+            <p className="text-[11px] text-[#9A8268] text-center mt-1">Demo form: it does not send anywhere yet — connect it before launch.</p>
+          </form>
+        </div>
+
+        {/* Right: image + speak */}
+        <div>
+          <div className="relative h-[340px] md:h-[400px] rounded-3xl overflow-hidden shadow-sm">
+            <img src="/images/contact-river.jpg" alt="Diyas floating on the Ganges at dusk near Dashashwamedh Ghat" className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+            <div className="absolute bottom-0 left-0 p-6 text-white">
+              <p className="text-[26px] leading-tight font-serif italic">The river at dusk,<br />as it glows for you.</p>
+              <p className="mt-2 text-sm text-white/90">Ganga Aarti, Dashashwamedh Ghat</p>
+            </div>
+          </div>
+
+          <div className="bg-[#FFFBF0] border border-[#EFE0C6] p-6 md:p-7 rounded-3xl shadow-sm mt-6">
+            <h2 className="font-serif text-[28px] text-[#5E1414]">Speak with us</h2>
+            <p className="text-sm text-[#6B5543] mt-1">Prefer to talk first? Reach us directly —</p>
+            <div className="space-y-4 mt-5">
+              {rows.map((r) => {
+                const inner = (<><span className="w-11 h-11 rounded-full bg-[#FBEED3] text-[#7B1E1E] flex items-center justify-center shrink-0">{r.icon}</span><span><span className="block text-xs text-[#6B5543]">{r.label}</span><b className="block text-[15px] text-[#3A2418]">{r.value}</b><span className="block text-xs text-[#6B5543]">{r.sub}</span></span></>)
+                return r.href ? <a key={r.label} href={r.href} className="flex items-center gap-4 hover:opacity-80 transition">{inner}</a> : <div key={r.label} className="flex items-center gap-4">{inner}</div>
+              })}
+            </div>
+            <div className="bg-[#FBEED3] border border-[#F0D9AE] p-4 rounded-xl mt-6 flex gap-3">
+              <span className="text-[#B45A12] text-lg leading-none mt-0.5">✦</span>
+              <span><b className="block text-sm text-[#5E1414]">We reply within 12 hours. No payment now.</b><span className="text-xs text-[#6B5543]">Just share your dates — we will take care of the rest.</span></span>
+            </div>
+            <a href="https://wa.me/910000000000" target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 w-full border border-[#1FA855] text-[#128C4A] hover:bg-[#1FA855] hover:text-white transition py-3 rounded-lg font-semibold mt-4">Chat on WhatsApp&nbsp;&nbsp;→</a>
+            <p className="text-xs text-[#6B5543] text-center mt-3">Prefer email? Write to <a href="mailto:hello@gangasoul.com" className="underline text-[#7B1E1E]">hello@gangasoul.com</a></p>
+          </div>
+
+          <div className="flex items-center gap-3 mt-5 px-1">
+            <span className="flex -space-x-2">{['A', 'M', 'S'].map((n) => <span key={n} className="w-9 h-9 rounded-full bg-[#7B1E1E] text-[#FFF3D6] border-2 border-[#FFF8E7] flex items-center justify-center text-xs font-bold">{n}</span>)}</span>
+            <span className="text-xs leading-relaxed text-[#6B5543]"><b className="text-[#3A2418]">Trusted by travellers</b><br />from 20+ countries&nbsp; <span className="text-[#E67E22] tracking-widest">★★★★★</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

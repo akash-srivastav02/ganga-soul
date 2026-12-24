@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { aboutValues, aboutPeople } from '@/data/aboutCards'
+import { aboutValues } from '@/data/aboutCards'
 import type { ReactNode } from 'react'
 
 const icons: Record<string, ReactNode> = {
@@ -14,16 +14,31 @@ export default function About() {
   return (
     <div className="bg-[#FFF8E7] text-[#3A2418] overflow-x-clip">
       {/* Hero */}
-      <section className="relative min-h-[380px] md:min-h-[430px] flex items-center text-[#FFF3D6] overflow-hidden">
-        <Image src="/images/about-hero.jpg" alt="A boatman at sunrise on the Ganges in Varanasi" fill className="object-cover" priority />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-5 md:px-8 w-full pt-14 pb-20 sm:py-14 min-w-0">
-          <p className="flex items-center gap-3 tracking-[0.18em] sm:tracking-[0.32em] text-[11px] md:text-xs font-semibold"><span className="w-6 sm:w-8 shrink-0 h-px bg-[#E67E22]" />ABOUT US&nbsp;&nbsp;—&nbsp;&nbsp;SINCE VARANASI</p>
-          <h1 className="font-serif text-[40px] sm:text-5xl md:text-6xl leading-[1.05] mt-4">We grew up on<br /><span className="italic font-light">these ghats.</span></h1>
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/90">Ganga Soul was born here — not in an office, but on wooden boats, temple steps and quiet lanes along the river we call home.</p>
-          <a href="#our-story" className="inline-block mt-6 text-sm border-b border-[#E67E22] pb-1 hover:text-white">Discover our story&nbsp; ↓</a>
+      <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8E7' }}>
+        <div className="absolute inset-0">
+          <Image src="/images/about-hero.jpg" alt="A boatman at sunrise on the Ganges in Varanasi" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8E7 0%, rgba(255,248,231,0.75) 28%, rgba(255,248,231,0.35) 45%, rgba(255,248,231,0) 55%, rgba(255,248,231,0) 100%)' }} />
+          <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8E7, transparent)' }} />
         </div>
-        <p className="absolute bottom-5 right-4 sm:right-6 md:right-10 text-[11px] sm:text-xs text-white/90 border-l border-white/60 pl-3 leading-relaxed">Dawn on the Ganges,<br />near Dasaswamedh Ghat</p>
+        <div className="relative mx-auto px-4 sm:px-5 md:px-8 py-12 sm:py-14 flex flex-col justify-center" style={{ maxWidth: 1400, minHeight: 560 }}>
+          <div className="flex flex-col justify-center min-w-0" style={{ maxWidth: 640 }}>
+            <p className="text-[14px]">
+              <Link href="/" className="hover:underline" style={{ color: '#0B3D2E' }}>Home</Link>
+              <span className="mx-2" style={{ color: '#7A6A58' }}>/</span>
+              <span className="font-medium" style={{ color: '#B98A2F' }}>About</span>
+            </p>
+            <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: '#B98A2F' }}>ABOUT US — SINCE VARANASI <span className="h-px w-10" style={{ backgroundColor: '#C9A24B' }} /></p>
+            <h1 className="font-serif mt-5" style={{ color: '#0B3D2E', fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>We grew up on<br /><span className="italic" style={{ color: '#C9A24B' }}>these ghats.</span></h1>
+            <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: '#5C4A38' }}>Soul of Kashi was born here — not in an office, but on wooden boats, temple steps and quiet lanes along the river we call home.</p>
+            <div className="flex flex-wrap gap-3 mt-7">
+              <a href="#our-story" className="inline-flex min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: '#0B3D2E' }}>Discover our story <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+        <div className="absolute bottom-6 right-6 hidden sm:block backdrop-blur rounded-2xl px-5 py-3.5 shadow-lg" style={{ backgroundColor: 'rgba(255,255,255,0.9)', maxWidth: 260, zIndex: 10 }}>
+          <p className="font-serif text-[17px] leading-snug" style={{ color: '#0B3D2E' }}>Dawn on the Ganges</p>
+          <p className="text-[12px] mt-0.5" style={{ color: '#7A6A58' }}>near Dasaswamedh Ghat</p>
+        </div>
       </section>
 
       {/* Story */}
@@ -33,29 +48,25 @@ export default function About() {
           <h2 className="font-serif text-[32px] sm:text-4xl md:text-[44px] leading-[1.12] text-[#5E1414] mt-3">Slow travel, rooted in<br />the <span className="italic text-[#E67E22]">soul</span> of Varanasi.</h2>
           <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-[#5A4636] max-w-xl">
             <p>We are not a tour company that visits Varanasi. We are sons and daughters of this city — boatmen, guides, teachers and hosts who have spent our lives on its ghats, in its galis and beside the river.</p>
-            <p>We started Ganga Soul because we believe Varanasi cannot be rushed or reduced to a checklist. It is to be felt — in the first aarti lamp at dawn, in a conversation over chai, in the weave of a saree and the quiet of an old temple courtyard. Our journeys are small, unhurried and deeply personal, shaped by the people and places that made us.</p>
+            <p>We started Soul of Kashi because we believe Varanasi cannot be rushed or reduced to a checklist. It is to be felt — in the first aarti lamp at dawn, in a conversation over chai, in the weave of a saree and the quiet of an old temple courtyard. Our journeys are small, unhurried and deeply personal, shaped by the people and places that made us.</p>
             <p>This is not sightseeing. This is coming home to a city that lives in us.</p>
           </div>
-          <p className="font-serif italic text-2xl text-[#5E1414] mt-7">— The Ganga Soul Family</p>
+          <p className="font-serif italic text-2xl text-[#5E1414] mt-7">— The Soul of Kashi Family</p>
           <p className="tracking-[0.28em] text-[10px] text-[#8A6D55] mt-1 ml-6">VARANASI • EST. ON THE RIVER</p>
         </div>
         <div className="relative mr-3 mb-8 lg:mb-6">
           <div className="absolute -top-3 -right-3 w-full h-full rounded-[28px] bg-[#F2B879]" aria-hidden="true" />
           <div className="relative h-[320px] sm:h-[380px] md:h-[440px] rounded-[28px] overflow-hidden">
-            <Image src="/images/about-story.jpg" alt="A Ganga Soul guide smiling on the ghats of Varanasi" fill className="object-cover" />
+            <Image src="/images/about-story.jpg" alt="A Soul of Kashi guide smiling on the ghats of Varanasi" fill className="object-cover" />
             <p className="absolute bottom-4 right-4 sm:right-5 text-[11px] text-white border-l border-white/70 pl-2 leading-relaxed drop-shadow">Dawn on the Ganges,<br />near Dasaswamedh Ghat</p>
           </div>
-          <figure className="absolute -bottom-8 left-0 sm:-left-2 md:-left-8 bg-[#FFFBF0] border border-[#EAD9BE] rounded-2xl shadow-lg px-4 sm:px-5 py-4 max-w-[min(280px,calc(100vw-2.5rem))]">
-            <blockquote className="font-serif text-base sm:text-[17px] leading-snug text-[#5E1414]">“Varanasi is not a place you visit. It is a feeling you carry with you.”</blockquote>
-            <figcaption className="tracking-[0.18em] text-[9px] text-[#8A6D55] mt-3 leading-relaxed">RAJESH MISHRA —<br />FOUNDER &amp; LEAD GUIDE, GANGA SOUL</figcaption>
-          </figure>
         </div>
       </section>
 
       {/* Why */}
       <section className="bg-[#FDF1DC]/70 border-y border-[#F0DFC2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-12 md:py-14">
-          <p className="flex items-center justify-center gap-2 sm:gap-3 tracking-[0.16em] sm:tracking-[0.32em] text-[11px] font-bold text-[#B45A12] text-center"><span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" />WHY TRAVEL WITH GANGA SOUL<span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" /></p>
+          <p className="flex items-center justify-center gap-2 sm:gap-3 tracking-[0.16em] sm:tracking-[0.32em] text-[11px] font-bold text-[#B45A12] text-center"><span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" />WHY TRAVEL WITH SOUL OF KASHI<span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" /></p>
           <h2 className="font-serif text-[28px] leading-tight sm:text-3xl md:text-4xl text-center mt-3 text-[#3A2418]">Travel the way Varanasi <span className="italic text-[#E67E22]">deserves</span> to be travelled.</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-9">
             {aboutValues.map((c) => (
@@ -68,15 +79,6 @@ export default function About() {
             ))}
           </div>
 
-          <h2 className="font-serif text-2xl md:text-[28px] text-center mt-14">The people behind the feeling</h2>
-          <div className="grid md:grid-cols-3 gap-5 mt-6">
-            {aboutPeople.map((c) => (
-              <Link key={c.slug} href={`/about/${c.slug}`} className="bg-[#FFFBF0] border border-[#EFE0C6] rounded-2xl overflow-hidden group hover:shadow-xl hover:-translate-y-1 transition block">
-                <div className="relative h-44 overflow-hidden"><Image src={c.image} alt={c.title} fill className="object-cover group-hover:scale-105 transition duration-500" /></div>
-                <div className="p-5 min-w-0"><p className="text-[10px] tracking-[0.18em] sm:tracking-[0.24em] font-bold text-[#B45A12]">{c.eyebrow}</p><h3 className="font-serif text-lg mt-1 group-hover:text-[#7B1E1E]">{c.title}</h3><p className="text-[13px] leading-relaxed text-[#6B5543] mt-1">{c.desc}</p></div>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
     </div>

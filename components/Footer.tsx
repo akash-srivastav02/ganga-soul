@@ -23,40 +23,57 @@ const socials = [
   },
 ]
 
+const explore = [
+  { href: '/', label: 'Home' },
+  { href: '/itinerary', label: 'Itineraries' },
+  { href: '/places', label: 'Places' },
+  { href: '/experience', label: 'Experiences' },
+  { href: '/private-luxury', label: 'Private & Luxury' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/reviews', label: 'Guest Reviews' },
+  { href: '/blog', label: 'Travel Blog' },
+  { href: '/faqs', label: 'FAQs' },
+  { href: '/booking-policy', label: 'Booking Policy' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Plan my trip' },
+]
+
 export default function Footer() {
   return (
-    <footer className="bg-[#FFF8E7] border-t border-[#e8dcc8] mt-0">
-      <div className="max-w-7xl mx-auto px-5 sm:px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 min-w-0">
-        <div>
-          <p className="font-serif text-xl font-bold text-[#7B1E1E]">GANGA SOUL</p>
-          <p className="text-[10px] tracking-[0.4em] text-[#E67E22]">VARANASI</p>
-          <p className="mt-3 text-gray-600 text-sm leading-relaxed">Varanasi, felt — not just seen. Sunrise boats on the sacred river, evenings of fire and prayer, lanes older than memory, and the people who keep this ancient city alive.</p>
-          <div className="flex gap-3 mt-5">
-            {socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Ganga Soul on ${s.label}`} className="w-11 h-11 md:w-10 md:h-10 shrink-0 rounded-full bg-[#7B1E1E] text-white flex items-center justify-center hover:bg-[#E67E22] hover:-translate-y-0.5 transition duration-300">
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true"><path d={s.path} /></svg>
-              </a>
-            ))}
+    <footer className="mt-0">
+      {/* Main footer — cream, three columns with gold dividers */}
+      <div className="bg-[#FFF8EC] border-t-2" style={{ borderColor: '#C9A24B' }}>
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10 min-w-0">
+          <div>
+            <h3 className="font-serif font-bold text-[17px]" style={{ color: '#0B3D2E' }}>Soul of Kashi</h3>
+            <span className="block w-10 h-px mt-3" style={{ backgroundColor: '#C9A24B' }} aria-hidden="true" />
+            <p className="mt-4 text-sm leading-relaxed" style={{ color: '#5C4A38' }}>Small groups, unhurried pace, local guides — journeys along the Ganga, from a first glimpse of Varanasi to a full week in Kashi and Sarnath.</p>
+            <div className="flex gap-3 mt-6">
+              {socials.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Soul of Kashi on ${s.label}`} className="w-10 h-10 shrink-0 rounded-full text-white flex items-center justify-center transition duration-300 hover:-translate-y-0.5" style={{ backgroundColor: '#0B3D2E' }}>
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true"><path d={s.path} /></svg>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3 className="font-serif font-bold text-[17px]" style={{ color: '#0B3D2E' }}>Explore</h3>
+            <span className="block w-10 h-px mt-3" style={{ backgroundColor: '#C9A24B' }} aria-hidden="true" />
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 text-sm">
+              {explore.map((l) => (
+                <li key={l.href}><Link href={l.href} className="flex items-center min-h-[36px] transition hover:underline" style={{ color: '#3A2418' }}>{l.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-serif font-bold text-[17px]" style={{ color: '#0B3D2E' }}>Contact</h3>
+            <span className="block w-10 h-px mt-3" style={{ backgroundColor: '#C9A24B' }} aria-hidden="true" />
+            <p className="mt-4 text-sm leading-relaxed" style={{ color: '#5C4A38' }}>Varanasi, Uttar Pradesh, India<br />Tell us when the river is calling you, and we will reply with a day-by-day plan made around your dates and your dreams.</p>
+            <Link href="/contact" className="inline-flex items-center min-h-[44px] mt-3 font-bold text-sm transition hover:underline" style={{ color: '#0B3D2E' }}>Send an enquiry →</Link>
           </div>
         </div>
-        <div>
-          <h3 className="font-serif font-bold">Explore</h3>
-          <ul className="mt-1 md:mt-3 space-y-0 md:space-y-2 text-sm">
-            <li><Link href="/" className="flex items-center min-h-[44px] md:min-h-0 hover:text-[#7B1E1E]">Home</Link></li>
-            <li><Link href="/itinerary" className="flex items-center min-h-[44px] md:min-h-0 hover:text-[#7B1E1E]">Itineraries</Link></li>
-            <li><Link href="/places" className="flex items-center min-h-[44px] md:min-h-0 hover:text-[#7B1E1E]">Places</Link></li>
-            <li><Link href="/experience" className="flex items-center min-h-[44px] md:min-h-0 hover:text-[#7B1E1E]">Experiences</Link></li>
-            <li><Link href="/about" className="flex items-center min-h-[44px] md:min-h-0 hover:text-[#7B1E1E]">About</Link></li>
-            <li><Link href="/contact" className="flex items-center min-h-[44px] md:min-h-0 hover:text-[#7B1E1E]">Plan my trip</Link></li>
-          </ul>
-        </div>
-        <div>
-          <h3 className="font-serif font-bold">Contact</h3>
-          <p className="mt-3 text-gray-600 text-sm leading-relaxed">Varanasi, Uttar Pradesh, India<br />Tell us when the river is calling you, and we will reply with a day-by-day plan made around your dates and your dreams.</p>
-          <Link href="/contact" className="inline-flex items-center min-h-[44px] md:min-h-0 mt-2 md:mt-4 font-bold text-[#7B1E1E] text-sm">Send an enquiry →</Link>
-        </div>
+        <p className="text-center px-5 py-5 text-sm border-t font-serif italic" style={{ color: '#7A6A58', borderColor: '#EFE3C8' }}>© 2026 Soul of Kashi, Varanasi — where the river remembers everything.</p>
       </div>
-      <p className="text-center px-5 py-4 text-gray-500 text-sm border-t font-serif italic break-words">© 2026 Ganga Soul, Varanasi — where the river remembers everything.</p>
     </footer>
   )
 }

@@ -12,8 +12,8 @@ export const viewport = {
 }
 
 export const metadata = {
-  title: 'Ganga Soul | Varanasi, felt - not just seen',
-  description: 'Varanasi journeys for foreign travellers - 2 day, 3 day and 5 day journeys, Ganga Aarti, Sarnath, temples, ghats, with English guide and private car.'
+  title: 'Soul of Kashi | A Spiritual Journey to India',
+  description: 'Soul of Kashi - A Spiritual Journey to India. Varanasi journeys for foreign travellers - 2, 3, 4, 5 and 7 day journeys, Ganga Aarti, Sarnath, temples, ghats, with English guide and private car.'
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

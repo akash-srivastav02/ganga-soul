@@ -44,7 +44,7 @@ const paths = {
   spark: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z',
 }
 const catIcon: Record<string, string> = { All: paths.lotus, Ghats: paths.waves, Temples: paths.temple, Sarnath: paths.stupa, Other: paths.spark, Expansion: paths.compass }
-const badgeColour: Record<string, string> = { Ghats: 'bg-[#E67E22]', Temples: 'bg-[#7B1E1E]', Sarnath: 'bg-[#E67E22]', Other: 'bg-[#7B1E1E]', Expansion: 'bg-[#7B1E1E]' }
+const badgeColour: Record<string, string> = { Ghats: '#C9A24B', Temples: '#0B3D2E', Sarnath: '#C9A24B', Other: '#0B3D2E', Expansion: '#0B3D2E' }
 
 export default function Places() {
   const [cat, setCat] = useState('All')
@@ -58,23 +58,29 @@ export default function Places() {
   return (
     <div className="bg-[#FFF8E7] overflow-x-clip">
       {/* Hero */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 lg:pt-14">
-        <div className="grid lg:grid-cols-2 gap-7 sm:gap-10 items-center">
-          <div className="min-w-0">
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-2 tracking-[0.18em] sm:tracking-[0.28em] text-[11px] sm:text-sm font-semibold text-[#B85C0E]"><span className="inline-block w-8 h-px bg-[#E67E22] shrink-0" />EXPLORE VARANASI &amp; BEYOND</p>
-            <h1 className="mt-4 text-5xl sm:text-7xl xl:text-8xl leading-[0.95] text-[#5E1414] break-words">Places <span className="italic font-normal text-[#E67E22] text-4xl sm:text-6xl xl:text-7xl">to Discover</span></h1>
-            <p className="mt-5 sm:mt-6 text-base sm:text-lg text-[#4A3A2E] leading-relaxed max-w-xl">From the timeless ghats of the Ganga to sacred temples and ancient sites — handpicked places that hold the soul of Kashi and its timeless neighbours. Each one carries its story, what to expect, and the small etiquette that helps you arrive at ease.</p>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-sm font-medium text-[#3A2A20]">
+      <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8E7' }}>
+        <div className="absolute inset-0">
+          <Image src="/images/places-header.jpg" alt="Varanasi ghats at sunset" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8E7 0%, rgba(255,248,231,0.75) 28%, rgba(255,248,231,0.35) 45%, rgba(255,248,231,0) 55%, rgba(255,248,231,0) 100%)' }} />
+          <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8E7, transparent)' }} />
+        </div>
+        <div className="relative mx-auto px-4 sm:px-6 py-12 sm:py-14 flex flex-col justify-center" style={{ maxWidth: 1400, minHeight: 560 }}>
+          <div className="flex flex-col justify-center min-w-0" style={{ maxWidth: 640 }}>
+            <p className="text-[14px]">
+              <Link href="/" className="hover:underline" style={{ color: '#0B3D2E' }}>Home</Link>
+              <span className="mx-2" style={{ color: '#7A6A58' }}>/</span>
+              <span className="font-medium" style={{ color: '#B98A2F' }}>Places</span>
+            </p>
+            <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: '#B98A2F' }}>EXPLORE VARANASI &amp; BEYOND <span className="h-px w-10" style={{ backgroundColor: '#C9A24B' }} /></p>
+            <h1 className="font-serif mt-5" style={{ color: '#0B3D2E', fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>Places <span className="italic" style={{ color: '#C9A24B' }}>to Discover</span></h1>
+            <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: '#5C4A38' }}>From the timeless ghats of the Ganga to sacred temples and ancient sites — handpicked places that hold the soul of Kashi and its timeless neighbours. Each one carries its story, what to expect, and the small etiquette that helps you arrive at ease.</p>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-sm font-medium" style={{ color: '#2B2118' }}>
               {[{ icon: paths.lotus, label: 'Curated Local Experiences' }, { icon: paths.compass, label: 'Authentic & Slow Travel' }, { icon: paths.heart, label: 'Soulful Journeys' }].map((chip, i) => (
                 <span key={chip.label} className={`flex items-center gap-2.5 ${i > 0 ? 'sm:border-l sm:border-[#E3CFA3] sm:pl-6' : ''}`}>
-                  <span className="w-9 h-9 rounded-full bg-[#FBEED3] text-[#7B1E1E] flex items-center justify-center shrink-0"><Icon d={chip.icon} className="w-5 h-5" /></span>{chip.label}
+                  <span className="w-9 h-9 rounded-full bg-[#FBEED3] flex items-center justify-center shrink-0" style={{ color: '#0B3D2E' }}><Icon d={chip.icon} className="w-5 h-5" /></span>{chip.label}
                 </span>
               ))}
             </div>
-          </div>
-          <div className="relative h-72 sm:h-96 lg:h-[430px] rounded-[1.75rem] overflow-hidden shadow-xl">
-            <Image src="/images/places-header.jpg" alt="Varanasi ghats at sunset" fill className="object-cover" priority sizes="(max-width:1024px) 100vw, 50vw" />
-            <span className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-auto max-w-[calc(100%-2rem)] sm:max-w-none flex flex-wrap items-center gap-2 bg-[#FFF3D6]/90 backdrop-blur px-4 py-2.5 rounded-2xl sm:rounded-full text-[13px] sm:text-base font-medium text-[#4A2A18] shadow"><Icon d={paths.pin} className="w-5 h-5 text-[#7B1E1E] shrink-0" />Varanasi • Kashi • The Eternal City</span>
           </div>
         </div>
       </section>
@@ -84,7 +90,7 @@ export default function Places() {
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-4">
           <div className="flex gap-2 sm:gap-2.5 flex-wrap min-w-0" role="group" aria-label="Filter places by category">
             {cats.map((c) => (
-              <button key={c} onClick={() => pickCat(c)} aria-pressed={cat === c} className={cat === c ? 'flex items-center gap-2 bg-[#7B1E1E] text-white px-4 sm:px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer shadow' : 'flex items-center gap-2 border border-[#D9C29A] bg-[#FFFDF6] text-[#3A2A20] px-4 sm:px-5 py-2.5 rounded-full text-sm font-medium cursor-pointer hover:border-[#7B1E1E] hover:text-[#7B1E1E] transition'}>
+              <button key={c} onClick={() => pickCat(c)} aria-pressed={cat === c} className="flex items-center gap-2 min-h-[44px] px-4 sm:px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer shadow-sm transition" style={cat === c ? { backgroundColor: '#0B3D2E', color: '#FFFFFF', border: '1px solid #0B3D2E' } : { backgroundColor: '#FFFDF6', color: '#0B3D2E', border: '1px solid #EFE3C8' }}>
                 <Icon d={catIcon[c]} className="w-[18px] h-[18px] shrink-0" />{c}
               </button>
             ))}
@@ -102,7 +108,7 @@ export default function Places() {
                 <option value="az">Sort: Name A–Z</option>
                 <option value="category">Sort: Category</option>
               </select>
-              <span aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7B1E1E] text-xs">▾</span>
+              <span aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7B1E1E]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5"><path d="m6 9 6 6 6-6" /></svg></span>
             </label>
           </div>
         </div>
@@ -117,7 +123,7 @@ export default function Places() {
               <Link href={`/places/${place.slug}`} aria-label={`Explore ${place.name}`} className="absolute inset-0 z-10" />
               <div className="relative h-56 overflow-hidden shrink-0">
                 <Image src={place.image} alt={place.name} fill className="object-cover group-hover:scale-105 transition duration-500" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw" />
-                <span className={`absolute top-4 left-4 ${badgeColour[place.category] || 'bg-[#7B1E1E]'} text-white px-3 py-1 rounded-md text-[11px] font-bold tracking-widest uppercase shadow`}>{place.category}</span>
+                <span className="absolute top-4 left-4 text-white px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase shadow" style={{ backgroundColor: badgeColour[place.category] || '#0B3D2E' }}>{place.category}</span>
               </div>
               <div className="p-5 sm:p-6 flex flex-col grow min-w-0">
                 <h2 className="text-2xl sm:text-[1.65rem] leading-tight text-[#5E1414] break-words">{place.name}</h2>

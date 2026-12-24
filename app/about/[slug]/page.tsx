@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const card = aboutCards.find((c) => c.slug === slug)
   if (!card) return {}
-  return { title: `${card.title} | Ganga Soul`, description: card.desc }
+  return { title: `${card.title} | Soul of Kashi`, description: card.desc }
 }
 
 export default async function AboutCardDetail({ params }: { params: Promise<{ slug: string }> }) {
@@ -35,7 +35,7 @@ export default async function AboutCardDetail({ params }: { params: Promise<{ sl
           <Image src={card.image} alt={card.title} fill className="object-cover" priority />
           <div className="absolute inset-0 bg-black/40"></div>
           <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 text-white min-w-0">
-            <span className="inline-block border border-white/60 px-3 py-1 rounded-full text-[11px] sm:text-xs tracking-widest uppercase leading-relaxed">{card.eyebrow} • Ganga Soul</span>
+            <span className="inline-block border border-white/60 px-3 py-1 rounded-full text-[11px] sm:text-xs tracking-widest uppercase leading-relaxed">{card.eyebrow} • Soul of Kashi</span>
             <h1 className="font-serif text-4xl sm:text-5xl mt-3 leading-tight break-words">{card.title}</h1>
             <p className="mt-2 text-base sm:text-lg italic font-serif max-w-2xl">{card.desc}</p>
           </div>
@@ -61,7 +61,7 @@ export default async function AboutCardDetail({ params }: { params: Promise<{ sl
           </ul>
 
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mt-10 gap-4">
-            <Link href="/about" className="font-bold text-[#7B1E1E] py-1">← About Ganga Soul</Link>
+            <Link href="/about" className="font-bold text-[#7B1E1E] py-1">← About Soul of Kashi</Link>
             <Link href="/contact" className="bg-[#7B1E1E] hover:bg-[#5e1414] transition text-white px-6 py-3 rounded-full font-bold text-center">Begin your own story</Link>
           </div>
         </div>
@@ -74,7 +74,7 @@ export default async function AboutCardDetail({ params }: { params: Promise<{ sl
           </div>
 
           <div className="mt-8">
-            <h3 className="font-serif font-bold text-lg">More from the heart of Ganga Soul</h3>
+            <h3 className="font-serif font-bold text-lg">More from the heart of Soul of Kashi</h3>
             <div className="space-y-4 mt-4">
               {others.map((o) => (
                 <Link key={o.slug} href={`/about/${o.slug}`} className="flex gap-3 sm:gap-4 bg-white p-3 rounded-xl shadow hover:shadow-lg transition min-w-0">

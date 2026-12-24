@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const exp = experiences.find((e) => e.slug === slug)
   if (!exp) return {}
-  return { title: `${exp.title} — Experience Varanasi | Ganga Soul`, description: exp.desc }
+  return { title: `${exp.title} — Experience Varanasi | Soul of Kashi`, description: exp.desc }
 }
 
 export default async function ExperienceDetail({ params }: { params: Promise<{ slug: string }> }) {
@@ -72,16 +72,16 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
 
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-10">
             <Link href="/experience" className="font-bold text-[#7B1E1E] py-1">← All Experiences</Link>
-            <Link href="/contact" className="bg-[#7B1E1E] text-white px-6 py-3 rounded-full font-bold text-center">Begin This Experience →</Link>
+            <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#0B3D2E] hover:brightness-110 transition duration-300 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center">Begin This Experience →</Link>
           </div>
         </div>
 
         <div className="min-w-0">
-          <div className="bg-[#7B1E1E] text-white p-5 sm:p-6 rounded-2xl">
+          <div className="bg-[#0B3D2E] text-white p-5 sm:p-6 rounded-2xl shadow-lg">
             <h3 className="font-bold text-lg">{exp.title}</h3>
-            <p className="mt-2 text-gray-200 text-sm">{exp.best} • {exp.duration}</p>
-            <p className="mt-2 text-gray-200 text-sm">Share your dates and the size of your group, and we will shape this experience around your days in Kashi.</p>
-            <Link href="/contact" className="block sm:inline-block mt-4 bg-[#E67E22] text-white px-6 py-2.5 sm:py-2 rounded-full font-bold text-sm text-center">Begin This Experience →</Link>
+            <p className="mt-2 text-white/85 text-sm">{exp.best} • {exp.duration}</p>
+            <p className="mt-2 text-white/85 text-sm">Share your dates and the size of your group, and we will shape this experience around your days in Kashi.</p>
+            <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 mt-4 bg-[#C9A24B] text-[#0B3D2E] px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center transition duration-300 hover:brightness-110">Begin This Experience →</Link>
           </div>
 
           {exp.relatedPlaces.length > 0 && (

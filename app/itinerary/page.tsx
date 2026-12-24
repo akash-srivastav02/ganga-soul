@@ -7,8 +7,6 @@ import { journeys } from '@/data/journeys'
 const filters: [string, string][] = [
   ['all', 'All Journeys'],
   ['varanasi', 'Varanasi Only'],
-  ['ayodhya', 'Varanasi + Ayodhya'],
-  ['multi', 'Multi-City'],
 ]
 
 function Lotus({ className = 'w-10 h-7' }: { className?: string }) {
@@ -42,7 +40,7 @@ function StoryIcon({ time }: { time: string }) {
 }
 
 const trustTop = [
-  { title: 'Small Groups', text: 'Max 12 travellers', icon: 'lotus' },
+  { title: 'Small Groups', text: 'Small groups, unhurried pace', icon: 'lotus' },
   { title: 'Local Guides', text: 'Deep-rooted, lived knowledge', icon: 'temple' },
   { title: 'Slow & Soulful', text: 'Unrushed, meaningful travel', icon: 'diya' },
 ]
@@ -61,62 +59,52 @@ export default function Journeys() {
   return (
     <div className="bg-[#FFF8EC] text-[#2A1410] overflow-x-clip">
       {/* HEADER */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute right-0 top-0 h-[340px] w-[62%] hidden md:block" aria-hidden="true">
-          <Image src="/images/assi-ghat.jpg" alt="" fill className="object-cover opacity-[0.16] [mask-image:linear-gradient(to_left,black,transparent)]" />
+      <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
+        <div className="absolute inset-0">
+          <Image src="/images/journey-5day.jpg" alt="A journey along the Ganges in Varanasi at golden hour" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.75) 28%, rgba(255,248,236,0.35) 45%, rgba(255,248,236,0) 55%, rgba(255,248,236,0) 100%)' }} />
+          <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8EC, transparent)' }} />
         </div>
-        {/* line-art ghat skyline */}
-        <svg viewBox="0 0 720 190" fill="none" stroke="#C96A24" strokeWidth="1.3" className="pointer-events-none absolute right-4 top-16 w-[560px] max-w-[55%] opacity-35 hidden lg:block" aria-hidden="true">
-          <path d="M20 165h680M60 165v-45h40v45M80 120l10-28 10 28M130 165v-60h55v60M157 105l8-34 8 34M215 165v-40h70v40M250 125V88l14-30 14 30v37M320 165v-52h48v52M344 113l9-40 9 40M400 165v-38h64v38M432 127v-32l12-26 12 26v32M500 165v-48h52v48M526 117l8-30 8 30M585 165v-34h60v34M615 131v-24l10-20 10 20v24" />
-          <path d="M40 178c40-8 80 8 120 0s80 8 120 0 80 8 120 0 80 8 120 0 80 8 120 0" />
-          <circle cx="640" cy="42" r="16" />
-        </svg>
 
-        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 pt-8 lg:pt-10">
+        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-14 flex flex-col justify-center" style={{ minHeight: 560 }}>
           <p className="text-[14px]">
-            <Link href="/" className="hover:underline">Home</Link>
-            <span className="mx-2 text-[#9A7B68]">/</span>
-            <span className="text-[#C96A24] font-medium">Journeys</span>
+            <Link href="/" className="hover:underline" style={{ color: '#0B3D2E' }}>Home</Link>
+            <span className="mx-2" style={{ color: '#7A6A58' }}>/</span>
+            <span className="font-medium" style={{ color: '#B98A2F' }}>Journeys</span>
           </p>
 
-          <div className="grid lg:grid-cols-[1.15fr_1fr] gap-10 mt-8">
+          <div className="min-w-0" style={{ maxWidth: 640 }}>
             <div>
-              <p className="flex items-center gap-3 tracking-[0.35em] text-[11px] font-semibold text-[#6B0F1A]">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5 text-[#C96A24]" aria-hidden="true"><path d="M3 18c4-1 6-4 7-8 2 3 5 4 9 4-2 3-5 5-9 5-3 0-5 0-7-1Z" strokeLinejoin="round" /></svg>
-                CURATED JOURNEYS
+              <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: '#B98A2F' }}>
+                CURATED JOURNEYS <span className="h-px w-10" style={{ backgroundColor: '#C9A24B' }} />
               </p>
-              <h1 className="font-serif text-[40px] sm:text-[48px] md:text-[68px] leading-[1.05] mt-3 text-[#4A0E16]">
-                Choose Your <span className="italic text-[#E8762D]">Journey</span>
+              <h1 className="font-serif mt-5" style={{ color: '#0B3D2E', fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>
+                Choose Your <span className="italic" style={{ color: '#C9A24B' }}>Journey</span>
               </h1>
-              <div className="flex items-center gap-3 mt-4 text-[#C96A24]" aria-hidden="true">
-                <span className="h-px w-24 bg-[#E8C9A8]" /><Lotus className="w-9 h-6" /><span className="h-px w-24 bg-[#E8C9A8]" />
-              </div>
-              <p className="mt-5 max-w-[560px] text-[16px] leading-relaxed text-[#5C463C]">
-                Thoughtfully paced journeys along the Ganga — from a first glimpse of Varanasi to the sacred trail of Ayodhya and Lucknow. Morning, afternoon and evening, each day has a story.
+              <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: '#5C4A38' }}>
+                Thoughtfully paced journeys along the Ganga — from a first glimpse of Varanasi to a full week in Kashi and Sarnath. Morning, afternoon and evening, each day has a story.
               </p>
-              <p className="mt-3 max-w-[560px] text-[14px] leading-relaxed text-[#7A5F52]">
+              <p className="mt-3 max-w-[460px] text-[14px] leading-relaxed" style={{ color: '#7A6A58' }}>
                 Firelight on the river at dusk, temple bells before dawn, lanes older than memory — each journey guided gently, in simple English, at a human pace.
               </p>
             </div>
 
-            <div className="flex items-end lg:pb-1">
-              <div className="grid grid-cols-3 divide-x divide-[#E8C9A8] w-full">
-                {trustTop.map((t) => (
-                  <div key={t.title} className="px-2 sm:px-4 first:pl-0 text-center min-w-0">
-                    <span className="flex justify-center text-[#C96A24]">
-                      {t.icon === 'lotus' && <Lotus className="w-11 h-7" />}
-                      {t.icon === 'temple' && (
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8" aria-hidden="true"><path d="M12 3l2 4h-4l2-4ZM8 21v-8l4-3 4 3v8M5 21h14M12 21v-5" strokeLinejoin="round" /></svg>
-                      )}
-                      {t.icon === 'diya' && (
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8" aria-hidden="true"><path d="M12 4c1.2 2.2 2.8 3.4 2.8 5.4a2.8 2.8 0 0 1-5.6 0C9.2 7.4 10.8 6.2 12 4Z" strokeLinejoin="round" /><path d="M4 16c2 2.6 4.8 4 8 4s6-1.4 8-4H4Z" strokeLinejoin="round" /></svg>
-                      )}
-                    </span>
-                    <p className="font-serif text-[15px] sm:text-[17px] leading-tight text-[#4A0E16] mt-2">{t.title}</p>
-                    <p className="text-[11px] sm:text-[12px] leading-snug text-[#7A5F52] mt-1">{t.text}</p>
-                  </div>
-                ))}
-              </div>
+            <div className="grid grid-cols-3 gap-4 mt-8 pt-6 border-t" style={{ borderColor: 'rgba(11,61,46,0.1)', maxWidth: 640 }}>
+              {trustTop.map((t) => (
+                <div key={t.title} className="min-w-0">
+                  <span className="flex" style={{ color: '#B98A2F' }}>
+                    {t.icon === 'lotus' && <Lotus className="w-11 h-7" />}
+                    {t.icon === 'temple' && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8" aria-hidden="true"><path d="M12 3l2 4h-4l2-4ZM8 21v-8l4-3 4 3v8M5 21h14M12 21v-5" strokeLinejoin="round" /></svg>
+                    )}
+                    {t.icon === 'diya' && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8" aria-hidden="true"><path d="M12 4c1.2 2.2 2.8 3.4 2.8 5.4a2.8 2.8 0 0 1-5.6 0C9.2 7.4 10.8 6.2 12 4Z" strokeLinejoin="round" /><path d="M4 16c2 2.6 4.8 4 8 4s6-1.4 8-4H4Z" strokeLinejoin="round" /></svg>
+                    )}
+                  </span>
+                  <p className="font-serif text-[15px] sm:text-[17px] leading-tight mt-2" style={{ color: '#0B3D2E' }}>{t.title}</p>
+                  <p className="text-[11px] sm:text-[12px] leading-snug mt-1" style={{ color: '#7A6A58' }}>{t.text}</p>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -130,8 +118,8 @@ export default function Journeys() {
                   aria-pressed={filter === v}
                   className={
                     filter === v
-                      ? 'bg-[#6B0F1A] text-white px-4 sm:px-6 py-2.5 rounded-full text-[13px] sm:text-[14px] font-semibold cursor-pointer shadow'
-                      : 'border border-[#D9B98F] bg-white/60 px-4 sm:px-6 py-2.5 rounded-full text-[13px] sm:text-[14px] cursor-pointer hover:border-[#6B0F1A] hover:text-[#6B0F1A] transition'
+                      ? 'bg-[#0B3D2E] text-white min-h-[44px] px-4 sm:px-6 py-2.5 rounded-full text-[13px] sm:text-[14px] font-semibold cursor-pointer shadow'
+                      : 'border border-[#EFE3C8] bg-[#FFFDF7] text-[#0B3D2E] min-h-[44px] px-4 sm:px-6 py-2.5 rounded-full text-[13px] sm:text-[14px] font-semibold cursor-pointer hover:border-[#0B3D2E] transition'
                   }
                 >
                   {l}
@@ -163,7 +151,7 @@ export default function Journeys() {
                     {j.days}
                   </span>
                   {j.popular && (
-                    <span className="absolute top-6 -right-11 rotate-45 bg-[#E8762D] text-white text-[11px] font-bold tracking-[0.18em] px-12 py-1.5 shadow pointer-events-none">MOST POPULAR</span>
+                    <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 bg-[#E8762D] text-white text-[11px] font-bold tracking-[0.14em] px-3.5 py-1.5 rounded-full shadow-lg pointer-events-none">★ MOST POPULAR</span>
                   )}
                 </div>
 
@@ -178,7 +166,15 @@ export default function Journeys() {
                     </h2>
                   </Link>
                   <p className="mt-3 text-[15px] leading-relaxed text-[#5C463C]">{j.desc}</p>
+                  {j.price && <p className="mt-3 font-serif text-[22px] font-bold text-[#6B0F1A]">From {j.price}</p>}
                   <p className="mt-2 font-serif italic text-[15px] text-[#8A3B2E]">{j.feeling}</p>
+                  {j.highlights && (
+                    <div className="flex flex-wrap gap-2 mt-4">
+                      {j.highlights.map((h) => (
+                        <span key={h} className="bg-[#FFF1DA] text-[#7A4A22] px-3 py-1.5 rounded-full text-[12px] font-semibold">{h}</span>
+                      ))}
+                    </div>
+                  )}
 
                   <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-bold text-[#4A0E16] mt-7">
                     YOUR STORY <span className="h-px flex-1 bg-[#F0DFC4]" />
@@ -277,7 +273,7 @@ export default function Journeys() {
             <div className="absolute inset-0 bg-gradient-to-r from-[#560B14] via-[#560B14]/25 to-transparent" />
             <div className="absolute bottom-5 right-4 sm:bottom-6 sm:right-8 text-center text-[#FBE3BC]">
               <Lotus className="w-16 h-10 mx-auto" />
-              <p className="font-serif italic text-[15px] mt-1">Ganga Soul • Journeys<br />with meaning</p>
+              <p className="font-serif italic text-[15px] mt-1">Soul of Kashi • Journeys<br />with meaning</p>
             </div>
           </div>
         </div>

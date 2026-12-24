@@ -3,55 +3,64 @@ import Image from 'next/image'
 import { experiences as exps } from '@/data/experiences'
 
 export const metadata = {
-  title: 'Experiences | Ganga Soul Varanasi',
-  description: 'Five ways to be present in Varanasi — on the river, in the old city, at the temples, at the table and with its people.',
+  title: 'Spiritual Experiences | Soul of Kashi, Varanasi',
+  description: 'Six spiritual experiences in Varanasi — sunrise boat ride, evening Ganga Aarti, Kashi Vishwanath Temple, yoga & meditation, old city walking tour and Banarasi food.'
 }
 
 const extra: Record<string, { subtitle: string; thumb: string; inset: string; insetAlt: string; caption: string; linkLabel: string; icons: string[] }> = {
-  'on-the-river': {
+  'sunrise-boat-ride': {
     subtitle: 'Dawn & dusk journeys',
     thumb: '/images/ghat-sunrise.jpg',
     inset: '/images/evening-ghat.jpg',
     insetAlt: 'The ghats glowing at dusk',
     caption: 'Our boat at first light • Ganga Aarti is separate, after dark',
-    linkLabel: 'Discover river journeys',
+    linkLabel: 'Discover the sunrise boat ride',
     icons: ['sun', 'boat', 'leaf'],
   },
-  'in-the-old-city': {
+  'evening-ganga-aarti': {
+    subtitle: 'Fire, bells & prayer',
+    thumb: '/images/ganga-aarti.jpg',
+    inset: '/images/home-devotion.jpg',
+    insetAlt: 'Devotion at the ghats',
+    caption: 'Fire aarti at Dashashwamedh Ghat',
+    linkLabel: 'Experience the evening aarti',
+    icons: ['flame', 'lotus', 'hands'],
+  },
+  'kashi-vishwanath-temple': {
+    subtitle: 'Shiva, lord of Kashi',
+    thumb: '/images/kashi-vishwanath.jpg',
+    inset: '/images/exp-temples.jpg',
+    insetAlt: 'Temple visit in the old city',
+    caption: 'Kashi Vishwanath Corridor, morning light',
+    linkLabel: 'Visit the temple with care',
+    icons: ['building', 'lotus', 'hands'],
+  },
+  'yoga-meditation': {
+    subtitle: 'Dawn stillness on the ghats',
+    thumb: '/images/assi-ghat.jpg',
+    inset: '/images/home-stillness.jpg',
+    insetAlt: 'Quiet morning on the ghats',
+    caption: 'Morning yoga at Assi Ghat',
+    linkLabel: 'Begin with stillness',
+    icons: ['sun', 'leaf', 'heart'],
+  },
+  'old-city-walking-tour': {
     subtitle: 'Lanes, ghats & stories',
-    thumb: '/images/alamgir-mosque.jpg',
+    thumb: '/images/old-city.jpg',
     inset: '/images/assi-ghat.jpg',
     insetAlt: 'Steps down to the river at Assi Ghat',
     caption: 'Bazaar lane near Vishwanath, morning light',
     linkLabel: 'Explore old city walks',
     icons: ['steps', 'building', 'clock'],
   },
-  'at-the-temples': {
-    subtitle: 'Rituals & quiet prayer',
-    thumb: '/images/home-devotion.jpg',
-    inset: '/images/ganga-aarti.jpg',
-    insetAlt: 'Priests performing the Ganga Aarti with fire',
-    caption: 'Fire aarti at Dashashwamedh Ghat',
-    linkLabel: 'Visit temples with care',
-    icons: ['flame', 'lotus', 'hands'],
-  },
-  'at-the-table': {
+  'banarasi-food-experience': {
     subtitle: 'Vegetarian home cooking',
     thumb: '/images/food-lassi.jpg',
-    inset: '/images/kedar-ghat.jpg',
-    insetAlt: 'Kedar Ghat, a slow walk after lunch',
+    inset: '/images/exp-table.jpg',
+    insetAlt: 'A home thali in Varanasi',
     caption: 'A home thali in Assi — served with love',
     linkLabel: 'Taste Varanasi',
     icons: ['bowl', 'leaf', 'heart'],
-  },
-  'with-people': {
-    subtitle: 'Artisans & hosts',
-    thumb: '/images/about-weavers.jpg',
-    inset: '/images/home-connection.jpg',
-    insetAlt: 'A weaver’s hands working a Banarasi silk loom',
-    caption: 'Banarasi silk on the loom, Varanasi',
-    linkLabel: 'Meet our people',
-    icons: ['loom', 'users', 'gift'],
   },
 }
 
@@ -84,22 +93,27 @@ export default function Experience() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <Image src="/images/experience-hero.jpg" alt="Sunrise boat ride on the Ganga in Varanasi" fill priority sizes="100vw" className="object-cover object-[72%_center]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FFF8E7] via-[#FFF8E7]/88 to-[#FFF8E7]/5 md:via-[#FFF8E7]/55" />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8E7 0%, rgba(255,248,231,0.75) 28%, rgba(255,248,231,0.35) 45%, rgba(255,248,231,0) 55%, rgba(255,248,231,0) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FFF8E7] to-transparent" />
         </div>
-        <div className="relative mx-auto flex min-h-[540px] max-w-7xl flex-col justify-center px-4 py-12 sm:py-14 md:min-h-[600px] md:px-8">
+        <div className="relative mx-auto flex min-h-[560px] max-w-7xl flex-col justify-center px-4 py-12 sm:py-14 md:px-8">
           <div className="max-w-2xl min-w-0">
-            <h1 className="font-serif text-[40px] leading-[1.04] text-[#5e1414] sm:text-6xl lg:text-7xl">
+            <p className="text-[14px]">
+              <Link href="/" className="hover:underline" style={{ color: '#0B3D2E' }}>Home</Link>
+              <span className="mx-2" style={{ color: '#7A6A58' }}>/</span>
+              <span className="font-medium" style={{ color: '#B98A2F' }}>Experience</span>
+            </p>
+            <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold text-[#B98A2F] mt-5">SPIRITUAL EXPERIENCES <span className="h-px w-10 bg-[#C9A24B]" /></p>
+            <h1 className="font-serif mt-5" style={{ color: '#0B3D2E', fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>
               Varanasi is not seen.<br />
-              <span className="italic text-[#D96C06]">It is experienced.</span>
+              <span className="italic" style={{ color: '#C9A24B' }}>It is experienced.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4a3a2c] md:text-lg">
-              Five ways to be present — on the river, in the lanes, at prayer, at the table and with the people who make this city.
+              Six spiritual experiences — on the river at dawn, at the evening aarti, in the temples, on the ghats at sunrise, in the old city lanes and at the table.
             </p>
             <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-              <a href="#exp-01" className="rounded-md bg-[#7B1E1E] px-6 py-3 text-sm font-bold text-white text-center shadow-sm transition hover:bg-[#5e1414]">Explore the Experiences <span aria-hidden="true">↓</span></a>
-              <a href="https://www.youtube.com/watch?v=lQWrxP3Ol-k" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center sm:justify-start gap-2 rounded-md border border-[#7B1E1E]/50 bg-white/70 px-5 sm:px-6 py-3 text-sm font-bold text-[#5e1414] text-center backdrop-blur transition hover:border-[#7B1E1E] hover:bg-white">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current text-[9px]" aria-hidden="true">▶</span>
+              <a href="#exp-01" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0B3D2E] px-6 py-3 text-[15px] font-semibold text-white text-center shadow-lg transition duration-300 hover:brightness-110">Explore the Experiences <span aria-hidden="true">↓</span></a>
+              <a href="https://www.youtube.com/watch?v=lQWrxP3Ol-k" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center sm:justify-start gap-2 rounded-full border border-[#0B3D2E]/40 bg-white/70 px-5 sm:px-6 py-3 text-[15px] font-semibold text-[#0B3D2E] text-center backdrop-blur transition duration-300 hover:bg-white">
                 Watch a Morning on the Ganga
               </a>
             </div>
@@ -111,25 +125,20 @@ export default function Experience() {
               <span className="hidden h-px w-16 bg-[#c9a87c] md:block" aria-hidden="true" />
             </p>
             <p className="hidden shrink-0 text-right text-xs leading-snug text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] sm:block">
-              <span className="text-[#F5A623]" aria-hidden="true">● </span>Ganga at first light,<br />from our boat
+              Ganga at first light,<br />from our boat
             </p>
           </div>
         </div>
       </section>
 
-      {/* Breadcrumb + scroll cue */}
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 pt-5 text-sm md:px-8">
-        <nav aria-label="Breadcrumb" className="text-[#7a6753]">
-          <Link href="/" className="hover:text-[#7B1E1E]">Home</Link>
-          <span className="mx-2" aria-hidden="true">/</span>
-          <span className="font-medium text-[#5e1414]">Experiences</span>
-        </nav>
+      {/* Scroll cue */}
+      <div className="mx-auto flex max-w-7xl justify-end px-4 pt-5 text-sm md:px-8">
         <a href="#exp-01" className="text-[#7a6753] transition hover:text-[#7B1E1E]">Scroll to explore <span className="text-[#E67E22]" aria-hidden="true">↓</span></a>
       </div>
 
-      {/* Five-item jump nav */}
+      {/* Six-item jump nav */}
       <nav aria-label="Experiences" className="mx-auto max-w-7xl px-4 pt-5 md:px-8">
-        <div className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 lg:grid lg:grid-cols-5 lg:overflow-visible">
+        <div className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 lg:grid lg:grid-cols-6 lg:overflow-visible">
           {exps.map((e) => (
             <a key={e.slug} href={`#exp-${e.n}`} className="group flex min-w-[218px] snap-start items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-white/70 lg:min-w-0">
               <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-[#e8dcc8] transition group-hover:ring-[#E67E22]">
@@ -155,7 +164,7 @@ export default function Experience() {
             <section key={e.slug} id={`exp-${e.n}`} className="grid scroll-mt-28 items-center gap-7 lg:grid-cols-12 lg:gap-10">
               <div className={`lg:col-span-5 ${imageRight ? '' : 'lg:order-2'}`}>
                 <p className="flex items-center gap-2 text-xs font-bold tracking-[0.28em] text-[#D96C06]">
-                  <span className="font-serif text-base tracking-normal" aria-hidden="true">≈</span> {e.n} — {e.tag}
+                  {e.n} — {e.tag}
                 </p>
                 <h2 className="mt-2 font-serif text-[32px] leading-tight sm:text-4xl text-[#5e1414] md:text-[44px] md:leading-tight">
                   <Link href={`/experience/${e.slug}`} className="transition hover:text-[#7B1E1E]">{e.title}</Link>
@@ -221,7 +230,6 @@ export default function Experience() {
 
       {/* Closing CTA */}
       <section className="relative overflow-hidden bg-[#6d1616] text-white">
-        <span className="pointer-events-none absolute -right-6 top-1/2 -translate-y-1/2 select-none font-serif text-[220px] leading-none text-white/5" aria-hidden="true">≈</span>
         <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-7 px-4 py-12 md:px-8">
           <div className="max-w-2xl min-w-0">
             <h2 className="font-serif text-[28px] leading-tight sm:text-3xl md:text-4xl">Let the river set the pace of your journey.</h2>

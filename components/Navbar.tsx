@@ -8,6 +8,7 @@ const links = [
   { href: '/itinerary', label: 'Journeys' },
   { href: '/places', label: 'Places' },
   { href: '/experience', label: 'Experience' },
+  { href: '/private-luxury', label: 'Private & Luxury' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
@@ -42,7 +43,7 @@ export default function Navbar() {
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 min-w-0">
             <p className="flex items-center gap-2.5 min-w-0 text-[11.5px] sm:text-[12.5px] leading-snug">
               <LotusMark className="w-6 h-4 text-[#F2A65A]" />
-              <span>Varanasi <span className="text-[#F2A65A]">•</span> Ayodhya <span className="text-[#F2A65A]">•</span> Lucknow — Guided spiritual journeys</span>
+              <span>Varanasi — Guided spiritual journeys</span>
             </p>
             <p className="hidden md:flex items-center gap-4">
               <a href="mailto:hello@gangasoul.in" className="hover:text-white transition">hello@gangasoul.in</a>
@@ -59,7 +60,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center gap-2 sm:gap-3 leading-none min-w-0 min-h-[44px]">
           <LotusMark className={isHome ? 'w-10 h-8 sm:w-12 sm:h-9 shrink-0 text-[#F2C48D]' : 'w-10 h-8 sm:w-12 sm:h-9 shrink-0 text-[#C96A24]'} />
           <span className="min-w-0">
-            <span className={`block font-serif text-[20px] sm:text-[24px] tracking-[0.06em] sm:tracking-[0.08em] whitespace-nowrap ${isHome ? 'text-white' : 'text-[#6B0F1A]'}`}>GANGA SOUL</span>
+            <span className={`block font-serif text-[20px] sm:text-[24px] tracking-[0.06em] sm:tracking-[0.08em] whitespace-nowrap ${isHome ? 'text-white' : 'text-[#6B0F1A]'}`}>SOUL OF KASHI</span>
             <span className={`block text-[9px] sm:text-[10px] tracking-[0.35em] sm:tracking-[0.45em] mt-1 whitespace-nowrap ${isHome ? 'text-[#F2C48D]' : 'text-[#C96A24]'}`}>— VARANASI —</span>
           </span>
         </Link>
@@ -92,14 +93,14 @@ export default function Navbar() {
             href="/contact"
             className={
               isHome
-                ? 'hidden md:inline-flex items-center gap-2 bg-[#E8762D] hover:bg-[#cf621e] transition text-white px-6 py-2.5 rounded-full font-semibold text-sm shadow-lg shadow-black/20'
-                : 'hidden md:inline-flex items-center gap-2 bg-[#6B0F1A] hover:bg-[#560B14] transition text-white px-6 py-2.5 rounded-full font-semibold text-sm'
+                ? 'hidden md:inline-flex items-center gap-2 bg-[#C9A24B] hover:brightness-110 transition text-[#0B3D2E] min-h-[48px] px-6 rounded-full font-semibold text-sm shadow-lg shadow-black/20'
+                : 'hidden md:inline-flex items-center gap-2 bg-[#0B3D2E] hover:brightness-110 transition text-white min-h-[48px] px-6 rounded-full font-semibold text-sm shadow-lg'
             }
           >
             {isJourneys ? 'Plan My Journey' : 'Plan My Trip'} <span aria-hidden="true">→</span>
           </Link>
-          <button onClick={() => setOpen(!open)} className="md:hidden text-2xl min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center cursor-pointer" aria-label="Menu" aria-expanded={open}>
-            {open ? '✕' : '☰'}
+          <button onClick={() => setOpen(!open)} className="md:hidden text-sm font-semibold min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center cursor-pointer" aria-label="Menu" aria-expanded={open}>
+            {open ? 'Close' : 'Menu'}
           </button>
         </div>
       </nav>
@@ -111,7 +112,7 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
-          <Link href="/contact" onClick={() => setOpen(false)} className="flex items-center justify-center min-h-[48px] mt-2 bg-[#6B0F1A] text-white text-center px-5 py-3 rounded-full font-semibold">
+          <Link href="/contact" onClick={() => setOpen(false)} className="flex items-center justify-center min-h-[48px] mt-2 bg-[#0B3D2E] text-white text-center px-5 py-3 rounded-full font-semibold">
             Plan My Trip →
           </Link>
         </div>

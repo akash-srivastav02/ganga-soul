@@ -37,7 +37,10 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
             <div className="flex gap-3 flex-wrap mt-4 text-sm">
               <span className="bg-white/20 px-3 py-1 rounded-full">{journey.days}</span>
               <span className="bg-white/20 px-3 py-1 rounded-full">{journey.place}</span>
+              {journey.price && <span className="bg-[#E8762D] px-3 py-1 rounded-full font-bold">{journey.price}</span>}
             </div>
+            {journey.price2 && <p className="mt-2 text-sm text-white/90">{journey.price2}</p>}
+            {journey.tiers && <p className="mt-2 text-sm text-white/90">{journey.tiers}</p>}
           </div>
         </div>
       </section>
@@ -126,7 +129,7 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
 
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-12">
             <Link href="/itinerary" className="font-bold text-[#7B1E1E] py-1">← Back to all Journeys</Link>
-            <Link href="/contact" className="bg-[#7B1E1E] hover:bg-[#5e1414] transition text-white px-6 py-3 rounded-full font-bold text-center">Plan This Journey →</Link>
+            <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#0B3D2E] hover:brightness-110 transition duration-300 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center">Plan This Journey →</Link>
           </div>
         </div>
 
@@ -150,10 +153,10 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
             </div>
           </div>
 
-          <div className="bg-[#7B1E1E] text-white p-5 sm:p-6 rounded-2xl mt-6">
+          <div className="bg-[#0B3D2E] text-white p-5 sm:p-6 rounded-2xl mt-6 shadow-lg">
             <h3 className="font-bold text-lg">Begin this journey</h3>
-            <p className="mt-2 text-gray-200 text-sm leading-relaxed">Share your dates and arrival time, and we will be waiting to welcome you to the ghats — your first evening ends with the aarti, your first morning with sunrise on the Ganga.</p>
-            <Link href="/contact" className="block sm:inline-block mt-4 bg-white text-[#7B1E1E] px-6 py-2.5 sm:py-2 rounded-full font-bold text-sm text-center">Plan This Journey →</Link>
+            <p className="mt-2 text-white/85 text-sm leading-relaxed">Share your dates and arrival time, and we will be waiting to welcome you to the ghats — your first evening ends with the aarti, your first morning with sunrise on the Ganga.</p>
+            <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 mt-4 bg-[#C9A24B] text-[#0B3D2E] px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center transition duration-300 hover:brightness-110">Plan This Journey →</Link>
           </div>
 
           <div className="mt-8">

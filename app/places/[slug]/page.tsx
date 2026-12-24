@@ -207,7 +207,7 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
               <Image src={experienceImage.src} alt={experienceImage.caption} fill className="object-cover" sizes="380px" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
-                <h3 className="text-2xl leading-tight">Experience it with Ganga Soul</h3>
+                <h3 className="text-2xl leading-tight">Experience it with Soul of Kashi</h3>
                 <p className="mt-1 text-sm text-white/90">A local host and unhurried pacing — {place.name} woven into your days in Kashi.</p>
               </div>
             </div>

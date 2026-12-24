@@ -98,7 +98,7 @@ export const aboutValues: AboutCard[] = [
     image: '/images/lucknow.jpg',
     story: [
       'If you have toured in India, you may have experienced the quiet detour: the carpet shop, the jewellery showroom, the \'factory outlet\' that was never on your itinerary, where the guide earns a commission on whatever you buy. It wastes your time, puts you under pressure, and turns a day of discovery into a sales pitch. We simply do not do it.',
-      'Every stop on a Ganga Soul experience is there because it means something — a weaver\'s family workshop where you watch Banarasi silk being made by hand, a flower market at dawn, a sweet shop locals queue at. If you fall in love with a saree or a brass lamp and want to buy it, we will help you understand quality and a fair price, and the choice will be entirely yours.',
+      'Every stop on a Soul of Kashi experience is there because it means something — a weaver\'s family workshop where you watch Banarasi silk being made by hand, a flower market at dawn, a sweet shop locals queue at. If you fall in love with a saree or a brass lamp and want to buy it, we will help you understand quality and a fair price, and the choice will be entirely yours.',
       'This honesty protects everyone. You can relax and enjoy meeting artisans without wondering what the catch is. The weavers and craftspeople we visit are paid fairly for their time and demonstrations, not dependent on pressuring you into a purchase. And we earn our living from guiding you well — which is exactly as it should be.',
     ],
     expect: [
@@ -117,85 +117,4 @@ export const aboutValues: AboutCard[] = [
   },
 ]
 
-export const aboutPeople: AboutCard[] = [
-  {
-    slug: 'our-guides',
-    kind: 'people',
-    eyebrow: 'OUR GUIDES',
-    title: 'Storytellers of the ghats',
-    desc: 'Decades of walking these steps, sharing what Varanasi means.',
-    image: '/images/about-guides.jpg',
-    story: [
-      'Our guides did not learn Varanasi from books. They learned it the way the city teaches everyone who grows up here: by walking it. As children they ran down the ghat steps before school, watched their grandfathers offer water to the rising sun, and heard the stories of Shiva and the Ganges told as family history, not mythology. That upbringing is what they bring to every walk.',
-      'A good guide in Varanasi is part storyteller, part translator, part host. Ours will tell you why the city is called Kashi, the city of light, and why Hindus believe dying here brings liberation — and then, five minutes later, point out where the best kachori in the old city is fried. They move easily between the sacred and the everyday, because in Varanasi the two are never separate.',
-      'For guests from outside India, that companionship makes a real difference. The city can be intense — the crowds, the noise, the cremation ghats, the sheer age of everything. Walking it with someone who loves it, and who can explain what you are seeing with warmth and honesty, turns overwhelm into understanding.',
-    ],
-    expect: [
-      'Guides born and raised in Varanasi, with years of walking its ghats and lanes.',
-      'Clear English, honest answers and stories you will not find in a guidebook.',
-      'Help with everything practical, from rickshaws to restaurant choices.',
-      'Respectful guidance at temples and rituals, so you always know what to do.',
-      'A host who treats you as a guest of the city, not a customer on a tour.',
-    ],
-    tips: [
-      'Share your interests and any mobility concerns before the walk, so the route suits you.',
-      'Ask the \'silly\' questions — they are usually the best ones, and our guides love them.',
-      'Early morning walks are cooler, quieter and the most atmospheric.',
-      'A small tip at the end is appreciated if you enjoyed your time, but never expected or demanded.',
-    ],
-  },
-  {
-    slug: 'the-weavers',
-    kind: 'people',
-    eyebrow: 'THE WEAVERS',
-    title: 'Hands that keep Banaras alive',
-    desc: 'Meet master weavers in their family workshops in the old city.',
-    image: '/images/about-weavers.jpg',
-    story: [
-      'Banaras has been famous for silk for centuries — the Banarasi saree, woven with gold and silver thread, is worn at weddings across India and treasured as an heirloom. But behind every saree is a family. In the old city\'s weaving neighbourhoods, looms still clatter inside homes, where skills pass from grandfather to father to son, and a single elaborate saree can take weeks of patient, precise work.',
-      'When you visit with us, you step into that world as a guest. You will sit beside a master weaver, watch the shuttle fly and the pattern grow thread by thread, and hear how designs that look like pure decoration carry centuries of meaning — paisleys, flowers and temple motifs woven for brides the weaver will never meet. It is slow, skilled, beautiful work, and seeing it changes how you look at every textile afterwards.',
-      'It also matters that you come. Handloom weaving faces hard competition from power looms and cheap imitations, and many weaving families struggle to keep the craft alive. Visitors who take the time to watch, learn and buy fairly — only if they wish — help show the next generation that their heritage has value in the modern world.',
-    ],
-    expect: [
-      'A visit to a family workshop in the old city, not a showroom.',
-      'A master weaver demonstrating the loom and explaining the patterns.',
-      'The chance to see and touch real Banarasi silk, and learn how to recognise handloom work.',
-      'Stories of the craft, the neighbourhood and the families who keep it alive.',
-      'No pressure to buy — learning and watching come first.',
-    ],
-    tips: [
-      'Ask before photographing the weavers or their work; most are happy, but it is polite to check.',
-      'Remove your shoes if asked when entering a home workshop.',
-      'If you buy, choose slowly and ask about the silk, the zari thread and how to care for it at home.',
-      'Carry cash for small pieces like scarves or stoles; larger purchases can usually be shipped.',
-    ],
-  },
-  {
-    slug: 'priests-and-rituals',
-    kind: 'people',
-    eyebrow: 'THE PRIESTS & RITUALS',
-    title: 'Witness, don’t just watch',
-    desc: 'Sit with the priests and understand the meaning behind every prayer.',
-    image: '/images/about-priests.jpg',
-    story: [
-      'From before dawn, Varanasi\'s ghats belong to prayer. Priests perform rituals for families who have come from across India — for ancestors, for newborns, for marriages, for the dead. To a first-time visitor from abroad, it can look like a beautiful blur of flowers, fire, water and Sanskrit chanting. We believe you deserve to understand what you are seeing, and to witness it with respect rather than as a spectacle.',
-      'With Ganga Soul, you sit with priests who are willing to explain their work: why water is offered to the sun, what the aarti lamps signify, how a ritual for one\'s ancestors connects a family across generations. You will learn where to stand, when to remove your shoes, how to receive a blessing or a tilak on your forehead if you wish, and how to decline gracefully if you prefer only to observe.',
-      'Many of our guests tell us this is the moment Varanasi stops being \'exotic\' and becomes human. Behind the ritual is something universal — love for family, gratitude for life, grief for those lost, hope for what comes next. The priests of Varanasi have held that space for people for thousands of years, and meeting them properly is a privilege we are proud to share.',
-    ],
-    expect: [
-      'Time seated with a priest who explains the meaning behind the rituals.',
-      'Clear guidance on etiquette — shoes, dress, photography and where to sit.',
-      'The option to take part respectfully, such as offering a lamp, or simply to observe.',
-      'Honest answers about Hindu practice, belief and daily religious life in Varanasi.',
-      'A calm, unhurried experience, away from the push of the crowds where possible.',
-    ],
-    tips: [
-      'Dress modestly — shoulders and knees covered — and wear shoes that slip off easily.',
-      'Never photograph a ritual or a priest without asking first; some moments are private.',
-      'Carry small notes if you wish to make a donation or buy flowers for an offering.',
-      'If you are offered prasad (blessed food) or a tilak, accept with your right hand — or smile and decline politely.',
-    ],
-  },
-]
-
-export const aboutCards: AboutCard[] = [...aboutValues, ...aboutPeople]
+export const aboutCards: AboutCard[] = [...aboutValues]

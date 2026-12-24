@@ -23,7 +23,7 @@ export const feelings = [
       'Ask before close-up photos of bathers or people praying, and never photograph cremations at Manikarnika, even from the boat.',
     ],
     related: [
-      { label: 'On the River — sunrise & sunset boats', href: '/experience/on-the-river' },
+      { label: 'On the River — sunrise & sunset boats', href: '/experience/sunrise-boat-ride' },
       { label: 'Assi Ghat — sunrise aarti & yoga', href: '/places/assi-ghat' },
       { label: 'Sarnath — the Buddha’s first sermon', href: '/places/sarnath-dhamek-stupa' },
     ],
@@ -52,7 +52,7 @@ export const feelings = [
       'Agree the price before accepting a lamp or blessing from a vendor, and keep small notes handy for donations.',
     ],
     related: [
-      { label: 'At the Temples — aarti & morning darshan', href: '/experience/at-the-temples' },
+      { label: 'At the Temples — aarti & morning darshan', href: '/experience/kashi-vishwanath-temple' },
       { label: 'Dashashwamedh Ghat — the nightly Ganga Aarti', href: '/places/dashashwamedh-ghat' },
       { label: 'Kashi Vishwanath Temple — Shiva, lord of Kashi', href: '/places/kashi-vishwanath-temple' },
     ],
@@ -81,7 +81,7 @@ export const feelings = [
       'Read a one-page summary of the Ramayana before visiting Tulsi Manas, and the temple tableaux will come alive.',
     ],
     related: [
-      { label: 'In the Old City — lanes, shrines & workshops', href: '/experience/in-the-old-city' },
+      { label: 'In the Old City — lanes, shrines & workshops', href: '/experience/old-city-walking-tour' },
       { label: 'Manikarnika Ghat — the sacred cremation ghat', href: '/places/manikarnika-ghat' },
       { label: 'Tulsi Manas Temple — where the Ramcharitmanas was written', href: '/places/tulsi-manas-temple' },
       { label: 'Ramnagar Fort — the Maharaja’s fort across the river', href: '/places/ramnagar-fort' },
@@ -111,8 +111,7 @@ export const feelings = [
       'A small gift of sweets for your hosts is a kind gesture, never required. Your curiosity matters more.',
     ],
     related: [
-      { label: 'With People — weavers, boatmen & hosts', href: '/experience/with-people' },
-      { label: 'At the Table — home-style Banarasi food', href: '/experience/at-the-table' },
+      { label: 'At the Table — home-style Banarasi food', href: '/experience/banarasi-food-experience' },
       { label: 'Kedar Ghat — pilgrim culture on the colourful steps', href: '/places/kedar-ghat' },
       { label: 'Sankat Mochan Temple — Hanuman, remover of troubles', href: '/places/sankat-mochan-temple' },
     ],

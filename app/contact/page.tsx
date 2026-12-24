@@ -1,4 +1,9 @@
+'use client'
 import Image from 'next/image'
+import { useState } from 'react'
+
+const GREEN = '#0B3D2E'
+const ERR = '#C0392B'
 
 const inputCls = 'block w-full min-w-0 max-w-full border border-[#E3D2B8] bg-white rounded-lg px-4 py-2.5 mt-1.5 text-base sm:text-[15px] outline-none focus:border-[#E67E22] focus:ring-2 focus:ring-[#E67E22]/20'
 const labelCls = 'font-semibold block text-sm text-[#3A2418]'
@@ -17,14 +22,28 @@ const rows = [
 ]
 
 export default function Contact() {
+  const [form, setForm] = useState({ name: '', country: '', email: '', whatsapp: '', startDate: '', endDate: '' })
+  const [tried, setTried] = useState(false)
+  const [sent, setSent] = useState(false)
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())
+  const filled = (v: string) => v.trim() !== ''
+  const valid =
+    filled(form.name) && filled(form.country) && emailValid && filled(form.whatsapp) && form.startDate !== '' && form.endDate !== ''
+  const set =
+    (key: keyof typeof form) =>
+    (e: React.ChangeEvent<HTMLInputElement>) =>
+      setForm((f) => ({ ...f, [key]: e.target.value }))
+  const err = (bad: boolean, msg: string) =>
+    tried && bad ? <p className="text-[12px] mt-1.5" style={{ color: ERR }}>{msg}</p> : null
   return (
     <div className="bg-[#FFF8E7] text-[#3A2418] overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-10 md:py-12 grid lg:grid-cols-[1.12fr_0.88fr] gap-8 items-start">
         {/* Left: hero + form */}
         <div>
           <div className="text-center px-2">
-            <p className="flex items-center justify-center gap-2 sm:gap-3 tracking-[0.16em] sm:tracking-[0.32em] text-[11px] md:text-xs font-bold text-[#7B1E1E]"><span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]" />CONTACT&nbsp;&nbsp;/&nbsp;&nbsp;PLAN MY TRIP<span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]" /></p>
-            <h1 className="font-serif text-[36px] sm:text-[42px] md:text-6xl leading-[1.08] text-[#5E1414] mt-4">Tell us your dates,<br />we will <span className="italic text-[#E67E22] underline decoration-[#E67E22]/50 decoration-2 underline-offset-8">design</span> your days.</h1>
+            <p className="text-[14px]"><a href="/" className="hover:underline" style={{ color: '#0B3D2E' }}>Home</a><span className="mx-2" style={{ color: '#7A6A58' }}>/</span><span className="font-medium" style={{ color: '#B98A2F' }}>Contact</span></p>
+            <p className="flex items-center justify-center gap-2 sm:gap-3 tracking-[0.16em] sm:tracking-[0.32em] text-[11px] md:text-xs font-bold mt-5" style={{ color: '#B98A2F' }}><span className="w-5 sm:w-10 shrink-0 h-px" style={{ backgroundColor: '#C9A24B' }} />CONTACT&nbsp;&nbsp;/&nbsp;&nbsp;PLAN MY TRIP<span className="w-5 sm:w-10 shrink-0 h-px" style={{ backgroundColor: '#C9A24B' }} /></p>
+            <h1 className="font-serif leading-[1.08] mt-4" style={{ color: '#0B3D2E', fontSize: 'clamp(40px, 4.5vw, 64px)' }}>Tell us your dates,<br />we will <span className="italic" style={{ color: '#C9A24B' }}>design</span> your days.</h1>
             <p className="mt-5 text-[15px] leading-relaxed text-[#5A4636] max-w-lg mx-auto">Share a few details and our Varanasi-based team will craft a calm, personal journey around the ghats, aartis, lanes and river — at your pace.</p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-center items-start w-fit sm:w-auto mx-auto mt-7 text-left gap-3 sm:gap-0">
               {trust.map((t, i) => (
@@ -36,24 +55,33 @@ export default function Contact() {
             </div>
           </div>
 
-          <form className="bg-white border border-[#EFE0C6] p-5 sm:p-6 md:p-8 rounded-3xl shadow-sm mt-9 min-w-0">
+          <form
+            className="bg-white border border-[#EFE0C6] p-5 sm:p-6 md:p-8 rounded-3xl shadow-sm mt-9 min-w-0"
+            onBlur={() => setTried(true)}
+            onSubmit={(e) => {
+              e.preventDefault()
+              setTried(true)
+              if (valid) setSent(true)
+            }}
+          >
             <div className="flex flex-wrap items-end justify-between gap-2">
               <h2 className="font-serif text-[26px] sm:text-3xl text-[#5E1414]">Begin your enquiry</h2>
-              <p className="text-xs text-[#6B5543] pb-1">◷&nbsp; We usually reply within 12 hours.</p>
+              <p className="text-xs text-[#6B5543] pb-1">We usually reply within 12 hours.</p>
             </div>
             <div className="grid sm:grid-cols-2 gap-x-5 gap-y-4 mt-6 [&>*]:min-w-0">
-              <div><label htmlFor="name" className={labelCls}>Name <span className="text-[#C0392B]">*</span></label><input id="name" name="name" type="text" required autoComplete="name" placeholder="Your full name" className={inputCls} /></div>
-              <div><label htmlFor="country" className={labelCls}>Country <span className="text-[#C0392B]">*</span></label><input id="country" name="country" type="text" required autoComplete="country-name" placeholder="Where you are travelling from" className={inputCls} /></div>
-              <div><label htmlFor="email" className={labelCls}>Email <span className="text-[#C0392B]">*</span></label><input id="email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={inputCls} /></div>
-              <div><label htmlFor="whatsapp" className={labelCls}>WhatsApp <span className="text-[#C0392B]">*</span></label><input id="whatsapp" name="whatsapp" type="tel" required autoComplete="tel" placeholder="Include your country code" className={inputCls} /></div>
-              <div><label htmlFor="start-date" className={labelCls}>Travel start date <span className="text-[#C0392B]">*</span></label><input id="start-date" name="startDate" type="date" required className={inputCls} /></div>
-              <div><label htmlFor="end-date" className={labelCls}>Travel end date <span className="text-[#C0392B]">*</span></label><input id="end-date" name="endDate" type="date" required className={inputCls} /></div>
+              <div><label htmlFor="name" className={labelCls}>Name <span className="text-[#C0392B]">*</span></label><input id="name" name="name" type="text" required autoComplete="name" placeholder="Your full name" value={form.name} onChange={set('name')} className={inputCls} />{err(!filled(form.name), 'Please enter your name')}</div>
+              <div><label htmlFor="country" className={labelCls}>Country <span className="text-[#C0392B]">*</span></label><input id="country" name="country" type="text" required autoComplete="country-name" placeholder="Where you are travelling from" value={form.country} onChange={set('country')} className={inputCls} />{err(!filled(form.country), 'Please enter your country')}</div>
+              <div><label htmlFor="email" className={labelCls}>Email <span className="text-[#C0392B]">*</span></label><input id="email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" value={form.email} onChange={set('email')} className={inputCls} />{err(!emailValid, 'Please enter a valid email address')}</div>
+              <div><label htmlFor="whatsapp" className={labelCls}>WhatsApp <span className="text-[#C0392B]">*</span></label><input id="whatsapp" name="whatsapp" type="tel" required autoComplete="tel" placeholder="Include your country code" value={form.whatsapp} onChange={set('whatsapp')} className={inputCls} />{err(!filled(form.whatsapp), 'Please enter your WhatsApp number')}</div>
+              <div><label htmlFor="start-date" className={labelCls}>Travel start date <span className="text-[#C0392B]">*</span></label><input id="start-date" name="startDate" type="date" required value={form.startDate} onChange={set('startDate')} className={inputCls} />{err(form.startDate === '', 'Please choose your travel start date')}</div>
+              <div><label htmlFor="end-date" className={labelCls}>Travel end date <span className="text-[#C0392B]">*</span></label><input id="end-date" name="endDate" type="date" required value={form.endDate} onChange={set('endDate')} className={inputCls} />{err(form.endDate === '', 'Please choose your travel end date')}</div>
               <div><label htmlFor="travellers" className={labelCls}>Number of travellers <span className="text-[#C0392B]">*</span></label><select id="travellers" name="travellers" className={inputCls}><option>2 travellers</option><option>1 traveller</option><option>3 travellers</option><option>4+ travellers</option></select></div>
             </div>
-            <div className="mt-4"><label htmlFor="plan" className={labelCls}>Journey <span className="text-[#C0392B]">*</span></label><select id="plan" name="plan" className={inputCls}><option>2-day — A Gentle Introduction</option><option>3-day — The Complete Varanasi</option><option>5-day — Varanasi, Ayodhya &amp; Lucknow</option><option>Custom — I will tell you</option></select><p className="text-xs text-[#6B5543] mt-1.5">Choose a starting point — we can tailor any duration.</p></div>
+            <div className="mt-4"><label htmlFor="plan" className={labelCls}>Journey <span className="text-[#C0392B]">*</span></label><select id="plan" name="plan" className={inputCls}><option>Kashi Discovery — 2 Days, $149 / person</option><option>Kashi Spiritual Experience — 3 Days / 2 Nights, $179 / person</option><option>Sacred Kashi — 4 Days, $229 / person</option><option>Kashi &amp; Sarnath — 5 Days, $299 / person</option><option>Complete Spiritual Journey — 7 Days, $449 / person</option><option>Custom — I will tell you</option></select><p className="text-xs text-[#6B5543] mt-1.5">Choose a starting point — we can tailor any duration.</p></div>
             <div className="mt-4"><label htmlFor="notes" className={labelCls}>What do you want to feel or see most?</label><textarea id="notes" name="notes" rows={3} placeholder="Tell us what matters to you — sunrise boat, Ganga aarti, old lanes, silks, silence, food, photography..." className={inputCls}></textarea><p className="text-xs text-[#6B5543] mt-1 text-right">Optional, but helps us design better</p></div>
-            <button type="submit" className="w-full bg-[#7B1E1E] hover:bg-[#5E1414] transition text-white py-3.5 rounded-lg font-semibold mt-2">Design My Trip&nbsp;&nbsp;→</button>
-            <p className="text-xs text-[#6B5543] text-center mt-3">🔒&nbsp; Your details stay private. We only use them to plan your journey.</p>
+            <button type="submit" disabled={!valid} className={valid ? 'w-full min-h-[48px] inline-flex items-center justify-center gap-2 transition duration-300 hover:brightness-110 text-white py-3.5 rounded-full font-semibold mt-2 shadow-lg' : 'w-full min-h-[48px] inline-flex items-center justify-center gap-2 text-white py-3.5 rounded-full font-semibold mt-2 opacity-50 cursor-not-allowed'} style={{ backgroundColor: GREEN }}>Design My Trip&nbsp;&nbsp;→</button>
+            {sent && (<p className="text-center text-[13px] leading-relaxed mt-3 px-4 py-3 rounded-xl" style={{ backgroundColor: '#EAF3EC', color: GREEN }}>Thank you — your enquiry is ready. This is a demo form, so nothing was sent yet. Connect the form before launch and your message will reach our team.</p>)}
+            <p className="text-xs text-[#6B5543] text-center mt-3">Your details stay private. We only use them to plan your journey.</p>
             <p className="text-[11px] text-[#9A8268] text-center mt-1">Demo form: it does not send anywhere yet — connect it before launch.</p>
           </form>
         </div>
@@ -79,7 +107,7 @@ export default function Contact() {
               })}
             </div>
             <div className="bg-[#FBEED3] border border-[#F0D9AE] p-4 rounded-xl mt-6 flex gap-3">
-              <span className="text-[#B45A12] text-lg leading-none mt-0.5">✦</span>
+              <span className="text-[#B45A12] text-lg leading-none mt-0.5">•</span>
               <span><b className="block text-sm text-[#5E1414]">We reply within 12 hours. No payment now.</b><span className="text-xs text-[#6B5543]">Just share your dates — we will take care of the rest.</span></span>
             </div>
             <a href="https://wa.me/910000000000" target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 w-full border border-[#1FA855] text-[#128C4A] hover:bg-[#1FA855] hover:text-white transition py-3 rounded-lg font-semibold mt-4">Chat on WhatsApp&nbsp;&nbsp;→</a>

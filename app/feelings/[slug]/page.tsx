@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const feeling = feelings.find((f) => f.slug === slug)
   if (!feeling) return {}
   return {
-    title: `${feeling.title} in Varanasi | Ganga Soul`,
+    title: `${feeling.title} in Varanasi | Soul of Kashi`,
     description: feeling.desc,
   }
 }
@@ -84,7 +84,7 @@ export default async function FeelingDetail({ params }: { params: Promise<{ slug
             </ul>
           </div>
           <div className="bg-[#7B1E1E] text-white p-5 sm:p-6 rounded-2xl mt-6">
-            <h3 className="font-bold text-lg">Feel it with Ganga Soul</h3>
+            <h3 className="font-bold text-lg">Feel it with Soul of Kashi</h3>
             <p className="mt-2 text-gray-200 text-sm">Private boats, local hosts and quiet corners — a journey shaped around what you want to feel, not just what you want to see.</p>
             <Link href="/itinerary" className="block sm:inline-block mt-4 bg-white text-[#7B1E1E] px-6 py-2.5 sm:py-2 rounded-full font-bold text-sm text-center">Explore Journeys →</Link>
           </div>

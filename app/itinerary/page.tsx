@@ -76,7 +76,7 @@ export default function Journeys() {
 
           <div className="min-w-0" style={{ maxWidth: 640 }}>
             <div>
-              <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: '#B98A2F' }}>
+              <p className="flex items-center gap-3 tracking-[0.28em] text-[12px] font-semibold mt-5" style={{ color: '#B98A2F' }}>
                 CURATED JOURNEYS <span className="h-px w-10" style={{ backgroundColor: '#C9A24B' }} />
               </p>
               <h1 className="font-serif mt-5" style={{ color: '#0B3D2E', fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>
@@ -103,7 +103,7 @@ export default function Journeys() {
                     )}
                   </span>
                   <p className="font-serif text-[15px] sm:text-[17px] leading-tight mt-2" style={{ color: '#0B3D2E' }}>{t.title}</p>
-                  <p className="text-[11px] sm:text-[12px] leading-snug mt-1" style={{ color: '#7A6A58' }}>{t.text}</p>
+                  <p className="text-[12px] leading-snug mt-1" style={{ color: '#7A6A58' }}>{t.text}</p>
                 </div>
               ))}
             </div>
@@ -152,12 +152,12 @@ export default function Journeys() {
                     {j.days}
                   </span>
                   {j.popular && (
-                    <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 bg-[#E8762D] text-white text-[11px] font-bold tracking-[0.14em] px-3.5 py-1.5 rounded-full shadow-lg pointer-events-none">★ MOST POPULAR</span>
+                    <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 bg-[#E8762D] text-white text-[12px] font-bold tracking-[0.14em] px-3.5 py-1.5 rounded-full shadow-lg pointer-events-none">★ MOST POPULAR</span>
                   )}
                 </div>
 
                 <div className="p-5 sm:p-7 flex flex-col flex-1 min-w-0">
-                  <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-[#7A5F52]">
+                  <p className="flex items-center gap-2 text-[12px] font-semibold tracking-[0.22em] text-[#7A5F52]">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-4 h-4 text-[#C96A24]" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /></svg>
                     {j.tag}
                   </p>
@@ -177,7 +177,7 @@ export default function Journeys() {
                     </div>
                   )}
 
-                  <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-bold text-[#4A0E16] mt-7">
+                  <p className="flex items-center gap-3 tracking-[0.28em] text-[12px] font-bold text-[#4A0E16] mt-7">
                     YOUR STORY <span className="h-px flex-1 bg-[#F0DFC4]" />
                   </p>
                   <div className="mt-4 space-y-4">
@@ -221,6 +221,12 @@ export default function Journeys() {
                 </div>
               </article>
             ))}
+            <Link href="/contact" className="group flex flex-col justify-center rounded-[24px] shadow-[0_14px_40px_rgba(107,15,26,0.10)] overflow-hidden hover:shadow-[0_22px_55px_rgba(107,15,26,0.17)] hover:-translate-y-1 transition duration-300 p-6 sm:p-8 text-white" style={{ backgroundColor: '#0B3D2E' }}>
+              <p className="tracking-[0.25em] text-[12px] font-semibold" style={{ color: '#C9A24B' }}>CAN&apos;T DECIDE?</p>
+              <h3 className="font-serif text-[28px] sm:text-[32px] leading-snug mt-3">Talk to a local expert</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-white/85">Tell us your dates and your pace — we will match you with the journey that fits, or craft one around you.</p>
+              <span className="mt-6 inline-flex min-h-[48px] w-fit items-center gap-2 rounded-full px-6 py-3 font-semibold text-[15px]" style={{ backgroundColor: '#C9A24B', color: '#0B3D2E' }}>Plan My Trip <span aria-hidden="true">→</span></span>
+            </Link>
           </div>
         )}
       </section>
@@ -255,7 +261,7 @@ export default function Journeys() {
       <section className="relative overflow-hidden bg-[#560B14] text-white">
         <div className="grid lg:grid-cols-2">
           <div className="relative z-10 px-4 sm:px-6 lg:pl-[max(2.5rem,calc((100vw_-_1280px)/2_+_2.5rem))] lg:pr-10 py-12 sm:py-14 lg:py-16 flex flex-col justify-center min-w-0">
-            <p className="flex items-center gap-3 tracking-[0.35em] text-[11px] font-semibold text-[#F2C48D]">
+            <p className="flex items-center gap-3 tracking-[0.35em] text-[12px] font-semibold text-[#F2C48D]">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5" aria-hidden="true"><path d="M3 18c4-1 6-4 7-8 2 3 5 4 9 4-2 3-5 5-9 5-3 0-5 0-7-1Z" strokeLinejoin="round" /></svg>
               NOT SURE WHERE TO BEGIN?
             </p>
@@ -266,7 +272,7 @@ export default function Journeys() {
               Tell us your pace and interests — we’ll craft a journey that feels like yours.
             </p>
             <Link href="/contact" className="mt-7 inline-flex w-full sm:w-fit justify-center sm:justify-start text-center items-center gap-3 border border-[#F2C48D]/70 hover:bg-white/10 transition px-5 sm:px-7 py-3.5 rounded-full font-semibold text-[15px]">
-              Talk to a Journey Designer <span aria-hidden="true">→</span>
+              Talk to a Local Expert <span aria-hidden="true">→</span>
             </Link>
           </div>
           <div className="relative min-h-[280px] lg:min-h-[340px]">

@@ -1,6 +1,7 @@
 'use client'
 import Image from 'next/image'
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 
 const GREEN = '#0B3D2E'
 const ERR = '#C0392B'
@@ -14,7 +15,9 @@ const trust = [
   { title: 'No obligation', sub: 'No payment now', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 shrink-0"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15Zm0 0c3-6 7-10 12-12"/></svg>) },
 ]
 
-const rows = [
+const rows: { label: string; value: string; sub: string; icon: ReactNode; href?: string }[] = [
+  { label: 'Email us', value: 'hello@gangasoul.com', sub: 'We reply within 12 hours', href: 'mailto:hello@gangasoul.com', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>) },
+  { label: 'WhatsApp', value: '+91 00000 00000', sub: 'Chat with us directly', href: 'https://wa.me/910000000000', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>) },
   { label: 'Our base in Varanasi', value: 'Varanasi, Uttar Pradesh, India', sub: 'Meet us at the ghats, over chai', icon: (<svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5"><path d="M12 22s-7-6-7-12a7 7 0 1 1 14 0c0 6-7 12-7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>) },
   { label: 'We are here', value: 'Every day, 9 am – 8 pm IST', sub: 'We are here every day', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>) },
 ]
@@ -101,7 +104,7 @@ export default function Contact() {
             <div className="space-y-4 mt-5">
               {rows.map((r) => {
                 const inner = (<><span className="w-11 h-11 rounded-full bg-[#FBEED3] text-[#7B1E1E] flex items-center justify-center shrink-0">{r.icon}</span><span className="min-w-0"><span className="block text-xs text-[#6B5543]">{r.label}</span><b className="block text-[15px] text-[#3A2418] break-words">{r.value}</b><span className="block text-xs text-[#6B5543]">{r.sub}</span></span></>)
-                return <div key={r.label} className="flex items-center gap-4">{inner}</div>
+                return r.href ? <a key={r.label} href={r.href} className="flex items-center gap-4 hover:opacity-80 transition">{inner}</a> : <div key={r.label} className="flex items-center gap-4">{inner}</div>
               })}
             </div>
             <div className="bg-[#FBEED3] border border-[#F0D9AE] p-4 rounded-xl mt-6 flex gap-3">

@@ -51,7 +51,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#2A0A06]/70 via-transparent to-[#2A0A06]/25" />
 
         <div className="relative flex-1 w-full min-w-0 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 pt-28 sm:pt-32 lg:pt-36 pb-8 flex flex-col text-white">
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-3 tracking-[0.18em] sm:tracking-[0.35em] text-[10px] sm:text-[11px] md:text-[12px] font-medium text-white/90 max-w-full">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-3 tracking-[0.18em] sm:tracking-[0.35em] text-[12px] font-medium text-white/90 max-w-full">
             <span className="h-px w-5 sm:w-8 shrink-0 bg-white/70" /> VARANASI <span className="text-[#F2A65A]">•</span> ALONG THE GANGES <span className="h-px w-5 sm:w-8 shrink-0 bg-white/70" />
           </p>
           <h1 className="font-serif italic font-medium text-[40px] min-[400px]:text-[46px] leading-[1.05] sm:text-[72px] lg:text-[92px] mt-5 drop-shadow-lg max-w-full break-words">
@@ -77,17 +77,17 @@ export default function Home() {
               <div className="pr-3 sm:pr-6 md:pr-10 min-w-0">
                 <dt className="sr-only">Years of living heritage</dt>
                 <dd className="font-serif text-[25px] sm:text-[30px] md:text-[34px] leading-none whitespace-nowrap"><CountUp to={5000} suffix="+" /></dd>
-                <dd className="text-[11px] sm:text-[12px] md:text-[13px] text-white/85 mt-2 leading-snug">Years of Living<br />Heritage</dd>
+                <dd className="text-[12px] md:text-[13px] text-white/85 mt-2 leading-snug">Years of Living<br />Heritage</dd>
               </div>
               <div className="px-3 sm:px-6 md:px-10 min-w-0">
                 <dt className="sr-only">Ghats along the river</dt>
                 <dd className="font-serif text-[25px] sm:text-[30px] md:text-[34px] leading-none whitespace-nowrap"><CountUp to={84} /></dd>
-                <dd className="text-[11px] sm:text-[12px] md:text-[13px] text-white/85 mt-2 leading-snug">Ghats<br />Along the River</dd>
+                <dd className="text-[12px] md:text-[13px] text-white/85 mt-2 leading-snug">Ghats<br />Along the River</dd>
               </div>
               <div className="pl-3 sm:pl-6 md:pl-10 min-w-0">
                 <dt className="sr-only">One sacred river</dt>
                 <dd className="font-serif text-[25px] sm:text-[30px] md:text-[34px] leading-none whitespace-nowrap">One</dd>
-                <dd className="text-[11px] sm:text-[12px] md:text-[13px] text-white/85 mt-2 leading-snug">Sacred River,<br />Infinite Stories</dd>
+                <dd className="text-[12px] md:text-[13px] text-white/85 mt-2 leading-snug">Sacred River,<br />Infinite Stories</dd>
               </div>
             </dl>
 
@@ -106,23 +106,23 @@ export default function Home() {
         </div>
 
         <div className="absolute right-5 top-1/2 hidden lg:flex flex-col items-center gap-3 text-white/80" aria-hidden="true">
-          <span className="[writing-mode:vertical-rl] tracking-[0.35em] text-[10px]">SCROLL</span>
+          <span className="[writing-mode:vertical-rl] tracking-[0.35em] text-[12px]">SCROLL</span>
           <span className="w-px h-16 bg-white/50" /><span className="text-xs">↓</span>
         </div>
       </section>
 
       {/* THE FEELING */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-14 lg:py-16 min-w-0">
-        <div className="flex flex-wrap gap-5 sm:gap-6 justify-between items-end min-w-0">
-          <div className="min-w-0 max-w-full">
-            <p className="flex flex-wrap items-center gap-2 sm:gap-3 tracking-[0.25em] sm:tracking-[0.35em] text-[11px] font-semibold text-[#C96A24]"><span className="h-px w-5 sm:w-7 bg-[#C96A24]" /> THE FEELING <span className="h-px w-5 sm:w-7 bg-[#C96A24]" /></p>
-            <h2 className="font-serif text-[34px] sm:text-[40px] md:text-[52px] leading-[1.08] mt-3 text-[#4A0E16] break-words">What you will <span className="italic text-[#E8762D]">feel</span></h2>
-          </div>
-          <Link href="/experience" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#6B0F1A] text-[15px] hover:text-[#E8762D] transition shrink-0">View All Experiences <span aria-hidden="true">→</span></Link>
+        <div className="min-w-0 max-w-full">
+          <p className="flex flex-wrap items-center gap-2 sm:gap-3 tracking-[0.25em] sm:tracking-[0.35em] text-[12px] font-semibold text-[#C96A24]"><span className="h-px w-5 sm:w-7 bg-[#C96A24]" /> THE FEELING <span className="h-px w-5 sm:w-7 bg-[#C96A24]" /></p>
+          <h2 className="font-serif text-[34px] sm:text-[40px] md:text-[52px] leading-[1.08] mt-3 text-[#4A0E16] break-words">What you will <span className="italic text-[#E8762D]">feel</span></h2>
         </div>
         <p className="max-w-[640px] text-[15px] leading-relaxed text-[#5C463C] mt-4">
           Varanasi is not a place you simply visit. It is a place you carry within you — in quiet moments, in prayer, in wonder.
         </p>
+        <div className="mt-4">
+          <Link href="/experience" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#6B0F1A] text-[15px] hover:text-[#E8762D] transition shrink-0">View All Experiences <span aria-hidden="true">→</span></Link>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-start gap-5 sm:gap-6 mt-8 sm:mt-10 min-w-0">
           {feelings.map((c) => (
@@ -146,31 +146,31 @@ export default function Home() {
       {/* TOUR PACKAGES */}
       <section className="bg-gradient-to-b from-[#FFF3DF] to-[#FFF8EC] border-y border-[#F0DFC4]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-14 lg:py-16 min-w-0">
-          <div className="flex flex-wrap gap-5 sm:gap-6 justify-between items-end min-w-0">
-            <div className="min-w-0 max-w-full">
-              <p className="flex flex-wrap items-center gap-2 sm:gap-3 tracking-[0.25em] sm:tracking-[0.35em] text-[11px] font-semibold text-[#C96A24]">TOUR PACKAGES <span className="h-px w-5 sm:w-7 bg-[#C96A24]" /></p>
-              <h2 className="font-serif text-[32px] sm:text-[38px] md:text-[48px] leading-[1.1] mt-3 text-[#4A0E16] break-words">Choose your <span className="text-[#E8762D]">spiritual journey</span></h2>
-            </div>
-            <Link href="/itinerary" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#6B0F1A] text-[15px] hover:text-[#E8762D] transition shrink-0">View All Journeys <span aria-hidden="true">→</span></Link>
+          <div className="min-w-0 max-w-full">
+            <p className="flex flex-wrap items-center gap-2 sm:gap-3 tracking-[0.25em] sm:tracking-[0.35em] text-[12px] font-semibold text-[#C96A24]">TOUR PACKAGES <span className="h-px w-5 sm:w-7 bg-[#C96A24]" /></p>
+            <h2 className="font-serif text-[32px] sm:text-[38px] md:text-[48px] leading-[1.1] mt-3 text-[#4A0E16] break-words">Choose your <span className="text-[#E8762D]">spiritual journey</span></h2>
           </div>
           <p className="max-w-[640px] text-[15px] leading-relaxed text-[#5C463C] mt-4">
             Five priced packages, from two days to a full week — each one built around the sunrise boat ride, Kashi Vishwanath, the evening Ganga Aarti and Sarnath.
           </p>
+          <div className="mt-4">
+            <Link href="/itinerary" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#6B0F1A] text-[15px] hover:text-[#E8762D] transition shrink-0">View All Journeys <span aria-hidden="true">→</span></Link>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-8 sm:mt-10 min-w-0">
             {packages.map((p) => (
               <Link key={p.href} href={p.href} className="group block bg-white rounded-[20px] shadow-[0_10px_35px_rgba(107,15,26,0.08)] overflow-hidden hover:shadow-[0_18px_45px_rgba(107,15,26,0.16)] hover:-translate-y-1 transition duration-300">
                 <div className="relative h-[205px] overflow-hidden">
                   <Image src={p.img} alt={p.title} fill className="object-cover group-hover:scale-105 transition duration-700" style={{ objectPosition: p.img === '/images/sarnath.jpg' ? 'center 20%' : 'center' }} />
-                  <span className="absolute top-4 left-4 bg-[#FFF3D9]/95 text-[#6B0F1A] px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-[0.18em]">{p.days}</span>
+                  <span className="absolute top-4 left-4 bg-[#FFF3D9]/95 text-[#6B0F1A] px-3.5 py-1.5 rounded-full text-[12px] font-bold tracking-[0.18em]">{p.days}</span>
                   <span className="absolute top-4 right-4 bg-[#6B0F1A]/95 text-white px-3.5 py-1.5 rounded-full text-[12px] font-bold">From {p.price}</span>
                 </div>
                 <div className="p-5 sm:p-6 min-w-0">
                   <h3 className="font-serif text-[22px] sm:text-[24px] leading-snug text-[#4A0E16] break-words">{p.title}</h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-[#6B554B] min-h-[63px]">{p.desc}</p>
                   <div className="flex flex-wrap items-center justify-between gap-2 mt-4">
-                    <div className="flex gap-1.5 sm:gap-2 flex-wrap min-w-0" style={{ minHeight: 56 }}>
-                      {p.tags.map((t) => <span key={t} className="bg-[#FFF1DA] text-[#7A4A22] px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] sm:text-[12px] whitespace-nowrap">{t}</span>)}
+                    <div className="flex gap-1.5 sm:gap-2 flex-wrap min-w-0 w-fit max-w-full" style={{ minHeight: 56 }}>
+                      {p.tags.map((t) => <span key={t} className="bg-[#FFF1DA] text-[#7A4A22] px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[12px] whitespace-nowrap w-fit shrink-0">{t}</span>)}
                     </div>
                     <span className="shrink-0 w-9 h-9 rounded-full border border-[#E8C9A8] text-[#C96A24] flex items-center justify-center group-hover:bg-[#E8762D] group-hover:text-white transition" aria-hidden="true">↗</span>
                   </div>
@@ -178,10 +178,10 @@ export default function Home() {
               </Link>
             ))}
             <Link href="/contact" className="group flex flex-col justify-center rounded-[20px] shadow-[0_10px_35px_rgba(107,15,26,0.08)] overflow-hidden hover:shadow-[0_18px_45px_rgba(107,15,26,0.16)] hover:-translate-y-1 transition duration-300 p-6 sm:p-8 text-white" style={{ backgroundColor: '#0B3D2E' }}>
-              <p className="tracking-[0.25em] text-[11px] font-semibold" style={{ color: '#C9A24B' }}>CAN&apos;T DECIDE?</p>
+              <p className="tracking-[0.25em] text-[12px] font-semibold" style={{ color: '#C9A24B' }}>CAN&apos;T DECIDE?</p>
               <h3 className="font-serif text-[28px] sm:text-[32px] leading-snug mt-3">Talk to a local expert</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-white/85">Tell us your dates and your pace — we will match you with the journey that fits, or craft one around you.</p>
-              <span className="mt-6 inline-flex min-h-[48px] w-fit items-center gap-2 rounded-full px-6 py-3 font-semibold text-[15px]" style={{ backgroundColor: '#C9A24B', color: '#0B3D2E' }}>Design My Trip <span aria-hidden="true">→</span></span>
+              <span className="mt-6 inline-flex min-h-[48px] w-fit items-center gap-2 rounded-full px-6 py-3 font-semibold text-[15px]" style={{ backgroundColor: '#C9A24B', color: '#0B3D2E' }}>Plan My Trip <span aria-hidden="true">→</span></span>
             </Link>
           </div>
         </div>
@@ -189,7 +189,7 @@ export default function Home() {
 
       {/* QUESTIONS — preserved rich content */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-14 min-w-0">
-        <p className="tracking-[0.25em] sm:tracking-[0.35em] text-[11px] font-semibold text-[#C96A24]">BEFORE YOU BOOK</p>
+        <p className="tracking-[0.25em] sm:tracking-[0.35em] text-[12px] font-semibold text-[#C96A24]">BEFORE YOU BOOK</p>
         <div className="flex flex-wrap justify-between items-end gap-3 sm:gap-4 min-w-0">
           <h2 className="font-serif text-[30px] sm:text-[36px] md:text-[44px] leading-[1.1] mt-3 text-[#4A0E16] break-words min-w-0">Questions every <span className="italic text-[#E8762D]">traveller</span> asks us</h2>
           <Link href="/contact" className="inline-flex min-h-[44px] items-center font-semibold text-[#6B0F1A] hover:text-[#E8762D] transition">Ask us something else →</Link>
@@ -199,7 +199,6 @@ export default function Home() {
             <article key={item.q} className="bg-white rounded-[20px] border border-[#F0DFC4] p-5 sm:p-7 shadow-[0_8px_30px_rgba(107,15,26,0.06)] min-w-0 flex flex-col">
               <h3 className="font-serif text-[22px] leading-snug text-[#4A0E16]">{item.q}</h3>
               <p className="mt-3 text-[14px] leading-relaxed text-[#6B554B] flex-1">{item.a}</p>
-              <Link href="/faqs" className="inline-flex items-center gap-2 font-semibold text-[#6B0F1A] text-[14px] hover:text-[#E8762D] transition pt-4" style={{ marginTop: 'auto' }}>Read Answer <span aria-hidden="true">→</span></Link>
             </article>
           ))}
         </div>

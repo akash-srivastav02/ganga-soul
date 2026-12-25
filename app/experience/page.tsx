@@ -125,7 +125,7 @@ export default function Experience() {
               <span className="mx-2" style={{ color: '#7A6A58' }}>/</span>
               <span className="font-medium" style={{ color: '#B98A2F' }}>Experience</span>
             </p>
-            <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold text-[#B98A2F] mt-5">SPIRITUAL EXPERIENCES <span className="h-px w-10 bg-[#C9A24B]" /></p>
+            <p className="flex items-center gap-3 tracking-[0.28em] text-xs font-semibold text-[#B98A2F] mt-5">SPIRITUAL EXPERIENCES <span className="h-px w-10 bg-[#C9A24B]" /></p>
             <h1 className="font-serif mt-5" style={{ color: '#0B3D2E', fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>
               Varanasi is not seen.<br />
               <span className="italic" style={{ color: '#C9A24B' }}>It is experienced.</span>
@@ -169,7 +169,7 @@ export default function Experience() {
                 <Image src={extra[e.slug].thumb} alt="" fill sizes="56px" className="object-cover" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[11px] font-bold tracking-widest text-[#D96C06]">{e.n}</span>
+                <span className="block text-xs font-bold tracking-widest text-[#D96C06]">{e.n}</span>
                 <span className="block font-serif text-[17px] leading-tight text-[#5e1414]">{extra[e.slug].navLabel}</span>
                 <span className="block text-xs text-[#7a6753]">{extra[e.slug].navSub}</span>
               </span>
@@ -260,8 +260,8 @@ export default function Experience() {
             </p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
-            <Link href="/contact" className="rounded-full bg-[#E67E22] px-7 py-3.5 text-sm font-bold text-white text-center transition hover:bg-[#D96C06]">Plan Your Journey <span aria-hidden="true">→</span></Link>
-            <Link href="/contact" className="rounded-full border border-white/60 px-7 py-3.5 text-sm font-bold text-white text-center transition hover:border-white hover:bg-white/10">Talk to a Local Host</Link>
+            <Link href="/contact" className="rounded-full bg-[#E67E22] px-7 py-3.5 text-sm font-bold text-white text-center transition hover:bg-[#D96C06]">Plan My Trip <span aria-hidden="true">→</span></Link>
+            <Link href="/contact" className="rounded-full border border-white/60 px-7 py-3.5 text-sm font-bold text-white text-center transition hover:border-white hover:bg-white/10">Talk to a Local Expert</Link>
           </div>
         </div>
       </section>

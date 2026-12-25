@@ -28,7 +28,7 @@ export default function About() {
               <span className="mx-2" style={{ color: '#7A6A58' }}>/</span>
               <span className="font-medium" style={{ color: '#B98A2F' }}>About</span>
             </p>
-            <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: '#B98A2F' }}>ABOUT US — SINCE 2012 <span className="h-px w-10" style={{ backgroundColor: '#C9A24B' }} /></p>
+            <p className="flex items-center gap-3 tracking-[0.28em] text-[12px] font-semibold mt-5" style={{ color: '#B98A2F' }}>ABOUT US — SINCE 2012 <span className="h-px w-10" style={{ backgroundColor: '#C9A24B' }} /></p>
             <h1 className="font-serif mt-5" style={{ color: '#0B3D2E', fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>We grew up on<br /><span className="italic" style={{ color: '#C9A24B' }}>these ghats.</span></h1>
             <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: '#5C4A38' }}>Soul of Kashi was born here — not in an office, but on wooden boats, temple steps and quiet lanes along the river we call home.</p>
             <div className="flex flex-wrap gap-3 mt-7">
@@ -45,7 +45,7 @@ export default function About() {
       {/* Story */}
       <section id="our-story" className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-12 md:py-16 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center scroll-mt-24">
         <div>
-          <p className="flex items-center gap-3 tracking-[0.22em] sm:tracking-[0.32em] text-[11px] font-bold text-[#E67E22]">OUR STORY<span className="w-8 sm:w-10 h-px bg-[#E67E22]/60" /></p>
+          <p className="flex items-center gap-3 tracking-[0.22em] sm:tracking-[0.32em] text-[12px] font-bold text-[#E67E22]">OUR STORY<span className="w-8 sm:w-10 h-px bg-[#E67E22]/60" /></p>
           <h2 className="font-serif text-[32px] sm:text-4xl md:text-[44px] leading-[1.12] text-[#5E1414] mt-3">Slow travel, rooted in<br />the <span className="italic text-[#E67E22]">soul</span> of Varanasi.</h2>
           <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-[#5A4636] max-w-xl">
             <p>We are not a tour company that visits Varanasi. We are sons and daughters of this city — boatmen, guides, teachers and hosts who have spent our lives on its ghats, in its galis and beside the river.</p>
@@ -53,13 +53,13 @@ export default function About() {
             <p>This is not sightseeing. This is coming home to a city that lives in us.</p>
           </div>
           <p className="font-serif italic text-2xl text-[#5E1414] mt-7">— The Soul of Kashi Family</p>
-          <p className="tracking-[0.28em] text-[10px] text-[#8A6D55] mt-1 ml-6">VARANASI • EST. 2012</p>
+          <p className="tracking-[0.28em] text-[12px] text-[#8A6D55] mt-1 ml-6">VARANASI • EST. 2012</p>
         </div>
         <div className="relative mr-3 mb-8 lg:mb-6">
           <div className="absolute -top-3 -right-3 w-full h-full rounded-[28px] bg-[#F2B879]" aria-hidden="true" />
           <div className="relative h-[320px] sm:h-[380px] md:h-[440px] rounded-[28px] overflow-hidden">
             <Image src="/images/about-story.jpg" alt="A Soul of Kashi guide smiling on the ghats of Varanasi" fill className="object-cover" />
-            <p className="absolute bottom-4 right-4 sm:right-5 text-[11px] text-white border-l border-white/70 pl-2 leading-relaxed drop-shadow">Our guides, on the ground in Varanasi</p>
+            <p className="absolute bottom-4 right-4 sm:right-5 text-[12px] text-white border-l border-white/70 pl-2 leading-relaxed drop-shadow">Our guides, on the ground in Varanasi</p>
           </div>
         </div>
       </section>
@@ -67,7 +67,7 @@ export default function About() {
       {/* Why */}
       <section className="bg-[#FDF1DC]/70 border-y border-[#F0DFC2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-12 md:py-14">
-          <p className="flex items-center justify-center gap-2 sm:gap-3 tracking-[0.16em] sm:tracking-[0.32em] text-[11px] font-bold text-[#B45A12] text-center"><span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" />WHY TRAVEL WITH SOUL OF KASHI<span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" /></p>
+          <p className="flex items-center justify-center gap-2 sm:gap-3 tracking-[0.16em] sm:tracking-[0.32em] text-[12px] font-bold text-[#B45A12] text-center"><span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" />WHY TRAVEL WITH SOUL OF KASHI<span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" /></p>
           <h2 className="font-serif text-[28px] leading-tight sm:text-3xl md:text-4xl text-center mt-3 text-[#3A2418]">Travel the way Varanasi <span className="italic text-[#E67E22]">deserves</span>.</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-9">
             {aboutValues.map((c) => (

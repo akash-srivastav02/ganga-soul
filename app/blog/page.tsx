@@ -58,7 +58,7 @@ export default function Blog() {
               <span className="mx-2" style={{ color: MUTED }}>/</span>
               <span className="font-medium" style={{ color: GOLD_DARK }}>Travel Blog</span>
             </p>
-            <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: GOLD_DARK }}>STORIES FROM KASHI <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
+            <p className="flex items-center gap-3 tracking-[0.28em] text-[12px] font-semibold mt-5" style={{ color: GOLD_DARK }}>STORIES FROM KASHI <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
             <h1 className="font-serif mt-5" style={{ color: GREEN, fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>Travel <span className="italic" style={{ color: GOLD }}>Blog</span></h1>
             <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: BODY }}>Stories, rituals and travel notes from Kashi — what the aarti feels like from a boat, how to visit the temples with ease, and the small details that make a journey here stay with you.</p>
             <div className="flex flex-col gap-3 mt-7 sm:flex-row sm:flex-wrap">
@@ -78,10 +78,10 @@ export default function Blog() {
         <article className="group grid lg:grid-cols-2 overflow-hidden rounded-2xl border shadow-lg transition duration-300 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
           <div className="relative overflow-hidden" style={{ minHeight: 320 }}>
             <Image src="/images/ganga-aarti.jpg" alt="The evening Ganga Aarti at Dashashwamedh Ghat" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover transition duration-500 group-hover:scale-105" />
-            <span className="absolute top-4 left-4 text-[11px] font-bold tracking-[0.14em] px-3 py-1.5 rounded-full" style={{ backgroundColor: GREEN, color: '#FFF8EC' }}>FEATURED STORY</span>
+            <span className="absolute top-4 left-4 text-[12px] font-bold tracking-[0.14em] px-3 py-1.5 rounded-full" style={{ backgroundColor: GREEN, color: '#FFF8EC' }}>FEATURED STORY</span>
           </div>
           <div className="p-6 sm:p-10 flex flex-col justify-center">
-            <p className="tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>RITUALS &amp; CEREMONIES</p>
+            <p className="tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>RITUALS &amp; CEREMONIES</p>
             <h2 className="font-serif mt-3" style={{ color: GREEN, fontSize: 'clamp(26px, 2.6vw, 36px)', lineHeight: 1.15 }}>The Evening Aarti: What to Expect at Dashashwamedh Ghat</h2>
             <p className="mt-4 text-[15px] leading-relaxed" style={{ color: BODY }}>As dusk settles over the Ganga, fire, chant and bells transform the ghat into a living prayer. Here is how to experience the Aarti with reverence, comfort and a little local wisdom.</p>
             <p className="mt-4 text-[13px]" style={{ color: MUTED }}>12 November 2024 &nbsp;•&nbsp; 6 min read</p>
@@ -96,7 +96,7 @@ export default function Blog() {
       <section className="mx-auto px-3 sm:px-5 pt-12 sm:pt-14 pb-8 sm:pb-10" style={{ maxWidth: 1400 }}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>LATEST FROM THE BLOG</p>
+            <p className="tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>LATEST FROM THE BLOG</p>
             <h2 className="font-serif mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Stories from&nbsp;<span className="italic" style={{ color: GOLD }}>Kashi</span></h2>
             <p className="mt-3 max-w-[560px] text-sm leading-relaxed" style={{ color: BODY }}>Short, practical notes from our guides and hosts — written after real mornings on the river and real evenings at the aarti, so you arrive knowing what to expect.</p>
           </div>
@@ -109,7 +109,7 @@ export default function Blog() {
                   <Image src={p.image} alt={p.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" style={{ objectPosition: p.pos || '50% 50%' }} />
                 </div>
                 <div className="p-5">
-                  <p className="tracking-[0.2em] text-[11px] font-bold" style={{ color: GOLD_DARK }}>{p.category}</p>
+                  <p className="tracking-[0.2em] text-[12px] font-bold" style={{ color: GOLD_DARK }}>{p.category}</p>
                   <h3 className="font-serif text-[19px] leading-snug mt-2" style={{ color: GREEN, minHeight: 52 }}>{p.title}</h3>
                   <p className="mt-2 text-[14px] leading-relaxed" style={{ color: BODY }}>{p.summary}</p>
                   <p className="flex items-center justify-between gap-3 mt-3 text-[12.5px]" style={{ color: MUTED }}><span>{p.date} &nbsp;•&nbsp; {p.read}</span>{p.href && (<span className="flex items-center justify-center w-8 h-8 shrink-0 rounded-full border" style={{ borderColor: LINE, color: GOLD_DARK }} aria-hidden="true">→</span>)}</p>
@@ -122,6 +122,11 @@ export default function Blog() {
               <article key={p.title} className="group overflow-hidden rounded-2xl border shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>{body}</article>
             )
           })}
+          <Link href="/contact" className="group overflow-hidden rounded-2xl border shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-center p-6" style={{ backgroundColor: GREEN, borderColor: GREEN }}>
+            <p className="font-serif text-[24px] leading-snug" style={{ color: '#FFF8EC' }}>Not sure where to begin?</p>
+            <p className="mt-3 text-[14px] leading-relaxed" style={{ color: 'rgba(255,248,236,0.85)' }}>Tell us your dates and interests — a local expert will shape a journey around the places that move you.</p>
+            <p className="mt-5 font-semibold text-[15px]" style={{ color: GOLD }}>Talk to a Local Expert <span aria-hidden="true">→</span></p>
+          </Link>
         </div>
       </section>
 

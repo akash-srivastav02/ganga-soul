@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 
 // Colours are applied with inline styles (not Tailwind arbitrary classes) so
 // they render even if the dev server's Tailwind scan is stale. Layout is also
@@ -103,13 +104,14 @@ const premiumBullets = [
 ]
 
 export default function PrivateLuxury() {
+  const router = useRouter()
   const [travelDates, setTravelDates] = useState('')
   const [triedDates, setTriedDates] = useState(false)
   return (
     <div className="overflow-x-clip" style={{ backgroundColor: CREAM, color: INK }}>
       {/* Responsive stacking for the inline-style grids: desktop is exact,
           below lg the blocks stack in one column. */}
-      <style>{`@media (max-width: 1023px) { .pl-hero-grid { grid-template-columns: 1fr !important; } .pl-moments-grid { grid-template-columns: 1fr !important; } .pl-moments-grid > * { grid-column: auto !important; } .pl-pricing-grid { grid-template-columns: 1fr !important; } .pl-pillars-grid { grid-template-columns: 1fr 1fr !important; } .pl-tiles-grid { grid-template-columns: 1fr !important; } .pl-cta-grid { grid-template-columns: 1fr !important; } } @media (max-width: 639px) { .pl-pillars-grid { grid-template-columns: 1fr !important; } }`}</style>
+      <style>{`@media (max-width: 1023px) { .pl-hero-grid { grid-template-columns: 1fr !important; } .pl-moments-grid { grid-template-columns: 1fr !important; } .pl-moments-grid > * { grid-column: auto !important; grid-row: auto !important; } .pl-pricing-grid { grid-template-columns: 1fr !important; } .pl-pillars-grid { grid-template-columns: 1fr 1fr !important; } .pl-tiles-grid { grid-template-columns: 1fr 1fr !important; } .pl-cta-grid { grid-template-columns: 1fr !important; } } @media (max-width: 639px) { .pl-pillars-grid { grid-template-columns: 1fr !important; } .pl-tiles-grid { grid-template-columns: 1fr !important; } }`}</style>
 
       {/* HERO — blended like the Experience page: photo full-bleed, cream gradient
           fades in from the left so the text sits ON the image and melts into the cream */}
@@ -127,7 +129,7 @@ export default function PrivateLuxury() {
               <span className="mx-2" style={{ color: MUTED }}>/</span>
               <span className="font-medium" style={{ color: GOLD_DARK }}>Private &amp; Luxury</span>
             </p>
-            <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: GOLD_DARK }}>PRIVATE AND LUXURY TOURS <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
+            <p className="flex items-center gap-3 tracking-[0.28em] text-[12px] font-semibold mt-5" style={{ color: GOLD_DARK }}>PRIVATE AND LUXURY TOURS <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
             <h1 className="font-serif mt-5" style={{ color: GREEN, fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>
               Private and <br /><span className="italic" style={{ color: GOLD }}>Luxury</span> Tours
             </h1>
@@ -136,8 +138,7 @@ export default function PrivateLuxury() {
               Discreet cars, handpicked stays, devoted guides and journeys tailored entirely to you — where the sacred city reveals itself in comfort, privacy and depth.
             </p>
             <div className="flex flex-col gap-3 mt-7 sm:flex-row sm:flex-wrap">
-              <Link href="/contact" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Plan My Private Tour <span aria-hidden="true">→</span></Link>
-              <Link href="/contact" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 border transition duration-300 hover:bg-white px-6 py-3 rounded-full font-semibold text-[15px]" style={{ borderColor: 'rgba(11,61,46,0.4)', color: GREEN, backgroundColor: '#FFFDF7' }}>Watch Varanasi Film</Link>
+              <Link href="/contact" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Plan My Trip <span aria-hidden="true">→</span></Link>
             </div>
             <div className="flex flex-wrap gap-x-6 mt-8 text-[12.5px]" style={{ rowGap: 12, color: BODY, backgroundColor: 'rgba(255,248,236,0.85)', borderRadius: 16, padding: 16 }}>
               <p><span className="font-bold" style={{ color: GREEN }}>5.0 ★★★★★</span><br />Rated by 2,400+ travellers</p>
@@ -166,12 +167,12 @@ export default function PrivateLuxury() {
       {/* EVERYTHING, TAKEN CARE OF — design: 4 cards in one row, photo top,
           gold icon badge overlapping the photo, soft shadow, lift on hover */}
       <section className="mx-auto px-3 sm:px-5 py-12 sm:py-14" style={{ maxWidth: 1400 }}>
-        <p className="text-center tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>— CURATED FOR YOU —</p>
+        <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>— CURATED FOR YOU —</p>
         <h2 className="font-serif text-center leading-[1.1] mt-3" style={{ color: GREEN, fontSize: 'clamp(32px, 3.5vw, 52px)' }}>Everything, <span className="italic" style={{ color: GOLD }}>Taken Care Of</span></h2>
         <p className="text-center text-[15px] mt-3 max-w-2xl mx-auto" style={{ color: BODY }}>Four pillars of a seamless private journey through Kashi — designed around you, delivered with quiet luxury.</p>
         <div className="pl-pillars-grid mt-9" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 24 }}>
           {pillars.map((p) => (
-            <article key={p.title} className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300">
+            <Link key={p.title} href="/contact" aria-label={`Plan a private journey — ${p.title}`} className="group block bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300">
               <div className="relative overflow-hidden" style={{ height: 180 }}>
                 <Image src={p.image} alt={p.alt} fill className="object-cover group-hover:scale-105 transition duration-500" />
                 <span className="absolute w-11 h-11 rounded-full text-white flex items-center justify-center text-xl font-serif font-bold shadow-md" style={{ bottom: 12, left: 12, backgroundColor: GOLD }} aria-hidden="true">{p.title.charAt(0)}</span>
@@ -179,19 +180,19 @@ export default function PrivateLuxury() {
               <div className="p-5 pt-8">
                 <h3 className="font-serif text-xl leading-snug" style={{ color: GREEN }}>{p.title}</h3>
                 <p className="mt-2 text-[13.5px] leading-relaxed" style={{ color: BODY }}>{p.desc}</p>
-                <p className="mt-4 text-[11.5px] font-semibold tracking-[0.14em]" style={{ color: GOLD_DARK }}>{p.foot} <span aria-hidden="true">→</span></p>
+                <p className="mt-4 text-[12px] font-semibold tracking-[0.14em]" style={{ color: GOLD_DARK }}>{p.foot} <span aria-hidden="true">→</span></p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* MOMENTS + PRICING + TILES — design: ONE row, 12 columns:
-          text span 3 | pricing span 5 (two cards side by side) | tiles span 4 (2x2) */}
+      {/* MOMENTS + PRICING + TILES — row 1: text span 3 + tiles span 9 (4 across);
+          row 2: pricing full width, two cards side by side */}
       <section className="mx-auto px-3 sm:px-5 pb-12" style={{ maxWidth: 1400 }}>
         <div className="pl-moments-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(12, minmax(0, 1fr))', gap: 24, alignItems: 'start' }}>
-          <div style={{ gridColumn: 'span 3 / span 3', minWidth: 0 }}>
-            <p className="flex items-center gap-2 tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>SPECIAL EXPERIENCES <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
+          <div style={{ gridColumn: '1 / span 3', gridRow: 1, minWidth: 0 }}>
+            <p className="flex items-center gap-2 tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>SPECIAL EXPERIENCES <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
             <h2 className="font-serif leading-[1.12] mt-3" style={{ color: GREEN, fontSize: 38 }}>Moments That Stay With You&nbsp;<span className="italic" style={{ color: GOLD }}>Forever</span></h2>
             <p className="mt-4 text-sm leading-relaxed" style={{ color: BODY }}>Beyond the sights, we open doors to Varanasi&apos;s most cherished experiences — privately arranged and respectfully guided.</p>
             <Link href="/experience" className="inline-flex mt-5 font-semibold text-[15px] transition duration-300 hover:brightness-125" style={{ color: GREEN }}>Explore All Experiences <span aria-hidden="true">→</span></Link>
@@ -201,10 +202,10 @@ export default function PrivateLuxury() {
             </div>
           </div>
 
-          <div style={{ gridColumn: 'span 5 / span 5', minWidth: 0 }}>
-            <div className="pl-pricing-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, alignItems: 'stretch' }}>
+          <div style={{ gridColumn: '1 / -1', gridRow: 2, minWidth: 0 }}>
+            <div className="pl-pricing-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'stretch' }}>
               <article className="bg-white rounded-2xl border shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300 p-6 flex flex-col" style={{ borderColor: LINE }}>
-                <p className="text-center tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>STANDARD</p>
+                <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>STANDARD</p>
                 <p className="font-serif text-center text-5xl leading-none font-bold mt-3" style={{ color: GREEN }}>$179</p>
                 <p className="text-center text-[12.5px] mt-1" style={{ color: MUTED }}>/ person / day</p>
                 <p className="text-center font-serif italic text-[15px] mt-2" style={{ color: GREEN }}>Comfortable &amp; thoughtful</p>
@@ -216,8 +217,8 @@ export default function PrivateLuxury() {
                 <Link href="/contact" className="mt-6 inline-flex justify-center items-center min-h-[48px] border transition duration-300 hover:bg-[#0B3D2E] hover:text-white px-5 py-2.5 rounded-full font-semibold text-[14px]" style={{ borderColor: GREEN, color: GREEN }}>Select Standard</Link>
               </article>
               <article className="relative rounded-2xl shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300 p-6 pt-14 flex flex-col text-white" style={{ backgroundColor: GREEN, boxShadow: '0 14px 40px rgba(11,61,46,0.25)' }}>
-                <span className="absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[11px] font-bold tracking-[0.16em] shadow" style={{ backgroundColor: GOLD, color: GREEN }}>★ MOST POPULAR</span>
-                <p className="text-center tracking-[0.28em] text-[11px] font-semibold" style={{ color: PALE }}>PREMIUM</p>
+                <span className="absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[12px] font-bold tracking-[0.16em] shadow" style={{ backgroundColor: GOLD, color: GREEN, whiteSpace: 'nowrap' }}>★ MOST POPULAR</span>
+                <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: PALE }}>PREMIUM</p>
                 <p className="font-serif text-center text-5xl leading-none font-bold mt-3">$279</p>
                 <p className="text-center text-[12.5px] mt-1 text-white/85">/ person / day</p>
                 <p className="text-center font-serif italic text-[15px] mt-2" style={{ color: PALE2 }}>Our most loved experience</p>
@@ -232,16 +233,16 @@ export default function PrivateLuxury() {
             <p className="text-center text-[12.5px] mt-5" style={{ color: MUTED }}>All tours include taxes, tolls &amp; driver allowance &nbsp;•&nbsp; Free cancellation 7 or more days before departure &nbsp;•&nbsp; Transparent pricing</p>
           </div>
 
-          <div style={{ gridColumn: 'span 4 / span 4', minWidth: 0 }}>
-            <div className="pl-tiles-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+          <div style={{ gridColumn: '4 / span 9', gridRow: 1, minWidth: 0 }}>
+            <div className="pl-tiles-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 16 }}>
               {tiles.map((t) => (
                 <Link key={t.title} href="/experience" className="group relative block rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300" style={{ height: 168 }}>
                   <Image src={t.image} alt={t.alt} fill className="object-cover group-hover:scale-105 transition duration-500" />
                   <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.25), transparent)' }} />
                   <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                    <p className="text-[11px] font-bold tracking-[0.14em] leading-tight">{t.title.toUpperCase()}</p>
+                    <p className="text-[12px] font-bold tracking-[0.14em] leading-tight">{t.title.toUpperCase()}</p>
                     <p className="font-serif italic text-[13.5px] leading-tight mt-0.5">{t.sub}</p>
-                    <p className="text-[11px] leading-snug text-white/85 mt-1">{t.desc}</p>
+                    <p className="text-[12px] leading-snug text-white/85 mt-1">{t.desc}</p>
                   </div>
                 </Link>
               ))}
@@ -260,17 +261,16 @@ export default function PrivateLuxury() {
             <p className="mt-5 text-[14px] text-white/85"><span className="font-semibold text-white">Sophia &amp; James Mitchell</span><br />London, UK &nbsp;•&nbsp; Premium Tour, March 2024</p>
           </div>
           <div className="bg-[#FFF8EC] rounded-2xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition duration-300" style={{ color: INK }}>
-            <p className="tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>BEGIN YOUR JOURNEY</p>
+            <p className="tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>BEGIN YOUR JOURNEY</p>
             <h2 className="font-serif text-2xl sm:text-4xl leading-[1.1] mt-2" style={{ color: GREEN }}>Your Kashi&nbsp;<span className="italic" style={{ color: GOLD }}>Awaits.</span></h2>
             <p className="mt-2 text-sm leading-relaxed" style={{ color: BODY }}>Tell us your dates and dreams — we will craft a private journey just for you.</p>
             <form
-              action="/contact"
-              method="get"
               className="mt-5"
               onBlur={() => setTriedDates(true)}
               onSubmit={(e) => {
+                e.preventDefault()
                 setTriedDates(true)
-                if (!travelDates) e.preventDefault()
+                if (travelDates) router.push('/contact')
               }}
             >
               <label htmlFor="travel-dates" className="block text-[13px] font-semibold" style={{ color: GREEN }}>Your travel dates</label>

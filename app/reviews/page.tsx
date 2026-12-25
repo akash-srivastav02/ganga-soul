@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import RatingSummary from './RatingSummary'
 
 export const metadata = {
   title: 'Guest Reviews | Soul of Kashi, Varanasi',
@@ -16,14 +17,6 @@ const BODY = '#5C4A38'
 const MUTED = '#7A6A58'
 const LINE = '#EFE3C8'
 
-const bars = [
-  { stars: 5, count: 2344 },
-  { stars: 4, count: 48 },
-  { stars: 3, count: 6 },
-  { stars: 2, count: 1 },
-  { stars: 1, count: 1 },
-]
-
 const reviews = [
   { initials: 'SM', name: 'Sarah Mitchell', country: 'Australia', date: 'March 2025', tour: 'DAWN AARTI & GANGES', quote: 'A sunrise boat ride on the Ganges changed me forever. Our guide, Rajesh, shared stories with such depth and warmth — it felt sacred, not just a tour.' },
   { initials: 'JW', name: 'James Whitmore', country: 'United States', date: 'February 2025', tour: 'PRIVATE KASHI HERITAGE WALK', quote: 'Impeccable organisation, deep insight and soulful moments at every ghat. The private blessing at Dashashwamedh was an experience we will cherish for life.' },
@@ -33,12 +26,6 @@ const reviews = [
   { initials: 'ER', name: 'Elena Rossi', country: 'Italy', date: 'October 2024', tour: 'PRIVATE & LUXURY KASHI', quote: 'Luxury with heart. Our private boat, thoughtful guide and beautiful boutique stay made Varanasi unforgettable. We left inspired and grateful.' },
   { initials: 'YT', name: 'Yuki Tanaka', country: 'Japan', date: '', tour: 'SUNRISE BOAT & SARNATH', quote: 'The sunrise boat was silent, golden and unforgettable. Sarnath the next morning gave the whole journey a beautiful balance.' },
   { initials: 'PN', name: 'Priya Nair', country: 'India', date: '', tour: 'ETERNAL KASHI — 3 DAY JOURNEY', quote: 'No rushing, no commission shops, no checklist feeling. Just the river, the lanes, wonderful food and people who clearly love their city.' },
-]
-
-const stats = [
-  { value: '98%', label: 'Would travel again' },
-  { value: '35+', label: 'Countries Welcomed' },
-  { value: '12+', label: 'Years of Hosting' },
 ]
 
 export default function Reviews() {
@@ -63,7 +50,7 @@ export default function Reviews() {
               <span className="mx-2" style={{ color: MUTED }}>/</span>
               <span className="font-medium" style={{ color: GOLD_DARK }}>Guest Reviews</span>
             </p>
-            <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: GOLD_DARK }}>TESTIMONIALS <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
+            <p className="flex items-center gap-3 tracking-[0.28em] text-[12px] font-semibold mt-5" style={{ color: GOLD_DARK }}>TESTIMONIALS <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
             <h1 className="font-serif mt-5" style={{ color: GREEN, fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>Guest <span className="italic" style={{ color: GOLD }}>Reviews</span></h1>
             <p className="mt-4 flex items-end gap-4" style={{ color: GREEN }}>
               <span className="font-serif leading-none" style={{ fontSize: 64 }}>5.0</span>
@@ -81,38 +68,13 @@ export default function Reviews() {
         </div>
       </section>
 
-      {/* RATING SUMMARY — inline-style grid (no Tailwind grid classes, so the
-          dev server's stale scan cannot collapse it): 5.0 block | rating bars |
-          3 equal stat columns, all in one clean row. */}
-      <section className="mx-auto px-3 sm:px-5 py-10 sm:py-12" style={{ maxWidth: 1400 }}>
-        <div className="rv-summary-grid rounded-2xl border px-6 sm:px-10 py-8 shadow-lg" style={{ display: 'grid', gridTemplateColumns: '220px 1fr 1fr 1fr 1fr', gap: 32, alignItems: 'center', backgroundColor: CARD, borderColor: LINE }}>
-          <div style={{ textAlign: 'center' }}>
-            <p className="font-serif" style={{ color: GREEN, fontSize: 56, lineHeight: 1, margin: 0 }}>5.0</p>
-            <p style={{ color: GREEN, fontSize: 14, fontWeight: 600, marginTop: 4, marginBottom: 0 }}>Excellent</p>
-            <p style={{ color: GOLD_DARK, fontSize: 18, letterSpacing: '0.1em', marginTop: 4, marginBottom: 0 }}>★★★★★</p>
-            <p style={{ color: BODY, fontSize: 13, fontWeight: 600, marginTop: 8, marginBottom: 0 }}>2,400+ Verified Reviews</p>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {bars.map((b) => (
-              <p key={b.stars} style={{ display: 'flex', alignItems: 'center', gap: 8, margin: 0, color: BODY, fontSize: 12.5 }}>
-                <span style={{ width: 12, textAlign: 'right', fontWeight: 600 }}>{b.stars}</span>
-                <span style={{ flex: 1, height: 8, borderRadius: 999, overflow: 'hidden', backgroundColor: '#EFE3C8' }}><span style={{ display: 'block', height: '100%', borderRadius: 999, width: `${(b.count / 2344) * 100}%`, backgroundColor: GOLD }} /></span>
-                <span style={{ width: 40, textAlign: 'right', color: MUTED }}>{b.count.toLocaleString('en-IN')}</span>
-              </p>
-            ))}
-          </div>
-          {stats.map((s) => (
-            <div key={s.label} style={{ textAlign: 'center' }}>
-              <p className="font-serif" style={{ color: GREEN, fontSize: 36, lineHeight: 1, margin: 0 }}>{s.value}</p>
-              <p style={{ color: MUTED, fontSize: 13, marginTop: 8, marginBottom: 0 }}>{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* RATING SUMMARY — animated: numbers count up and bars grow when the
+          strip scrolls into view (see RatingSummary.tsx). */}
+      <RatingSummary />
 
       {/* TRAVELLER STORIES */}
       <section id="stories" className="mx-auto px-3 sm:px-5 pb-12 sm:pb-14" style={{ maxWidth: 1400 }}>
-        <p className="text-center tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>— TRAVELLER STORIES —</p>
+        <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>— TRAVELLER STORIES —</p>
         <h2 className="font-serif text-center mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Loved by travellers <span className="italic" style={{ color: GOLD }}>from around the&nbsp;world</span></h2>
         <p className="text-center mt-3 text-sm" style={{ color: BODY }}>Every review is from a verified Soul of Kashi journey in Varanasi.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
@@ -131,6 +93,11 @@ export default function Reviews() {
               <p className="flex items-center justify-between gap-3 mt-5 pt-4 border-t text-[12px]" style={{ borderColor: LINE, color: MUTED }}><span className="font-semibold tracking-[0.12em]" style={{ color: GOLD_DARK }}>{r.tour}</span><span>{r.date}</span></p>
             </article>
           ))}
+          <Link href="/contact" className="group rounded-2xl border p-6 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-center" style={{ backgroundColor: GREEN, borderColor: GREEN }}>
+            <p className="font-serif text-[24px] leading-snug" style={{ color: '#FFF8EC' }}>Travelled with us?</p>
+            <p className="mt-3 text-[14.5px] leading-relaxed" style={{ color: 'rgba(255,248,236,0.85)' }}>Share your own story from the ghats — we would love to hear it.</p>
+            <p className="mt-5 font-semibold text-[15px]" style={{ color: GOLD }}>Share Your Experience <span aria-hidden="true">→</span></p>
+          </Link>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-6 mt-10">
           <p className="font-serif text-[20px]" style={{ color: GREEN }}>Travelled with us? We would love to hear your story.</p>

@@ -67,7 +67,7 @@ export default function Faqs() {
               <span className="mx-2" style={{ color: MUTED }}>/</span>
               <span className="font-medium" style={{ color: GOLD_DARK }}>FAQs</span>
             </p>
-            <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: GOLD_DARK }}>FREQUENTLY ASKED QUESTIONS <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
+            <p className="flex items-center gap-3 tracking-[0.28em] text-[12px] font-semibold mt-5" style={{ color: GOLD_DARK }}>FREQUENTLY ASKED QUESTIONS <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
             <h1 className="font-serif mt-5" style={{ color: GREEN, fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>Frequently Asked <br /><span className="italic" style={{ color: GOLD }}>Questions</span></h1>
             <p className="mt-4 text-[15px] leading-relaxed" style={{ color: BODY }}>Everything you need to know before your sacred journey to Kashi — answered with care, clarity and warmth.</p>
           </div>

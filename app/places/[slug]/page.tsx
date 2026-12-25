@@ -24,6 +24,9 @@ const locationLine: Record<string, string> = {
   'kedar-ghat': 'Southern Ghats, Varanasi',
 }
 
+// Guest-friendly names for the internal category values.
+const catLabel: Record<string, string> = { Other: 'More to See', Expansion: 'Beyond Varanasi' }
+
 // Unique supporting images (none of these is any place's own hero image)
 const momentsPool = [
   { src: '/images/evening-ghat.jpg', caption: 'Evening light on the ghats' },
@@ -97,11 +100,13 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
   return (
     <div className="bg-[#FFF8E7] overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
-        <nav aria-label="Breadcrumb" className="text-sm flex items-center gap-2 flex-wrap text-[#6B5138]">
+        <nav aria-label="Breadcrumb" className="text-sm flex items-center flex-wrap text-[#6B5138]">
+          <Link href="/" className="hover:text-[#7B1E1E] hover:underline underline-offset-2" style={{ color: '#0B3D2E' }}>Home</Link>
+          <span className="mx-2" style={{ color: '#7A6A58' }}>/</span>
           <Link href="/places" className="hover:text-[#7B1E1E] hover:underline underline-offset-2">Places</Link>
-          <span aria-hidden="true">›</span>
-          <Link href={`/places?category=${encodeURIComponent(place.category)}`} className="hover:text-[#7B1E1E] hover:underline underline-offset-2">{place.category}</Link>
-          <span aria-hidden="true">›</span>
+          <span className="mx-2" style={{ color: '#7A6A58' }}>/</span>
+          <Link href={`/places?category=${encodeURIComponent(place.category)}`} className="hover:text-[#7B1E1E] hover:underline underline-offset-2">{catLabel[place.category] || place.category}</Link>
+          <span className="mx-2" style={{ color: '#7A6A58' }}>/</span>
           <span aria-current="page" className="text-[#7B1E1E] font-semibold min-w-0 break-words">{place.name}</span>
         </nav>
       </div>
@@ -112,7 +117,7 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
           <Image src={place.image} alt={place.name} fill className="object-cover" priority sizes="100vw" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-10 text-white min-w-0">
-            <span className="inline-flex max-w-full flex-wrap items-center gap-2 border border-white/50 bg-black/25 backdrop-blur px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.22em] uppercase font-semibold break-words"><Icon d={paths.lotus} className="w-4 h-4 text-[#F5C97B] shrink-0" />{place.category} • {place.category === 'Expansion' ? 'Beyond Varanasi' : place.category === 'Sarnath' ? 'Sarnath' : 'Varanasi'}</span>
+            <span className="inline-flex max-w-full flex-wrap items-center gap-2 border border-white/50 bg-black/25 backdrop-blur px-3.5 py-1.5 rounded-full text-[12px] tracking-[0.18em] sm:tracking-[0.22em] uppercase font-semibold break-words"><Icon d={paths.lotus} className="w-4 h-4 text-[#F5C97B] shrink-0" />{catLabel[place.category] || place.category} • {place.category === 'Expansion' ? 'Beyond Varanasi' : place.category === 'Sarnath' ? 'Sarnath' : 'Varanasi'}</span>
             <h1 className="text-4xl sm:text-6xl lg:text-7xl leading-[1.05] sm:leading-[1.02] mt-4 max-w-4xl break-words">{place.name}</h1>
             <p className="mt-3 text-base sm:text-xl italic font-serif max-w-3xl text-white/95 break-words">{place.desc}</p>
             <div className="flex gap-2 sm:gap-2.5 flex-wrap mt-5 text-xs sm:text-[13px] font-medium min-w-0">
@@ -122,7 +127,7 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
               <span className="hidden md:flex items-center gap-1.5 border border-white/40 bg-black/30 backdrop-blur px-3.5 py-1.5 rounded-full"><Icon d={paths.spark} />{place.highlights.slice(0, 2).join(' • ')}</span>
             </div>
           </div>
-          <span className="hidden sm:flex absolute bottom-6 right-6 items-center gap-2 bg-[#FFF3D6]/90 text-[#4A2A18] text-xs font-medium px-3.5 py-2 rounded-full shadow"><Icon d={paths.image} />{place.name} • {location}</span>
+          <span className="hidden sm:flex absolute top-6 right-6 items-center gap-2 bg-[#FFF3D6]/90 text-[#4A2A18] text-xs font-medium px-3.5 py-2 rounded-full shadow"><Icon d={paths.image} />{place.name} • {location}</span>
         </div>
       </section>
 
@@ -176,7 +181,7 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
                 <div className="relative h-24 sm:h-44 rounded-xl sm:rounded-2xl overflow-hidden">
                   <Image src={m.src} alt={m.caption} fill className="object-cover hover:scale-105 transition duration-500" sizes="(max-width:1024px) 33vw, 260px" />
                 </div>
-                <figcaption className="mt-2 text-[11px] leading-snug sm:text-sm text-[#6B5138] break-words">{m.caption}</figcaption>
+                <figcaption className="mt-2 text-[12px] leading-snug sm:text-sm text-[#6B5138] break-words">{m.caption}</figcaption>
               </figure>
             ))}
           </div>
@@ -212,9 +217,9 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
               </div>
             </div>
             <div className="grid grid-cols-3 divide-x divide-[#EFE0C0] text-center py-4 px-1 sm:px-2">
-              <div className="min-w-0 px-1"><p className="flex flex-wrap items-center justify-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-wide text-[#8A6D4F]"><Icon d={paths.clock} className="w-3.5 h-3.5 shrink-0" />Duration</p><p className="mt-1 text-[13px] sm:text-sm font-semibold text-[#2A1D16] break-words">{place.time}</p></div>
-              <div className="min-w-0 px-1"><p className="flex flex-wrap items-center justify-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-wide text-[#8A6D4F]"><Icon d={paths.users} className="w-3.5 h-3.5 shrink-0" />Group</p><p className="mt-1 text-[13px] sm:text-sm font-semibold text-[#2A1D16] break-words">Private &amp; small</p></div>
-              <div className="min-w-0 px-1"><p className="flex flex-wrap items-center justify-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-wide text-[#8A6D4F]"><Icon d={paths.leaf} className="w-3.5 h-3.5 shrink-0" />Pace</p><p className="mt-1 text-[13px] sm:text-sm font-semibold text-[#2A1D16] break-words">Unhurried</p></div>
+              <div className="min-w-0 px-1"><p className="flex flex-wrap items-center justify-center gap-1 text-[12px] uppercase tracking-wide text-[#8A6D4F]"><Icon d={paths.clock} className="w-3.5 h-3.5 shrink-0" />Duration</p><p className="mt-1 text-[13px] sm:text-sm font-semibold text-[#2A1D16] break-words">{place.time}</p></div>
+              <div className="min-w-0 px-1"><p className="flex flex-wrap items-center justify-center gap-1 text-[12px] uppercase tracking-wide text-[#8A6D4F]"><Icon d={paths.users} className="w-3.5 h-3.5 shrink-0" />Group</p><p className="mt-1 text-[13px] sm:text-sm font-semibold text-[#2A1D16] break-words">Private &amp; small</p></div>
+              <div className="min-w-0 px-1"><p className="flex flex-wrap items-center justify-center gap-1 text-[12px] uppercase tracking-wide text-[#8A6D4F]"><Icon d={paths.leaf} className="w-3.5 h-3.5 shrink-0" />Pace</p><p className="mt-1 text-[13px] sm:text-sm font-semibold text-[#2A1D16] break-words">Unhurried</p></div>
             </div>
             <div className="px-5 pb-5">
               <Link href="/itinerary" className="block text-center border border-[#7B1E1E] text-[#7B1E1E] px-6 py-3 rounded-full font-semibold hover:bg-[#7B1E1E] hover:text-white transition">Explore Journeys →</Link>
@@ -231,9 +236,9 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
                 <Link key={r.slug} href={`/places/${r.slug}`} className="flex gap-3 sm:gap-4 bg-[#FFFDF6] border border-[#EFE0C0] p-3 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition group min-w-0">
                   <div className="relative w-20 sm:w-24 h-20 rounded-xl overflow-hidden shrink-0"><Image src={r.image} alt={r.name} fill className="object-cover group-hover:scale-105 transition duration-500" sizes="96px" /></div>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#B85C0E] break-words">{r.category}</p>
+                    <p className="text-[12px] font-bold tracking-[0.18em] uppercase text-[#B85C0E] break-words">{catLabel[r.category] || r.category}</p>
                     <p className="font-serif font-semibold text-[#2A1D16] leading-snug mt-0.5 break-words">{r.name}</p>
-                    <p className="text-[13px] text-[#6B5138] leading-snug mt-1 line-clamp-2 break-words">{r.desc}</p>
+                    <p className="text-[13px] text-[#6B5138] leading-snug mt-1 break-words">{r.desc}</p>
                   </div>
                   <span aria-hidden="true" className="self-center text-[#7B1E1E] font-semibold shrink-0">→</span>
                 </Link>

@@ -30,7 +30,7 @@ type Item = {
 
 const items: Item[] = [
   { image: '/images/faqs-hero-ganges-dawn.jpg', alt: 'The Ganges at dawn, boats on the river', tag: 'GHATS', category: 'Ghats', title: 'Ghats at Sunrise', place: 'Assi Ghat, Varanasi' },
-  { image: '/images/old-city.jpg', alt: 'A quiet lane in the old city', tag: 'GHATS', category: 'Ghats', title: 'Old City Lanes', place: "Kashi's Sacred By-Lanes" },
+  { image: '/images/old-city.jpg', alt: 'A quiet lane in the old city', tag: 'HERITAGE', category: 'Other', title: 'Old City Lanes', place: "Kashi's Sacred By-Lanes" },
   { image: '/images/sankat-mochan.jpg', alt: 'Sankat Mochan Hanuman Temple in Varanasi', tag: 'TEMPLES', category: 'Temples', title: 'Sankat Mochan Temple', place: 'Sankat Mochan, Varanasi' },
   { image: '/images/tulsi-manas.jpg', alt: 'Tulsi Manas Temple in Varanasi', tag: 'TEMPLES', category: 'Temples', title: 'Tulsi Manas Temple', place: 'Tulsi Manas Temple, Varanasi' },
   { image: '/images/sarnath.jpg', alt: 'The Dhamek Stupa at Sarnath', tag: 'TEMPLES', category: 'Temples', title: 'Sarnath — Where Buddha Taught', place: 'Sarnath, near Varanasi' },
@@ -66,7 +66,7 @@ export default function Gallery() {
               <span className="mx-2" style={{ color: MUTED }}>/</span>
               <span className="font-medium" style={{ color: GOLD_DARK }}>Gallery</span>
             </p>
-            <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: GOLD_DARK }}>MOMENTS FROM KASHI <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
+            <p className="flex items-center gap-3 tracking-[0.28em] text-[12px] font-semibold mt-5" style={{ color: GOLD_DARK }}>MOMENTS FROM KASHI <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
             <h1 className="font-serif mt-5" style={{ color: GREEN, fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>Gallery &amp; <br /><span className="italic" style={{ color: GOLD }}>Travel Videos</span></h1>
             <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: BODY }}>Moments from the ghats, temples and timeless lanes of Kashi — captured in light, prayer and stillness.</p>
             <div className="flex flex-col gap-3 mt-7 sm:flex-row sm:flex-wrap">
@@ -76,7 +76,7 @@ export default function Gallery() {
             <div className="flex flex-wrap gap-x-6 mt-8 pt-6 border-t text-[12.5px]" style={{ rowGap: 12, borderColor: 'rgba(11,61,46,0.1)', color: BODY }}>
               <p><span className="font-bold" style={{ color: GREEN }}>15 Moments</span><br />Photos &amp; films from Kashi</p>
               <p><span className="font-bold" style={{ color: GREEN }}>2 Films</span><br />Sunrise boat &amp; evening aarti</p>
-              <p><span className="font-bold" style={{ color: GREEN }}>6 Categories</span><br />Ghats, temples, food &amp; more</p>
+              <p><span className="font-bold" style={{ color: GREEN }}>5 Categories</span><br />Ghats, temples, food &amp; more</p>
             </div>
           </div>
         </div>
@@ -90,7 +90,7 @@ export default function Gallery() {
       <section className="mx-auto px-3 sm:px-5 py-12 sm:py-14" style={{ maxWidth: 1400 }}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>— CAPTURED IN KASHI —</p>
+            <p className="tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>— CAPTURED IN KASHI —</p>
             <h2 className="font-serif mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Every frame tells a&nbsp;<span className="italic" style={{ color: GOLD }}>story</span></h2>
           </div>
           <p className="text-sm" style={{ color: MUTED }}>From sacred mornings to flame-lit evenings, every frame tells a story of devotion, heritage and quiet wonder.</p>
@@ -101,15 +101,16 @@ export default function Gallery() {
           ))}
         </div>
         <p className="mt-4 text-[13px]" style={{ color: MUTED }}>Showing {shown.length} of {items.length} moments</p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-4">
+        <style>{`@media (min-width: 1024px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }`}</style>
+        <div className="gallery-grid gap-5 mt-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
           {shown.map((item) => {
             const inner = (
               <>
                 <Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" style={{ objectPosition: item.pos || '50% 50%' }} />
                 <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.15) 55%, transparent)' }} />
-                <span className="absolute text-[11px] font-bold tracking-[0.14em]" style={{ backgroundColor: 'rgba(255,255,255,0.95)', color: GREEN, top: 12, left: 12, padding: '6px 12px', borderRadius: 999 }}>{item.tag}</span>
+                <span className="absolute text-[12px] font-bold tracking-[0.14em]" style={{ backgroundColor: 'rgba(255,255,255,0.95)', color: GREEN, top: 12, left: 12, padding: '6px 12px', borderRadius: 999 }}>{item.tag}</span>
                 {item.video && (
-                  <span className="absolute inset-0 flex items-center justify-center"><span className="flex items-center justify-center w-14 h-14 rounded-full text-white text-[11px] font-bold tracking-wider shadow-xl" style={{ backgroundColor: GOLD }}>PLAY</span></span>
+                  <span className="absolute inset-0 flex items-center justify-center"><span className="flex items-center justify-center w-14 h-14 rounded-full text-white text-[12px] font-bold tracking-wider shadow-xl" style={{ backgroundColor: GOLD }}>PLAY</span></span>
                 )}
                 {item.duration && (
                   <span className="absolute bottom-3 right-3 text-[12px] font-semibold px-2 py-1 rounded-full" style={{ backgroundColor: 'rgba(0,0,0,0.6)', color: '#fff' }}>{item.duration}</span>
@@ -127,7 +128,7 @@ export default function Gallery() {
             )
           })}
         </div>
-        <p className="text-center mt-10 tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>— FILMS FROM THE JOURNEY —</p>
+        <p className="text-center mt-10 tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>— FILMS FROM THE JOURNEY —</p>
         <p className="text-center mt-3 text-sm" style={{ color: BODY }}>Want to see it for yourself? The sunrise boat and the evening aarti are part of every Soul of Kashi journey.</p>
         <div className="text-center mt-5">
           <Link href="/itinerary" className="inline-flex min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>See the Journeys <span aria-hidden="true">→</span></Link>

@@ -35,6 +35,8 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
     <div className="overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 pt-6">
         <nav aria-label="Breadcrumb" className="text-sm flex items-center gap-1.5 flex-wrap">
+          <Link href="/" className="hover:text-[#7B1E1E] hover:underline underline-offset-2">Home</Link>
+          <span aria-hidden="true">/</span>
           <Link href="/experience" className="hover:text-[#7B1E1E] hover:underline underline-offset-2">Experience</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page" className="text-[#7B1E1E] font-bold">{exp.title}</span>
@@ -83,7 +85,7 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
 
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-10">
             <Link href="/experience" className="font-bold text-[#7B1E1E] py-1">← All Experiences</Link>
-            <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#0B3D2E] hover:brightness-110 transition duration-300 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center">Begin This Experience →</Link>
+            <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#0B3D2E] hover:brightness-110 transition duration-300 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center">Plan My Trip →</Link>
           </div>
         </div>
 
@@ -92,7 +94,7 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
             <h3 className="font-bold text-lg">{exp.title}</h3>
             <p className="mt-2 text-white/85 text-sm">{exp.best} • {exp.duration}</p>
             <p className="mt-2 text-white/85 text-sm">Share your dates and the size of your group, and we will shape this experience around your days in Kashi.</p>
-            <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 mt-4 bg-[#C9A24B] text-[#0B3D2E] px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center transition duration-300 hover:brightness-110">Begin This Experience →</Link>
+            <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 mt-4 bg-[#C9A24B] text-[#0B3D2E] px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center transition duration-300 hover:brightness-110">Plan My Trip →</Link>
           </div>
 
           {related.length > 0 && (

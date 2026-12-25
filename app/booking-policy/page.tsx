@@ -40,7 +40,7 @@ export default function BookingPolicy() {
               <span className="mx-2" style={{ color: MUTED }}>/</span>
               <span className="font-medium" style={{ color: GOLD_DARK }}>Booking Policy</span>
             </p>
-            <p className="flex items-center gap-3 tracking-[0.28em] text-[11px] font-semibold mt-5" style={{ color: GOLD_DARK }}>BEFORE YOU BOOK <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
+            <p className="flex items-center gap-3 tracking-[0.28em] text-[12px] font-semibold mt-5" style={{ color: GOLD_DARK }}>BEFORE YOU BOOK <span className="h-px w-10" style={{ backgroundColor: GOLD }} /></p>
             <h1 className="font-serif mt-5" style={{ color: GREEN, fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>Booking &amp; <span className="italic" style={{ color: GOLD }}>Cancellation</span> Policy</h1>
             <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: BODY }}>Everything you need to know before you reserve your journey with us — clear, fair and thoughtfully crafted for your peace of mind.</p>
             <p className="mt-5 inline-flex self-start items-center gap-2 border rounded-full px-4 py-2 text-[13px] font-semibold" style={{ borderColor: GOLD, color: GREEN }}>Transparent Terms &nbsp;•&nbsp; No Hidden Charges</p>
@@ -50,7 +50,7 @@ export default function BookingPolicy() {
 
       {/* POLICY AT A GLANCE */}
       <section className="mx-auto px-3 sm:px-5 py-12 sm:py-14" style={{ maxWidth: 1400 }}>
-        <p className="text-center tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>— PLEASE READ BEFORE YOU BOOK —</p>
+        <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>— PLEASE READ BEFORE YOU BOOK —</p>
         <h2 className="font-serif text-center mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Our Policy <span className="italic" style={{ color: GOLD }}>at a Glance</span></h2>
         <p className="text-center mt-3 text-sm" style={{ color: BODY }}>Simple, transparent terms designed around your travel experience in Kashi.</p>
 
@@ -58,7 +58,7 @@ export default function BookingPolicy() {
           {/* HOW TO BOOK */}
           <div className="rounded-2xl border p-6 sm:p-7 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
             <div className="flex items-center gap-4">
-              <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full font-serif font-bold text-[20px]" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true">H</span>
+              <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><rect x="3.5" y="5" width="17" height="16" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M9 15.5l2 2 4-4.5" /></svg></span>
               <h3 className="font-serif text-[24px]" style={{ color: GREEN }}>How to Book</h3>
             </div>
             <ol className="mt-6 space-y-5">
@@ -72,7 +72,7 @@ export default function BookingPolicy() {
           {/* PAYMENT METHODS */}
           <div className="rounded-2xl border p-6 sm:p-7 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
             <div className="flex items-center gap-4">
-              <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full font-serif font-bold text-[20px]" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true">P</span>
+              <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="M2.5 10h19M6.5 15h4" /></svg></span>
               <h3 className="font-serif text-[24px]" style={{ color: GREEN }}>Payment Methods</h3>
             </div>
             <ul className="mt-6 space-y-5">
@@ -91,7 +91,7 @@ export default function BookingPolicy() {
           {/* CANCELLATION & REFUNDS */}
           <div className="rounded-2xl border p-6 sm:p-7 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
             <div className="flex items-center gap-4">
-              <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full font-serif font-bold text-[20px]" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true">C</span>
+              <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" /><path d="M3.5 4.5v4.4h4.4M12 8v4l2.8 1.8" /></svg></span>
               <h3 className="font-serif text-[24px]" style={{ color: GREEN }}>Cancellation &amp; Refunds</h3>
             </div>
             <p className="mt-4 text-[13.5px]" style={{ color: BODY }}>Please note our tiered policy below.</p>
@@ -102,7 +102,7 @@ export default function BookingPolicy() {
                   <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white font-bold text-[15px]" style={{ color: t.markColor }} aria-hidden="true">{t.mark}</span>
                   <p className="font-semibold text-[12px] leading-snug mt-2" style={{ color: INK }}>{t.title}</p>
                   <p className="font-serif font-bold text-[14px] leading-snug mt-1" style={{ color: GREEN }}>{t.big}</p>
-                  <p className="text-[11.5px] leading-snug mt-1" style={{ color: BODY }}>{t.note}</p>
+                  <p className="text-[12px] leading-snug mt-1" style={{ color: BODY }}>{t.note}</p>
                 </div>
               ))}
             </div>
@@ -114,7 +114,7 @@ export default function BookingPolicy() {
           {/* CHANGES */}
           <div className="rounded-2xl border p-6 sm:p-7 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
             <div className="flex items-center gap-4">
-              <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full font-serif font-bold text-[20px]" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true">C</span>
+              <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M4 20h4.5L20 8.5a2.1 2.1 0 0 0-3-3L5.5 17 4 20Z" /><path d="M14.5 6.5l3 3" /></svg></span>
               <h3 className="font-serif text-[24px]" style={{ color: GREEN }}>Changes to Your Booking</h3>
             </div>
             <ul className="mt-5 space-y-3 text-[14px] leading-relaxed" style={{ color: BODY }}>
@@ -128,7 +128,7 @@ export default function BookingPolicy() {
           {/* WEATHER & SAFETY */}
           <div className="rounded-2xl border p-6 sm:p-7 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
             <div className="flex items-center gap-4">
-              <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full font-serif font-bold text-[20px]" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true">W</span>
+              <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M12 3v2M5.6 5.6l1.4 1.4M18.4 5.6 17 7" /><path d="M7 17.5h10a3.5 3.5 0 0 0 .6-6.9 4.5 4.5 0 0 0-8.7-1.2A3 3 0 0 0 7 17.5Z" /></svg></span>
               <h3 className="font-serif text-[24px]" style={{ color: GREEN }}>Weather &amp; Safety</h3>
             </div>
             <ul className="mt-5 space-y-3 text-[14px] leading-relaxed" style={{ color: BODY }}>
@@ -146,14 +146,14 @@ export default function BookingPolicy() {
             <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.15) 55%, transparent)' }} />
             <div className="absolute bottom-0 left-0 right-0 p-6 text-center text-white">
               <p className="font-serif italic text-[22px] leading-snug">&ldquo;Travel with trust,<br />journey with heart.&rdquo;</p>
-              <p className="mt-3 text-[11px] tracking-[0.28em] text-white/80">— SOUL OF KASHI</p>
+              <p className="mt-3 text-[12px] tracking-[0.28em] text-white/80">— SOUL OF KASHI</p>
             </div>
           </div>
         </div>
 
         {/* GOOD TO KNOW */}
         <div className="mt-5 rounded-2xl border px-6 sm:px-8 py-6 shadow-lg" style={{ backgroundColor: CARD, borderColor: LINE }}>
-          <p className="tracking-[0.28em] text-[11px] font-semibold" style={{ color: GOLD_DARK }}>GOOD TO KNOW</p>
+          <p className="tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>GOOD TO KNOW</p>
           <div className="grid sm:grid-cols-3 gap-4 mt-4">
             <p className="text-[14px] leading-relaxed" style={{ color: BODY }}><span className="font-semibold" style={{ color: GREEN }}>Price held for 48 hours.</span> Your quoted price is held for 48 hours.</p>
             <p className="text-[14px] leading-relaxed" style={{ color: BODY }}><span className="font-semibold" style={{ color: GREEN }}>Changes are complimentary.</span> Date or itinerary changes are complimentary when requested at least 7 days before travel.</p>

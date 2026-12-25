@@ -13,6 +13,14 @@ const links = [
   { href: '/contact', label: 'Contact' },
 ]
 
+const moreLinks = [
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/reviews', label: 'Guest Reviews' },
+  { href: '/blog', label: 'Travel Blog' },
+  { href: '/faqs', label: 'FAQs' },
+  { href: '/booking-policy', label: 'Booking Policy' },
+]
+
 function LotusMark({ className = 'w-11 h-8' }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 40" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true">
@@ -26,9 +34,11 @@ function LotusMark({ className = 'w-11 h-8' }: { className?: string }) {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
   const pathname = usePathname()
   const isHome = pathname === '/'
   const isJourneys = pathname === '/itinerary'
+  const moreActive = moreLinks.some((l) => pathname === l.href || pathname.startsWith(l.href + '/'))
 
   return (
     <header
@@ -45,13 +55,6 @@ export default function Navbar() {
               <LotusMark className="w-6 h-4 text-[#F2A65A]" />
               <span>Varanasi — Guided spiritual journeys</span>
             </p>
-            <p className="hidden md:flex items-center gap-4">
-              <a href="mailto:hello@gangasoul.in" className="hover:text-white transition">hello@gangasoul.in</a>
-              <span className="text-white/30" aria-hidden="true">|</span>
-              <a href="tel:+919876543210" className="hover:text-white transition">+91 98765 43210</a>
-              <span className="text-white/30" aria-hidden="true">|</span>
-              <span>EN</span>
-            </p>
           </div>
         </div>
       )}
@@ -65,7 +68,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden md:flex gap-7 text-[15px]">
+        <div className="hidden lg:flex items-center gap-7 text-[15px]">
           {links.map((l) => {
             const active = l.href === '/' ? pathname === '/' : pathname === l.href || pathname.startsWith(l.href + '/')
             return (
@@ -87,6 +90,37 @@ export default function Navbar() {
               </Link>
             )
           })}
+          <div className="relative" onMouseEnter={() => setMoreOpen(true)} onMouseLeave={() => setMoreOpen(false)}>
+            <button
+              type="button"
+              onClick={() => setMoreOpen(!moreOpen)}
+              aria-expanded={moreOpen}
+              aria-haspopup="true"
+              className={
+                isHome
+                  ? moreActive
+                    ? 'font-semibold text-white border-b-2 border-[#C9A24B] pb-1 flex items-center gap-1 cursor-pointer'
+                    : 'text-white/90 hover:text-white transition flex items-center gap-1 cursor-pointer'
+                  : moreActive
+                    ? 'font-semibold text-[#6B0F1A] border-b-2 border-[#C9A24B] pb-1 flex items-center gap-1 cursor-pointer'
+                    : 'text-[#3A241C] hover:text-[#6B0F1A] transition flex items-center gap-1 cursor-pointer'
+              }
+            >
+              More <span aria-hidden="true" style={{ fontSize: 11 }}>▾</span>
+            </button>
+            {moreOpen && (
+              <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-[#e8dcc8] bg-[#FFF8EC] py-2 shadow-xl z-50">
+                {moreLinks.map((l) => {
+                  const active = pathname === l.href || pathname.startsWith(l.href + '/')
+                  return (
+                    <Link key={l.href} href={l.href} onClick={() => setMoreOpen(false)} aria-current={active ? 'page' : undefined} className="block px-5 py-2.5 text-[15px] transition hover:bg-[#FDF3DC]" style={{ color: active ? '#0B3D2E' : '#3A241C', fontWeight: active ? 600 : 400 }}>
+                      {l.label}
+                    </Link>
+                  )
+                })}
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="flex items-center gap-3">
@@ -94,13 +128,13 @@ export default function Navbar() {
             href="/contact"
             className={
               isHome
-                ? 'hidden md:inline-flex items-center gap-2 bg-[#C9A24B] hover:brightness-110 transition text-[#0B3D2E] min-h-[48px] px-6 rounded-full font-semibold text-sm shadow-lg shadow-black/20'
-                : 'hidden md:inline-flex items-center gap-2 bg-[#0B3D2E] hover:brightness-110 transition text-white min-h-[48px] px-6 rounded-full font-semibold text-sm shadow-lg'
+                ? 'hidden lg:inline-flex items-center gap-2 bg-[#C9A24B] hover:brightness-110 transition text-[#0B3D2E] min-h-[48px] px-6 rounded-full font-semibold text-sm shadow-lg shadow-black/20'
+                : 'hidden lg:inline-flex items-center gap-2 bg-[#0B3D2E] hover:brightness-110 transition text-white min-h-[48px] px-6 rounded-full font-semibold text-sm shadow-lg'
             }
           >
             Plan My Trip <span aria-hidden="true">→</span>
           </Link>
-          <button onClick={() => setOpen(!open)} className="md:hidden min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center cursor-pointer" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
+          <button onClick={() => setOpen(!open)} className="lg:hidden min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center cursor-pointer" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
             {open ? (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-6 h-6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             ) : (
@@ -111,9 +145,18 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="md:hidden bg-[#FFF8EC] text-[#2A1410] border-t border-[#e8dcc8] px-4 sm:px-6 py-3 shadow-xl max-w-full">
+        <div className="lg:hidden bg-[#FFF8EC] text-[#2A1410] border-t border-[#e8dcc8] px-4 sm:px-6 py-3 shadow-xl max-w-full">
           {links.map((l) => {
             const active = l.href === '/' ? pathname === '/' : pathname === l.href || pathname.startsWith(l.href + '/')
+            return (
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={active ? 'page' : undefined} className="flex items-center min-h-[48px] py-2 font-semibold" style={{ color: active ? '#0B3D2E' : '#6B0F1A', borderLeft: active ? '4px solid #C9A24B' : '4px solid transparent', paddingLeft: 12 }}>
+                {l.label}
+              </Link>
+            )
+          })}
+          <p className="mt-4 mb-1 text-[11px] font-bold tracking-[0.28em]" style={{ color: '#B98A2F' }}>MORE</p>
+          {moreLinks.map((l) => {
+            const active = pathname === l.href || pathname.startsWith(l.href + '/')
             return (
               <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={active ? 'page' : undefined} className="flex items-center min-h-[48px] py-2 font-semibold" style={{ color: active ? '#0B3D2E' : '#6B0F1A', borderLeft: active ? '4px solid #C9A24B' : '4px solid transparent', paddingLeft: 12 }}>
                 {l.label}

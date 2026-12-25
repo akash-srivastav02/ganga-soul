@@ -26,12 +26,12 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
       </div>
 
       <section className="max-w-7xl mx-auto px-4 pt-4">
-        <div className="relative h-[520px] sm:h-[440px] rounded-2xl overflow-hidden">
+        <div className="relative min-h-[600px] sm:min-h-[460px] rounded-2xl overflow-hidden">
           <Image src={journey.image} alt={`${journey.title} ${journey.title2}`} fill className="object-cover" priority style={{ objectPosition: journey.slug === 'kashi-sarnath' ? 'center 20%' : journey.slug === 'kashi-spiritual' ? 'center 70%' : 'center' }} />
           <div className="absolute inset-0 bg-black/45"></div>
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.15) 55%, transparent)' }} />
           <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 text-white max-w-3xl min-w-0">
-            <span className="inline-block border border-white/60 px-3 py-1 rounded-full text-[11px] sm:text-xs tracking-widest uppercase">{journey.tag}</span>
+            <span className="inline-block border border-white/60 px-3 py-1 rounded-full text-xs tracking-widest uppercase">{journey.tag}</span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3 leading-tight break-words">{journey.title}&nbsp;<span className="italic text-[#E67E22]">{journey.title2}</span></h1>
             <p className="mt-2 text-base sm:text-lg italic">{journey.feeling}</p>
             <p className="mt-2 text-sm sm:text-base text-gray-100">{journey.desc}</p>
@@ -41,7 +41,15 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
               {journey.price && <span className="bg-[#E8762D] px-3 py-1 rounded-full font-bold">{journey.price}</span>}
             </div>
             {journey.price2 && <p className="mt-2 text-sm text-white/90">{journey.price2}</p>}
-            {journey.tiers && <p className="mt-2 text-sm text-white/90">{journey.tiers}</p>}
+            {journey.tiers && (journey.tiers.includes('$') ? (
+              <ul className="mt-3 space-y-1 text-sm text-white/90">
+                {journey.tiers.split('. ').flatMap((seg) => seg.split(' - ')).map((line) => (
+                  <li key={line}>• {line.replace(/\.$/, '')}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-sm text-white/90">{journey.tiers}</p>
+            ))}
           </div>
         </div>
       </section>
@@ -80,12 +88,12 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
                   <Link href={`/itinerary/${journey.slug}/day-${d.day}`} className="hover:text-[#7B1E1E]">
                     <h4 className="text-[22px] sm:text-2xl font-bold leading-tight break-words">Day {d.day}: {d.title}</h4>
                   </Link>
-                  <p className="mt-3 text-gray-600 leading-relaxed line-clamp-3">{d.desc}</p>
+                  <p className="mt-3 text-gray-600 leading-relaxed">{d.desc}</p>
                   <ul className="mt-4 space-y-2 text-sm text-gray-700">
                     {d.items.slice(0, 3).map((item) => (
                       <li key={item} className="flex gap-2"><span className="text-[#E67E22] font-bold">✓</span><span>{item}</span></li>
                     ))}
-                    {d.items.length > 3 && <li className="text-gray-500 pl-5">+ {d.items.length - 3} more moments await on the day page</li>}
+                    {d.items.length > 3 && <li className="text-gray-500 pl-5">{d.items.length - 3 === 1 ? '+ 1 more moment awaits on the day page' : `+ ${d.items.length - 3} more moments await on the day page`}</li>}
                   </ul>
                   <Link href={`/itinerary/${journey.slug}/day-${d.day}`} className="block sm:inline-block mt-5 bg-[#7B1E1E] hover:bg-[#5e1414] transition text-white px-6 py-3 rounded-full font-bold text-sm text-center">Open Day {d.day} →</Link>
                 </div>
@@ -130,11 +138,11 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
 
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-12">
             <Link href="/itinerary" className="font-bold text-[#7B1E1E] py-1">← Back to all Journeys</Link>
-            <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#0B3D2E] hover:brightness-110 transition duration-300 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center">Plan This Journey →</Link>
+            <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#0B3D2E] hover:brightness-110 transition duration-300 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center">Plan My Trip →</Link>
           </div>
         </div>
 
-        <div className="min-w-0">
+        <div className="min-w-0 self-start" style={{ position: 'sticky', top: 96 }}>
           <div className="bg-white p-5 sm:p-6 rounded-2xl shadow">
             <h3 className="font-bold text-lg">Journey at a glance</h3>
             <p className="text-sm text-gray-600 mt-1">Everything you need to picture your days by the river.</p>
@@ -157,7 +165,7 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
           <div className="bg-[#0B3D2E] text-white p-5 sm:p-6 rounded-2xl mt-6 shadow-lg">
             <h3 className="font-bold text-lg">Begin this journey</h3>
             <p className="mt-2 text-white/85 text-sm leading-relaxed">Share your dates and arrival time, and we will be waiting to welcome you to the ghats — your first evening ends with the aarti, your first morning with sunrise on the Ganga.</p>
-            <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 mt-4 bg-[#C9A24B] text-[#0B3D2E] px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center transition duration-300 hover:brightness-110">Plan This Journey →</Link>
+            <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 mt-4 bg-[#C9A24B] text-[#0B3D2E] px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center transition duration-300 hover:brightness-110">Plan My Trip →</Link>
           </div>
 
           <div className="mt-8">
@@ -171,7 +179,7 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
                   <div className="min-w-0">
                     <p className="font-bold">{o.title} {o.title2}</p>
                     <p className="text-sm text-gray-600">{o.days} • {o.place}</p>
-                    <p className="text-sm text-gray-600 line-clamp-2">{o.desc}</p>
+                    <p className="text-sm text-gray-600">{o.desc}</p>
                   </div>
                 </Link>
               ))}

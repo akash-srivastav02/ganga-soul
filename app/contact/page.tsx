@@ -111,12 +111,14 @@ export default function Contact() {
               <span className="text-[#B45A12] text-lg leading-none mt-0.5">•</span>
               <span><b className="block text-sm text-[#5E1414]">No payment now.</b><span className="text-xs text-[#6B5543]">Just share your dates — we will take care of the rest.</span></span>
             </div>
+            <a href="https://wa.me/910000000000" target="_blank" rel="noreferrer" className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-[15px] text-white shadow-lg transition duration-300 hover:brightness-110" style={{ backgroundColor: '#0B3D2E' }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z" /></svg>
+              Chat on WhatsApp
+            </a>
+            <p className="text-center text-[13px] text-[#6B5543] mt-3">
+              Prefer email? <a href="mailto:hello@gangasoul.com" className="font-semibold underline" style={{ color: '#0B3D2E' }}>Write to hello@gangasoul.com</a>
+            </p>
                                   </div>
-
-          <a href="https://wa.me/910000000000" target="_blank" rel="noreferrer" className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-[15px] text-white shadow-lg transition duration-300 hover:brightness-110" style={{ backgroundColor: '#0B3D2E' }}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z" /></svg>
-            Chat on WhatsApp
-          </a>
 
           <div className="flex flex-wrap items-center gap-3 mt-5 px-1">
             <span className="flex -space-x-2">{['A', 'M', 'S'].map((n) => <span key={n} className="w-9 h-9 rounded-full bg-[#7B1E1E] text-[#FFF3D6] border-2 border-[#FFF8E7] flex items-center justify-center text-xs font-bold">{n}</span>)}</span>

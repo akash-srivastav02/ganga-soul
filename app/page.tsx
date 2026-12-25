@@ -169,7 +169,7 @@ export default function Home() {
                   <h3 className="font-serif text-[22px] sm:text-[24px] leading-snug text-[#4A0E16] break-words">{p.title}</h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-[#6B554B] min-h-[63px]">{p.desc}</p>
                   <div className="flex items-center justify-between gap-2 mt-4">
-                    <div className="flex gap-1.5 sm:gap-2 flex-wrap min-w-0 flex-1" style={{ minHeight: 56 }}>
+                    <div className="flex gap-1.5 sm:gap-2 flex-wrap min-w-0 flex-1" style={{ minHeight: 56, alignItems: 'flex-start', alignContent: 'flex-start' }}>
                       {p.tags.map((t) => <span key={t} className="px-2 py-1 rounded-full text-[12px] leading-[1.25] whitespace-nowrap w-fit shrink-0" style={{ backgroundColor: '#FBEED3', color: '#6B3A14', border: '1px solid #E8C9A8' }}>{t}</span>)}
                     </div>
                     <span className="shrink-0 w-9 h-9 rounded-full border border-[#E8C9A8] text-[#C96A24] flex items-center justify-center group-hover:bg-[#E8762D] group-hover:text-white transition" aria-hidden="true">↗</span>

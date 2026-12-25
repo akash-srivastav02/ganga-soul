@@ -172,7 +172,7 @@ export default function Journeys() {
                   {j.highlights && (
                     <div className="flex flex-wrap gap-2 mt-4">
                       {j.highlights.map((h) => (
-                        <span key={h} className="px-3 py-1.5 rounded-[10px] text-[12px] font-semibold" style={{ backgroundColor: '#FBEED3', color: '#6B3A14', border: '1px solid #E8C9A8' }}>{h}</span>
+                        <span key={h} className="px-2 py-1 rounded-full text-[12px] leading-[1.25] font-semibold" style={{ backgroundColor: '#FBEED3', color: '#6B3A14', border: '1px solid #E8C9A8' }}>{h}</span>
                       ))}
                     </div>
                   )}

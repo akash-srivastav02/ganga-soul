@@ -152,7 +152,7 @@ export default function Journeys() {
                     {j.days}
                   </span>
                   {j.popular && (
-                    <span className="absolute pointer-events-none" style={{ top: 20, right: -42, transform: 'rotate(45deg)', backgroundColor: '#E8762D', color: '#fff', fontSize: 12, fontWeight: 700, letterSpacing: '0.14em', padding: '5px 42px', boxShadow: '0 2px 8px rgba(0,0,0,0.25)', whiteSpace: 'nowrap', zIndex: 5 }}>★ MOST POPULAR</span>
+                    <span className="absolute pointer-events-none" style={{ top: 24, right: -62, transform: 'rotate(45deg)', backgroundColor: '#E8762D', color: '#fff', fontSize: 12, fontWeight: 700, letterSpacing: '0.14em', padding: '5px 40px', boxShadow: '0 2px 8px rgba(0,0,0,0.25)', whiteSpace: 'nowrap', zIndex: 5 }}>★ MOST POPULAR</span>
                   )}
                 </div>
 

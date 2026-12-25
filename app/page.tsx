@@ -124,19 +124,19 @@ export default function Home() {
           <Link href="/experience" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#6B0F1A] text-[15px] hover:text-[#E8762D] transition shrink-0">View All Experiences <span aria-hidden="true">→</span></Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-start gap-5 sm:gap-6 mt-8 sm:mt-10 min-w-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch gap-5 sm:gap-6 mt-8 sm:mt-10 min-w-0">
           {feelings.map((c) => (
-            <Link key={c.slug} href={`/feelings/${c.slug}`} className="group block bg-white rounded-[20px] shadow-[0_10px_35px_rgba(107,15,26,0.08)] overflow-hidden hover:shadow-[0_18px_45px_rgba(107,15,26,0.16)] hover:-translate-y-1 transition duration-300">
-              <div className="relative h-[168px] overflow-hidden">
+            <Link key={c.slug} href={`/feelings/${c.slug}`} className="group flex flex-col bg-white rounded-[20px] shadow-[0_10px_35px_rgba(107,15,26,0.08)] overflow-hidden hover:shadow-[0_18px_45px_rgba(107,15,26,0.16)] hover:-translate-y-1 transition duration-300">
+              <div className="relative h-[168px] shrink-0 overflow-hidden">
                 <Image src={c.image} alt={c.title} fill className="object-cover group-hover:scale-105 transition duration-700" />
               </div>
-              <div className="relative px-5 sm:px-6 pb-6 min-w-0">
+              <div className="relative px-5 sm:px-6 pb-6 min-w-0 flex flex-col flex-1">
                 <span className="absolute -top-7 left-6 w-14 h-14 rounded-full bg-[#FBEED3] border-4 border-white text-[#B45A1B] flex items-center justify-center shadow">
                   {feelingIcons[c.slug]}
                 </span>
                 <h3 className="font-serif text-[24px] text-[#4A0E16] pt-10">{c.title}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-[#6B554B]">{c.desc}</p>
-                <span className="mt-3 flex justify-end text-[#C96A24] group-hover:translate-x-1 transition" aria-hidden="true">→</span>
+                <span className="mt-auto pt-3 flex justify-end text-[#C96A24] group-hover:translate-x-1 transition" aria-hidden="true">→</span>
               </div>
             </Link>
           ))}

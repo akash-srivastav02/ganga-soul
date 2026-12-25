@@ -144,7 +144,7 @@ export default function PrivateLuxury() {
             <div className="flex flex-col gap-3 mt-7 sm:flex-row sm:flex-wrap">
               <Link href="/contact" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Plan My Trip <span aria-hidden="true">→</span></Link>
             </div>
-            <div className="flex flex-wrap gap-x-6 mt-8 text-[12.5px]" style={{ rowGap: 12, color: BODY, backgroundColor: 'rgba(255,248,236,0.85)', borderRadius: 16, padding: 16 }}>
+            <div className="mt-8 text-[12.5px]" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, color: BODY, backgroundColor: 'rgba(255,248,236,0.85)', borderRadius: 16, padding: 16 }}>
               <p><span className="font-bold" style={{ color: GREEN }}>5.0 ★★★★★</span><br />Rated by 2,400+ travellers</p>
               <p><span className="font-bold" style={{ color: GREEN }}>Licensed &amp; Insured</span><br />Local Varanasi Experts</p>
               <p><span className="font-bold" style={{ color: GREEN }}>Flexible Daily Departures</span><br />Daily departures, on your dates</p>

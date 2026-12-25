@@ -225,6 +225,23 @@ export default function Journeys() {
               <p className="tracking-[0.25em] text-[12px] font-semibold" style={{ color: '#C9A24B' }}>CAN&apos;T DECIDE?</p>
               <h3 className="font-serif text-[28px] sm:text-[32px] leading-snug mt-3">Talk to a local expert</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-white/85">Tell us your dates and your pace — we will match you with the journey that fits, or craft one around you.</p>
+              <div className="mt-6 pt-6" style={{ borderTop: '1px solid rgba(201,162,75,0.35)' }}>
+                <p className="tracking-[0.25em] text-[12px] font-semibold" style={{ color: '#C9A24B' }}>WHAT HAPPENS NEXT</p>
+                <ol className="mt-4 space-y-4">
+                  <li className="flex gap-3">
+                    <span className="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-[13px] font-bold" style={{ backgroundColor: '#C9A24B', color: '#0B3D2E' }}>1</span>
+                    <p className="text-[14px] leading-relaxed text-white/85"><span className="font-semibold text-white">Tell us your dates.</span> Pick your dates and your pace.</p>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-[13px] font-bold" style={{ backgroundColor: '#C9A24B', color: '#0B3D2E' }}>2</span>
+                    <p className="text-[14px] leading-relaxed text-white/85"><span className="font-semibold text-white">We craft your plan.</span> A day-by-day plan, made around you.</p>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-[13px] font-bold" style={{ backgroundColor: '#C9A24B', color: '#0B3D2E' }}>3</span>
+                    <p className="text-[14px] leading-relaxed text-white/85"><span className="font-semibold text-white">Travel, we handle the rest.</span> Guides, boats, stays and the aarti, all sorted.</p>
+                  </li>
+                </ol>
+              </div>
               <span className="mt-6 inline-flex min-h-[48px] w-fit items-center gap-2 rounded-full px-6 py-3 font-semibold text-[15px]" style={{ backgroundColor: '#C9A24B', color: '#0B3D2E' }}>Plan My Trip <span aria-hidden="true">→</span></span>
             </Link>
           </div>

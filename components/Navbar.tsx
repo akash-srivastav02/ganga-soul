@@ -93,7 +93,7 @@ export default function Navbar() {
           <div className="relative" onMouseEnter={() => setMoreOpen(true)} onMouseLeave={() => setMoreOpen(false)}>
             <button
               type="button"
-              onClick={() => setMoreOpen(!moreOpen)}
+              onClick={() => setMoreOpen(true)}
               aria-expanded={moreOpen}
               aria-haspopup="true"
               className={

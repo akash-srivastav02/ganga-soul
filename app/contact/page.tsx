@@ -1,5 +1,6 @@
 'use client'
 import Image from 'next/image'
+import Link from 'next/link'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 
@@ -42,7 +43,7 @@ export default function Contact() {
         {/* Left: hero + form */}
         <div>
           <div className="text-center px-2">
-            <p className="text-[14px]"><a href="/" className="hover:underline" style={{ color: '#0B3D2E' }}>Home</a><span className="mx-2" style={{ color: '#7A6A58' }}>/</span><span className="font-medium" style={{ color: '#B98A2F' }}>Contact</span></p>
+            <p className="text-[14px]"><Link href="/" className="hover:underline" style={{ color: '#0B3D2E' }}>Home</Link><span className="mx-2" style={{ color: '#7A6A58' }}>/</span><span className="font-medium" style={{ color: '#B98A2F' }}>Contact</span></p>
             <p className="flex items-center justify-center gap-2 sm:gap-3 tracking-[0.16em] sm:tracking-[0.32em] text-[11px] md:text-xs font-bold mt-5" style={{ color: '#B98A2F' }}><span className="w-5 sm:w-10 shrink-0 h-px" style={{ backgroundColor: '#C9A24B' }} />CONTACT&nbsp;&nbsp;/&nbsp;&nbsp;PLAN MY TRIP<span className="w-5 sm:w-10 shrink-0 h-px" style={{ backgroundColor: '#C9A24B' }} /></p>
             <h1 className="font-serif leading-[1.08] mt-4" style={{ color: '#0B3D2E', fontSize: 'clamp(40px, 4.5vw, 64px)' }}>Tell us your dates.</h1>
             <p className="mt-5 text-[15px] leading-relaxed text-[#5A4636] max-w-lg mx-auto">Share a few details and our Varanasi-based team will craft a calm, personal journey around the ghats, aartis, lanes and river — at your pace.</p>

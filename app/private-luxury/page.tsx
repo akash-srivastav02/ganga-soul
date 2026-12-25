@@ -26,6 +26,7 @@ const pillars = [
   {
     image: '/images/private-luxury-design-car.jpg',
     alt: 'A black private car with a driver welcoming guests in Varanasi',
+    icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-6 h-6" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H8.2c-.8 0-1.5.4-1.9 1.1L4.6 11l-2.1.3C1.6 11.5 1 12.2 1 13v3c0 .6.4 1 1 1h2" strokeLinecap="round" strokeLinejoin="round" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /><path d="M9 17h6" strokeLinecap="round" /></svg>),
     title: 'Private Car',
     desc: 'Latest model Innova Crysta with captain seats, Wi-Fi, chilled water & refreshments. Airport transfers included.',
     foot: 'AC  •  4 Guests  •  Professional Driver',
@@ -33,6 +34,7 @@ const pillars = [
   {
     image: '/images/private-luxury-design-hotel.jpg',
     alt: 'A luxury heritage hotel bedroom with a river view in Varanasi',
+    icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-6 h-6" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18" strokeLinecap="round" strokeLinejoin="round" /><path d="M2 22h20" strokeLinecap="round" /><path d="M9 6h1M14 6h1M9 10h1M14 10h1M9 14h1M14 14h1" strokeLinecap="round" /><path d="M10 22v-4h4v4" strokeLinejoin="round" /></svg>),
     title: 'Premium Hotel',
     desc: 'Handpicked 5-star stays on the ghats — Taj Ganges, Amaya\'s & boutique heritage palaces with river views.',
     foot: '5-Star  •  River View  •  Breakfast Included',
@@ -40,6 +42,7 @@ const pillars = [
   {
     image: '/images/private-luxury-design-guide.jpg',
     alt: 'A local English-speaking guide talking with travellers on a Varanasi ghat',
+    icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-6 h-6" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" strokeLinecap="round" strokeLinejoin="round" /><circle cx="12" cy="7" r="4" /></svg>),
     title: 'Personal English-Speaking Guide',
     desc: 'Dedicated local expert with deep knowledge of Varanasi\'s temples, rituals, history & stories.',
     foot: 'Licensed  •  Local  •  Fluent English',
@@ -47,6 +50,7 @@ const pillars = [
   {
     image: '/images/private-luxury-design-itinerary.jpg',
     alt: 'A travel map, journal, diya lamp and marigold flowers on a table',
+    icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-6 h-6" aria-hidden="true"><path d="M14.1 5.6 9 3 3.7 5.4A1 1 0 0 0 3 6.3v13.1a1 1 0 0 0 1.4.9L9 18l6 3 5.3-2.6a1 1 0 0 0 .7-.9V4.4a1 1 0 0 0-1.4-.9L15 6l-.9-.4Z" strokeLinecap="round" strokeLinejoin="round" /><path d="M9 3v15M15 6v15" strokeLinecap="round" /></svg>),
     title: 'Customised Itinerary',
     desc: 'Every journey shaped to your interests — spiritual, cultural, wellness or photography.',
     foot: 'Flexible  •  Fully Personal  •  No Rush',
@@ -111,7 +115,7 @@ export default function PrivateLuxury() {
     <div className="overflow-x-clip" style={{ backgroundColor: CREAM, color: INK }}>
       {/* Responsive stacking for the inline-style grids: desktop is exact,
           below lg the blocks stack in one column. */}
-      <style>{`@media (max-width: 1023px) { .pl-hero-grid { grid-template-columns: 1fr !important; } .pl-moments-grid { grid-template-columns: 1fr !important; } .pl-moments-grid > * { grid-column: auto !important; grid-row: auto !important; } .pl-pricing-grid { grid-template-columns: 1fr !important; } .pl-pillars-grid { grid-template-columns: 1fr 1fr !important; } .pl-tiles-grid { grid-template-columns: 1fr 1fr !important; } .pl-cta-grid { grid-template-columns: 1fr !important; } } @media (max-width: 639px) { .pl-pillars-grid { grid-template-columns: 1fr !important; } .pl-tiles-grid { grid-template-columns: 1fr !important; } }`}</style>
+      <style>{`@media (max-width: 1023px) { .pl-hero-grid { grid-template-columns: 1fr !important; } .pl-moments-grid { grid-template-columns: 1fr !important; } .pl-moments-grid > * { grid-column: auto !important; grid-row: auto !important; } .pl-pricing-grid { grid-template-columns: 1fr !important; } .pl-pillars-grid { grid-template-columns: 1fr 1fr !important; } .pl-tiles-grid { grid-template-columns: 1fr 1fr !important; } .pl-cta-grid { grid-template-columns: 1fr !important; } } @media (max-width: 639px) { .pl-pillars-grid { grid-template-columns: 1fr !important; } .pl-tiles-grid { grid-template-columns: 1fr !important; } } @media (min-width: 1024px) { .pl-tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: 1fr 1fr !important; height: 100% !important; } .pl-tiles-grid > a { height: 100% !important; } }`}</style>
 
       {/* HERO — blended like the Experience page: photo full-bleed, cream gradient
           fades in from the left so the text sits ON the image and melts into the cream */}
@@ -175,7 +179,7 @@ export default function PrivateLuxury() {
             <Link key={p.title} href="/contact" aria-label={`Plan a private journey — ${p.title}`} className="group block bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300">
               <div className="relative overflow-hidden" style={{ height: 180 }}>
                 <Image src={p.image} alt={p.alt} fill className="object-cover group-hover:scale-105 transition duration-500" />
-                <span className="absolute w-11 h-11 rounded-full text-white flex items-center justify-center text-xl font-serif font-bold shadow-md" style={{ bottom: 12, left: 12, backgroundColor: GOLD }} aria-hidden="true">{p.title.charAt(0)}</span>
+                <span className="absolute w-11 h-11 rounded-full text-white flex items-center justify-center shadow-md" style={{ bottom: 12, left: 12, backgroundColor: GOLD }} aria-hidden="true">{p.icon}</span>
               </div>
               <div className="p-5 pt-8">
                 <h3 className="font-serif text-xl leading-snug" style={{ color: GREEN }}>{p.title}</h3>
@@ -233,8 +237,8 @@ export default function PrivateLuxury() {
             <p className="text-center text-[12.5px] mt-5" style={{ color: MUTED }}>All tours include taxes, tolls &amp; driver allowance &nbsp;•&nbsp; Free cancellation 7 or more days before departure &nbsp;•&nbsp; Transparent pricing</p>
           </div>
 
-          <div style={{ gridColumn: '4 / span 9', gridRow: 1, minWidth: 0 }}>
-            <div className="pl-tiles-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 16 }}>
+          <div style={{ gridColumn: '4 / span 9', gridRow: 1, minWidth: 0, alignSelf: 'stretch' }}>
+            <div className="pl-tiles-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 16, height: '100%' }}>
               {tiles.map((t) => (
                 <Link key={t.title} href="/experience" className="group relative block rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300" style={{ height: 168 }}>
                   <Image src={t.image} alt={t.alt} fill className="object-cover group-hover:scale-105 transition duration-500" />

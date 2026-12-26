@@ -154,7 +154,7 @@ export default function Home() {
             <Link href="/itinerary" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#6B0F1A] text-[15px] hover:text-[#E8762D] transition shrink-0">View All Journeys <span aria-hidden="true">→</span></Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-8 sm:mt-10 min-w-0">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-5 sm:gap-6 mt-8 sm:mt-10 min-w-0">
             {packages.map((p) => (
               <Link key={p.href} href={p.href} className="group block bg-white rounded-[20px] shadow-[0_10px_35px_rgba(107,15,26,0.08)] overflow-hidden hover:shadow-[0_18px_45px_rgba(107,15,26,0.16)] hover:-translate-y-1 transition duration-300">
                 <div className="relative h-[205px] overflow-hidden">
@@ -164,9 +164,9 @@ export default function Home() {
                 </div>
                 <div className="p-5 sm:p-6 min-w-0">
                   <h3 className="font-serif text-[22px] sm:text-[24px] leading-snug text-[#4A0E16] break-words">{p.title}</h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-[#6B554B] min-h-[63px]">{p.desc}</p>
+                  <p className="mt-2 text-[14px] leading-relaxed text-[#6B554B]">{p.desc}</p>
                   <div className="flex items-center justify-between gap-2 mt-4">
-                    <div className="flex gap-1.5 sm:gap-2 flex-wrap min-w-0 flex-1" style={{ minHeight: 56, alignItems: 'flex-start', alignContent: 'flex-start' }}>
+                    <div className="flex gap-1.5 sm:gap-2 flex-wrap min-w-0 flex-1">
                       {p.tags.map((t) => <span key={t} className="px-2 py-1 rounded-full text-[12px] leading-[1.25] whitespace-nowrap w-fit shrink-0" style={{ backgroundColor: '#FBEED3', color: '#6B3A14', border: '1px solid #E8C9A8' }}>{t}</span>)}
                     </div>
                     <span className="shrink-0 w-9 h-9 rounded-full border border-[#E8C9A8] text-[#C96A24] flex items-center justify-center group-hover:bg-[#E8762D] group-hover:text-white transition" aria-hidden="true">↗</span>

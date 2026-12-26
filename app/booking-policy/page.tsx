@@ -59,7 +59,7 @@ export default function BookingPolicy() {
               <h3 className="font-serif text-[24px]" style={{ color: GREEN }}>How to Book</h3>
             </div>
             <ol className="mt-6 space-y-5">
-              <li className="flex gap-3"><span className="flex items-center justify-center w-7 h-7 shrink-0 rounded-full border font-bold text-[13px]" style={{ borderColor: GOLD, color: GOLD_DARK }}>1</span><span><span className="block font-semibold text-[15px]" style={{ color: INK }}>Share your travel dates &amp; preferences</span><span className="block text-[13.5px] leading-relaxed mt-0.5" style={{ color: BODY }}>Enquire online, by email or phone.</span></span></li>
+              <li className="flex gap-3"><span className="flex items-center justify-center w-7 h-7 shrink-0 rounded-full border font-bold text-[13px]" style={{ borderColor: GOLD, color: GOLD_DARK }}>1</span><span><span className="block font-semibold text-[15px]" style={{ color: INK }}>Share your travel dates &amp; preferences</span><span className="block text-[13.5px] leading-relaxed mt-0.5" style={{ color: BODY }}>Enquire online, by phone or WhatsApp.</span></span></li>
               <li className="flex gap-3"><span className="flex items-center justify-center w-7 h-7 shrink-0 rounded-full border font-bold text-[13px]" style={{ borderColor: GOLD, color: GOLD_DARK }}>2</span><span><span className="block font-semibold text-[15px]" style={{ color: INK }}>Reserve with 20% Advance</span><span className="block text-[13.5px] leading-relaxed mt-0.5" style={{ color: BODY }}>Secure your journey with a 20% advance payment.</span></span></li>
               <li className="flex gap-3"><span className="flex items-center justify-center w-7 h-7 shrink-0 rounded-full border font-bold text-[13px]" style={{ borderColor: GOLD, color: GOLD_DARK }}>3</span><span><span className="block font-semibold text-[15px]" style={{ color: INK }}>Balance 7 Days Before</span><span className="block text-[13.5px] leading-relaxed mt-0.5" style={{ color: BODY }}>The remaining balance is payable at least 7 days prior to your arrival.</span></span></li>
             </ol>
@@ -150,6 +150,12 @@ export default function BookingPolicy() {
             <p className="text-[14px] leading-relaxed" style={{ color: BODY }}><span className="font-semibold" style={{ color: GREEN }}>Changes are complimentary.</span> Date or itinerary changes are complimentary when requested at least 7 days before travel.</p>
             <p className="text-[14px] leading-relaxed" style={{ color: BODY }}><span className="font-semibold" style={{ color: GREEN }}>Refunds in 7–10 days.</span> Refunds are processed within 7–10 business days to the original payment method.</p>
           </div>
+        </div>
+
+        <div className="mt-5 rounded-2xl border px-6 sm:px-8 py-6 shadow-lg text-center" style={{ backgroundColor: '#0B3D2E', borderColor: '#0B3D2E' }}>
+          <p className="font-serif text-[22px] text-white">Operated by Genoviq Social Vision Trust</p>
+          <p className="mt-2 text-[14px] leading-relaxed" style={{ color: '#FBEED3' }}>Mint House, Nadesar, Varanasi &nbsp;•&nbsp; Call or WhatsApp: <a href="tel:+919120595762" className="font-semibold underline">+91 91205 95762</a></p>
+          <p className="mt-1 text-[12px]" style={{ color: '#C9A24B' }}>Powered by Genoviq Social Vision Trust</p>
         </div>
 
       </section>

@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import NewsletterForm from './NewsletterForm'
 
 export const metadata = {
   title: 'Travel Blog | Soul of Kashi, Varanasi',
@@ -124,16 +123,6 @@ export default function Blog() {
             <p className="mt-3 text-[14px] leading-relaxed" style={{ color: 'rgba(255,248,236,0.85)' }}>Tell us your dates and interests — a local expert will shape a journey around the places that move you.</p>
             <p className="mt-5 font-semibold text-[15px]" style={{ color: GOLD }}>Talk to a Local Expert <span aria-hidden="true">→</span></p>
           </Link>
-        </div>
-      </section>
-
-      <section className="mx-auto px-3 sm:px-5 pb-12 sm:pb-14" style={{ maxWidth: 1400 }}>
-        <div className="rounded-2xl border px-6 sm:px-10 py-8 sm:py-10 shadow-lg" style={{ backgroundColor: CARD, borderColor: LINE }}>
-          <h2 className="font-serif" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Stay <span className="italic" style={{ color: GOLD }}>Inspired</span></h2>
-          <p className="mt-3 text-sm leading-relaxed" style={{ color: BODY }}>Stories from the ghats, once a month. No noise.</p>
-          <div className="mt-6">
-            <NewsletterForm />
-          </div>
         </div>
       </section>
     </div>

@@ -14,6 +14,10 @@ const links = [
 ]
 
 const moreLinks = [
+  { href: '/puja', label: 'Puja' },
+  { href: '/temples', label: 'Temples' },
+  { href: '/book-a-car', label: 'Book a Car' },
+  { href: '/rooms-suites', label: 'Rooms & Suites' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/reviews', label: 'Guest Reviews' },
   { href: '/blog', label: 'Travel Blog' },

@@ -30,6 +30,10 @@ const explore = [
   { href: '/places', label: 'Places' },
   { href: '/experience', label: 'Experience' },
   { href: '/private-luxury', label: 'Private & Luxury' },
+  { href: '/puja', label: 'Puja' },
+  { href: '/temples', label: 'Temples' },
+  { href: '/book-a-car', label: 'Book a Car' },
+  { href: '/rooms-suites', label: 'Rooms & Suites' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/reviews', label: 'Guest Reviews' },
   { href: '/blog', label: 'Travel Blog' },
@@ -67,11 +71,12 @@ export default function Footer() {
           <div>
             <h3 className="font-serif font-bold text-[17px]" style={{ color: '#0B3D2E' }}>Contact</h3>
             <span className="block w-10 h-px mt-3" style={{ backgroundColor: '#C9A24B' }} aria-hidden="true" />
-            <p className="mt-4 text-sm leading-relaxed" style={{ color: '#5C4A38' }}>Varanasi, Uttar Pradesh, India<br />Tell us when the river is calling you, and we will reply with a day-by-day plan made around your dates and your dreams.</p>
+            <p className="mt-4 text-sm leading-relaxed" style={{ color: '#5C4A38' }}>Mint House, Nadesar, Varanasi<br />+91 91205 95762<br />Tell us when the river is calling you, and we will reply with a day-by-day plan made around your dates and your dreams.</p>
             <Link href="/contact" className="inline-flex items-center min-h-[44px] mt-3 font-bold text-sm transition hover:underline" style={{ color: '#0B3D2E' }}>Send an enquiry →</Link>
           </div>
         </div>
-        <p className="text-center px-5 py-5 text-sm border-t font-serif italic" style={{ color: '#7A6A58', borderColor: '#EFE3C8' }}>© 2026 Soul of Kashi, Varanasi — where the river remembers everything.</p>
+        <p className="text-center px-5 pt-5 pb-1 text-sm border-t font-serif italic" style={{ color: '#7A6A58', borderColor: '#EFE3C8' }}>© 2026 Soul of Kashi, Varanasi — where the river remembers everything.</p>
+        <p className="text-center px-5 pb-5 text-[13px]" style={{ color: '#7A6A58' }}>Powered by Genoviq Social Vision Trust</p>
       </div>
     </footer>
   )

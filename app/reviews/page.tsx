@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import RatingSummary from './RatingSummary'
+import Reveal from '@/components/Reveal'
 
 export const metadata = {
   title: 'Guest Reviews | Soul of Kashi, Varanasi',
@@ -33,6 +34,7 @@ export default function Reviews() {
     <div className="overflow-x-clip" style={{ backgroundColor: CREAM, color: INK }}>
       <style>{`@media (max-width: 1023px) { .rv-summary-grid { grid-template-columns: 1fr !important; } }`}</style>
 
+      <Reveal>
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/reviews-hero-sunrise-boat.jpg" alt="A wooden boat carrying travellers on the Ganges at sunrise, ghats glowing in the morning light" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -64,16 +66,21 @@ export default function Reviews() {
           </div>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <RatingSummary />
+      </Reveal>
 
+      <Reveal>
       <section id="stories" className="mx-auto px-3 sm:px-5 pb-12 sm:pb-14" style={{ maxWidth: 1400 }}>
         <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>— TRAVELLER STORIES —</p>
         <h2 className="font-serif text-center mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Loved by travellers <span className="italic" style={{ color: GOLD }}>from around the&nbsp;world</span></h2>
         <p className="text-center mt-3 text-sm" style={{ color: BODY }}>Every review is from a verified Soul of Kashi journey in Varanasi.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
-          {reviews.map((r) => (
-            <article key={r.name} className="group rounded-2xl border p-6 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col" style={{ backgroundColor: CARD, borderColor: LINE }}>
+          {reviews.map((r, i) => (
+            <Reveal key={r.name} delay={Math.min(i * 70, 350)} className="h-full">
+            <article className="group h-full rounded-2xl border p-6 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col" style={{ backgroundColor: CARD, borderColor: LINE }}>
               <div className="flex items-start gap-4">
                 <span className="flex items-center justify-center w-14 h-14 shrink-0 rounded-full font-serif font-bold text-[18px] text-white" style={{ backgroundColor: GREEN }}>{r.initials}</span>
                 <div className="min-w-0">
@@ -86,12 +93,15 @@ export default function Reviews() {
               <p className="mt-4 text-[14.5px] leading-relaxed flex-1" style={{ color: BODY }}>&ldquo;{r.quote}&rdquo;</p>
               <p className="flex items-center justify-between gap-3 mt-5 pt-4 border-t text-[12px]" style={{ borderColor: LINE, color: MUTED }}><span className="font-semibold tracking-[0.12em]" style={{ color: GOLD_DARK }}>{r.tour}</span><span>{r.date}</span></p>
             </article>
+            </Reveal>
           ))}
-          <Link href="/contact" className="group rounded-2xl border p-6 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-center" style={{ backgroundColor: GREEN, borderColor: GREEN }}>
+          <Reveal delay={350} className="h-full">
+          <Link href="/contact" className="group h-full rounded-2xl border p-6 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-center" style={{ backgroundColor: GREEN, borderColor: GREEN }}>
             <p className="font-serif text-[24px] leading-snug" style={{ color: '#FFF8EC' }}>Travelled with us?</p>
             <p className="mt-3 text-[14.5px] leading-relaxed" style={{ color: 'rgba(255,248,236,0.85)' }}>Share your own story from the ghats — we would love to hear it.</p>
             <p className="mt-5 font-semibold text-[15px]" style={{ color: GOLD }}>Share Your Experience <span aria-hidden="true">→</span></p>
           </Link>
+          </Reveal>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-6 mt-10">
           <p className="font-serif text-[20px]" style={{ color: GREEN }}>Travelled with us? We would love to hear your story.</p>
@@ -99,6 +109,7 @@ export default function Reviews() {
         </div>
 
       </section>
+      </Reveal>
     </div>
   )
 }

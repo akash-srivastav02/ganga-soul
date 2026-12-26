@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { journeys, getJourney } from '@/data/journeys'
 import { notFound } from 'next/navigation'
+import Reveal from '@/components/Reveal'
 
 export function generateStaticParams() {
   return journeys.map((j) => ({ slug: j.slug }))
@@ -25,6 +26,7 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
         </nav>
       </div>
 
+      <Reveal>
       <section className="max-w-7xl mx-auto px-4 pt-4">
         <div className="relative min-h-[600px] sm:min-h-[460px] rounded-2xl overflow-hidden">
           <Image src={journey.image} alt={`${journey.title} ${journey.title2}`} fill className="object-cover" priority style={{ objectPosition: journey.slug === 'kashi-sarnath' ? 'center 20%' : journey.slug === 'kashi-spiritual' ? 'center 70%' : 'center' }} />
@@ -53,6 +55,7 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
           </div>
         </div>
       </section>
+      </Reveal>
 
       <div className="max-w-7xl mx-auto px-4 py-10 sm:py-12 grid md:grid-cols-3 gap-8 md:gap-10">
         <div className="md:col-span-2 min-w-0">
@@ -65,19 +68,22 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
           <h3 className="text-2xl font-bold mt-10">The rhythm of your days</h3>
           <p className="mt-2 text-gray-600">Mornings belong to the river, afternoons to temples and lanes, and every evening returns you to the water as the lamps are lit.</p>
           <div className="grid sm:grid-cols-3 gap-4 mt-4">
-            {journey.story.map((s) => (
-              <div key={s.time} className="bg-white p-5 rounded-xl shadow">
+            {journey.story.map((s, i) => (
+              <Reveal key={s.time} delay={Math.min(i * 70, 350)} className="h-full">
+              <div className="bg-white h-full p-5 rounded-xl shadow">
                 <p className="font-bold text-[#7B1E1E]">{s.time}</p>
                 <p className="text-sm text-gray-600 mt-2 leading-relaxed">{s.text}</p>
               </div>
+              </Reveal>
             ))}
           </div>
 
           <h3 className="text-2xl font-bold mt-12">Day by day, moment by moment</h3>
           <p className="mt-2 text-gray-600">Each day has its own page and its own mood — open a day to walk through it slowly, from the first temple bell to the last lamp on the river.</p>
           <div className="space-y-6 mt-6">
-            {journey.daysPlan.map((d) => (
-              <article key={d.day} className="bg-white rounded-2xl shadow overflow-hidden group hover:shadow-xl transition">
+            {journey.daysPlan.map((d, i) => (
+              <Reveal key={d.day} delay={Math.min(i * 70, 350)}>
+              <article className="bg-white rounded-2xl shadow overflow-hidden group hover:shadow-xl transition">
                 <Link href={`/itinerary/${journey.slug}/day-${d.day}`} className="block">
                   <div className="relative h-56 overflow-hidden">
                     <Image src={d.image} alt={`Day ${d.day}: ${d.title}`} fill className="object-cover group-hover:scale-105 transition duration-500" />
@@ -98,6 +104,7 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
                   <Link href={`/itinerary/${journey.slug}/day-${d.day}`} className="block sm:inline-block mt-5 bg-[#7B1E1E] hover:bg-[#5e1414] transition text-white px-6 py-3 rounded-full font-bold text-sm text-center">Open Day {d.day} →</Link>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
 
@@ -109,7 +116,8 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
           </ul>
 
           <div className="grid sm:grid-cols-2 gap-6 mt-12">
-            <div className="bg-white p-6 rounded-2xl shadow">
+            <Reveal className="h-full">
+            <div className="bg-white h-full p-6 rounded-2xl shadow">
               <h3 className="text-xl font-bold text-[#7B1E1E]">What&apos;s included</h3>
               <ul className="mt-4 space-y-3 text-sm text-gray-700">
                 {journey.includes.map((x) => (
@@ -117,7 +125,9 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
                 ))}
               </ul>
             </div>
-            <div className="bg-white p-6 rounded-2xl shadow">
+            </Reveal>
+            <Reveal delay={70} className="h-full">
+            <div className="bg-white h-full p-6 rounded-2xl shadow">
               <h3 className="text-xl font-bold text-[#7B1E1E]">Not included</h3>
               <ul className="mt-4 space-y-3 text-sm text-gray-700">
                 {journey.notIncludes.map((x) => (
@@ -125,6 +135,7 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
                 ))}
               </ul>
             </div>
+            </Reveal>
           </div>
 
           <p className="mt-4 text-sm text-gray-600">Every journey is shaped around your dates, your pace and where you are staying — tell us about your trip and we will confirm the details of your days with you personally.</p>
@@ -143,6 +154,7 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
         </div>
 
         <div className="min-w-0 self-start" style={{ position: 'sticky', top: 96 }}>
+          <Reveal>
           <div className="bg-white p-5 sm:p-6 rounded-2xl shadow">
             <h3 className="font-bold text-lg">Journey at a glance</h3>
             <p className="text-sm text-gray-600 mt-1">Everything you need to picture your days by the river.</p>
@@ -161,18 +173,22 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
               ))}
             </div>
           </div>
+          </Reveal>
 
+          <Reveal>
           <div className="bg-[#0B3D2E] text-white p-5 sm:p-6 rounded-2xl mt-6 shadow-lg">
             <h3 className="font-bold text-lg">Begin this journey</h3>
             <p className="mt-2 text-white/85 text-sm leading-relaxed">Share your dates and arrival time, and we will be waiting to welcome you to the ghats — your first evening ends with the aarti, your first morning with sunrise on the Ganga.</p>
             <Link href="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 mt-4 bg-[#C9A24B] text-[#0B3D2E] px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg text-center transition duration-300 hover:brightness-110">Plan My Trip →</Link>
           </div>
+          </Reveal>
 
           <div className="mt-8">
             <h3 className="font-bold text-lg">Other journeys</h3>
             <div className="space-y-4 mt-4">
-              {others.map((o) => (
-                <Link key={o.slug} href={`/itinerary/${o.slug}`} className="flex gap-3 sm:gap-4 bg-white p-3 rounded-xl shadow hover:shadow-lg transition min-w-0">
+              {others.map((o, i) => (
+                <Reveal key={o.slug} delay={Math.min(i * 70, 350)} className="h-full">
+                <Link href={`/itinerary/${o.slug}`} className="flex h-full gap-3 sm:gap-4 bg-white p-3 rounded-xl shadow hover:shadow-lg transition min-w-0">
                   <div className="relative w-20 sm:w-24 h-20 rounded-lg overflow-hidden shrink-0">
                     <Image src={o.image} alt={`${o.title} ${o.title2}`} fill className="object-cover" />
                   </div>
@@ -182,6 +198,7 @@ export default async function JourneyDetail({ params }: { params: Promise<{ slug
                     <p className="text-sm text-gray-600">{o.desc}</p>
                   </div>
                 </Link>
+                </Reveal>
               ))}
             </div>
           </div>

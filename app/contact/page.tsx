@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
+import Reveal from '@/components/Reveal'
 
 const GREEN = '#0B3D2E'
 const ERR = '#C0392B'
@@ -41,6 +42,7 @@ export default function Contact() {
     <div className="bg-[#FFF8E7] text-[#3A2418] overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-10 md:py-12 grid lg:grid-cols-[1.12fr_0.88fr] gap-8 items-start">
         <div>
+          <Reveal>
           <div className="text-center px-2">
             <p className="text-[14px]"><Link href="/" className="hover:underline" style={{ color: '#0B3D2E' }}>Home</Link><span className="mx-2" style={{ color: '#7A6A58' }}>/</span><span className="font-medium" style={{ color: '#B98A2F' }}>Contact</span></p>
             <p className="flex items-center justify-center gap-2 sm:gap-3 tracking-[0.16em] sm:tracking-[0.32em] text-[11px] md:text-xs font-bold mt-5" style={{ color: '#B98A2F' }}><span className="w-5 sm:w-10 shrink-0 h-px" style={{ backgroundColor: '#C9A24B' }} />CONTACT&nbsp;&nbsp;/&nbsp;&nbsp;PLAN MY TRIP<span className="w-5 sm:w-10 shrink-0 h-px" style={{ backgroundColor: '#C9A24B' }} /></p>
@@ -55,7 +57,9 @@ export default function Contact() {
               ))}
             </div>
           </div>
+          </Reveal>
 
+          <Reveal>
           <form
             className="bg-white border border-[#EFE0C6] p-5 sm:p-6 md:p-8 rounded-3xl shadow-sm mt-9 min-w-0"
             onBlur={() => setTried(true)}
@@ -85,9 +89,11 @@ export default function Contact() {
             <p className="text-xs text-[#6B5543] text-center mt-3">Your details stay private. We only use them to plan your journey.</p>
             <p className="text-[11px] text-[#9A8268] text-center mt-1">Demo form: it does not send anywhere yet — connect it before launch.</p>
           </form>
+          </Reveal>
         </div>
 
         <div>
+          <Reveal>
           <div className="relative h-[300px] sm:h-[340px] md:h-[400px] rounded-3xl overflow-hidden shadow-sm">
             <Image src="/images/contact-river.jpg" alt="Diyas floating on the Ganges at dusk near Dashashwamedh Ghat" fill className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
@@ -96,7 +102,9 @@ export default function Contact() {
               <p className="mt-2 text-sm text-white/90">Diyas on the ghats at dusk</p>
             </div>
           </div>
+          </Reveal>
 
+          <Reveal>
           <div className="bg-[#FFFBF0] border border-[#EFE0C6] p-5 sm:p-6 md:p-7 rounded-3xl shadow-sm mt-6 min-w-0">
             <h2 className="font-serif text-[26px] sm:text-[28px] text-[#5E1414]">Speak with us</h2>
             <p className="text-sm text-[#6B5543] mt-1">Prefer to talk first? Reach us directly —</p>
@@ -118,6 +126,7 @@ export default function Contact() {
               Prefer email? <a href="mailto:hello@soulofkashi.com" className="font-semibold underline" style={{ color: '#0B3D2E' }}>Write to hello@soulofkashi.com</a>
             </p>
                                   </div>
+          </Reveal>
 
           <div className="flex flex-wrap items-center gap-3 mt-5 px-1">
             <span className="flex -space-x-2">{['A', 'M', 'S'].map((n) => <span key={n} className="w-9 h-9 rounded-full bg-[#7B1E1E] text-[#FFF3D6] border-2 border-[#FFF8E7] flex items-center justify-center text-xs font-bold">{n}</span>)}</span>

@@ -2,6 +2,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
+import Reveal from '@/components/Reveal'
 
 const GREEN = '#0B3D2E'
 const GOLD = '#C9A24B'
@@ -51,6 +52,7 @@ export default function Gallery() {
   const shown = filter === 'All' ? items : items.filter((i) => i.category === filter)
   return (
     <div className="overflow-x-clip" style={{ backgroundColor: CREAM, color: INK }}>
+      <Reveal>
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/gallery-hero-ghats-dawn.jpg" alt="The ghats of Varanasi at dawn, boats on the Ganges in golden light" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -84,7 +86,9 @@ export default function Gallery() {
           <p className="text-[12px] mt-0.5" style={{ color: MUTED }}>The Ganges, Varanasi</p>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="mx-auto px-3 sm:px-5 py-12 sm:py-14" style={{ maxWidth: 1400 }}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -101,7 +105,7 @@ export default function Gallery() {
         <p className="mt-4 text-[13px]" style={{ color: MUTED }}>Showing {shown.length} of {items.length} moments</p>
         <style>{`@media (min-width: 1024px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }`}</style>
         <div className="gallery-grid gap-5 mt-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
-          {shown.map((item) => {
+          {shown.map((item, i) => {
             const inner = (
               <>
                 <Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" style={{ objectPosition: item.pos || '50% 50%' }} />
@@ -120,9 +124,13 @@ export default function Gallery() {
               </>
             )
             return item.href ? (
-              <Link key={item.title} href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined} className="group relative block overflow-hidden rounded-2xl shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ height: 320 }}>{inner}</Link>
+              <Reveal key={item.title} delay={Math.min(i * 70, 350)} className="h-full">
+              <Link href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined} className="group relative block overflow-hidden rounded-2xl shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ height: 320 }}>{inner}</Link>
+              </Reveal>
             ) : (
-              <div key={item.title} className="group relative overflow-hidden rounded-2xl shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ height: 320 }}>{inner}</div>
+              <Reveal key={item.title} delay={Math.min(i * 70, 350)} className="h-full">
+              <div className="group relative overflow-hidden rounded-2xl shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ height: 320 }}>{inner}</div>
+              </Reveal>
             )
           })}
         </div>
@@ -133,6 +141,7 @@ export default function Gallery() {
         </div>
 
       </section>
+      </Reveal>
     </div>
   )
 }

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { journeys } from '@/data/journeys'
+import Reveal from '@/components/Reveal'
 
 const filters: [string, string][] = [
   ['all', 'All Journeys'],
@@ -57,6 +58,7 @@ export default function Journeys() {
 
   return (
     <div className="bg-[#FFF8EC] text-[#2A1410] overflow-x-clip">
+      <Reveal>
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/journey-5day.jpg" alt="A journey along the Ganges in Varanasi at golden hour" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -132,14 +134,17 @@ export default function Journeys() {
           </div>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-9">
         {shown.length === 0 ? (
           <p className="text-center py-16 text-[#6B554B]">No journeys in this collection yet — try another filter, or <Link href="/contact" className="underline font-semibold text-[#6B0F1A]">ask us to craft one</Link>.</p>
         ) : (
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-7 items-stretch">
-            {shown.map((j) => (
-              <article key={j.slug} className="group bg-white rounded-[24px] shadow-[0_14px_40px_rgba(107,15,26,0.10)] overflow-hidden hover:shadow-[0_22px_55px_rgba(107,15,26,0.17)] hover:-translate-y-1 transition duration-300 flex flex-col">
+            {shown.map((j, i) => (
+              <Reveal key={j.slug} delay={Math.min(i * 70, 350)} className="h-full">
+              <article className="group h-full bg-white rounded-[24px] shadow-[0_14px_40px_rgba(107,15,26,0.10)] overflow-hidden hover:shadow-[0_22px_55px_rgba(107,15,26,0.17)] hover:-translate-y-1 transition duration-300 flex flex-col">
                 <div className="relative h-[210px] sm:h-[248px] overflow-hidden shrink-0">
                   <Link href={`/itinerary/${j.slug}`} className="block absolute inset-0" aria-label={`View ${j.title} ${j.title2}`}>
                     <Image src={j.image} alt={`${j.title} ${j.title2}`} fill className="object-cover group-hover:scale-105 transition duration-700" style={{ objectPosition: j.image.includes('sarnath') ? 'center 20%' : 'center center' }} />
@@ -217,8 +222,10 @@ export default function Journeys() {
                   </div>
                 </div>
               </article>
+              </Reveal>
             ))}
-            <Link href="/contact" className="group flex flex-col justify-center rounded-[24px] shadow-[0_14px_40px_rgba(107,15,26,0.10)] overflow-hidden hover:shadow-[0_22px_55px_rgba(107,15,26,0.17)] hover:-translate-y-1 transition duration-300 p-6 text-white" style={{ backgroundColor: '#0B3D2E' }}>
+            <Reveal delay={350} className="h-full">
+            <Link href="/contact" className="group h-full flex flex-col justify-center rounded-[24px] shadow-[0_14px_40px_rgba(107,15,26,0.10)] overflow-hidden hover:shadow-[0_22px_55px_rgba(107,15,26,0.17)] hover:-translate-y-1 transition duration-300 p-6 text-white" style={{ backgroundColor: '#0B3D2E' }}>
               <p className="tracking-[0.25em] text-[12px] font-semibold" style={{ color: '#C9A24B' }}>CAN&apos;T DECIDE?</p>
               <h3 className="font-serif text-[28px] sm:text-[32px] leading-snug mt-3">Talk to a local expert</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-white/85">Tell us your dates and your pace — we will match you with the journey that fits, or craft one around you.</p>
@@ -241,10 +248,13 @@ export default function Journeys() {
               </div>
               <span className="mt-5 inline-flex min-h-[48px] w-fit items-center gap-2 rounded-full px-6 py-3 font-semibold text-[15px]" style={{ backgroundColor: '#C9A24B', color: '#0B3D2E' }}>Plan My Trip <span aria-hidden="true">→</span></span>
             </Link>
+            </Reveal>
           </div>
         )}
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 pb-12">
         <div className="bg-[#FFF3DF] border border-[#F0DFC4] rounded-[20px] px-5 sm:px-7 py-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {trustBottom.map((t, i) => (
@@ -269,7 +279,9 @@ export default function Journeys() {
           ))}
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="relative overflow-hidden bg-[#560B14] text-white">
         <div className="grid lg:grid-cols-2">
           <div className="relative z-10 px-4 sm:px-6 lg:pl-[max(2.5rem,calc((100vw_-_1280px)/2_+_2.5rem))] lg:pr-10 py-12 sm:py-14 lg:py-16 flex flex-col justify-center min-w-0">
@@ -297,6 +309,7 @@ export default function Journeys() {
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   )
 }

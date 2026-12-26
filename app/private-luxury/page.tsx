@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Reveal from '@/components/Reveal'
 
 const GREEN = '#0B3D2E'
 const GOLD = '#C9A24B'
@@ -118,8 +119,9 @@ export default function PrivateLuxury() {
   const [triedDates, setTriedDates] = useState(false)
   return (
     <div className="overflow-x-clip" style={{ backgroundColor: CREAM, color: INK }}>
-      <style>{`@media (max-width: 1023px) { .pl-hero-grid { grid-template-columns: 1fr !important; } .pl-moments-grid { grid-template-columns: 1fr !important; } .pl-moments-grid > * { grid-column: auto !important; grid-row: auto !important; } .pl-pricing-grid { grid-template-columns: 1fr !important; } .pl-pillars-grid { grid-template-columns: 1fr 1fr !important; } .pl-tiles-grid { grid-template-columns: 1fr 1fr !important; } .pl-cta-grid { grid-template-columns: 1fr !important; } } @media (max-width: 639px) { .pl-pillars-grid { grid-template-columns: 1fr !important; } .pl-tiles-grid { grid-template-columns: 1fr !important; } } @media (min-width: 1024px) { .pl-tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: 1fr 1fr !important; height: 100% !important; } .pl-tiles-grid > a { height: 100% !important; } }`}</style>
+      <style>{`@media (max-width: 1023px) { .pl-hero-grid { grid-template-columns: 1fr !important; } .pl-moments-grid { grid-template-columns: 1fr !important; } .pl-moments-grid > * { grid-column: auto !important; grid-row: auto !important; } .pl-pricing-grid { grid-template-columns: 1fr !important; } .pl-pillars-grid { grid-template-columns: 1fr 1fr !important; } .pl-tiles-grid { grid-template-columns: 1fr 1fr !important; } .pl-cta-grid { grid-template-columns: 1fr !important; } } @media (max-width: 639px) { .pl-pillars-grid { grid-template-columns: 1fr !important; } .pl-tiles-grid { grid-template-columns: 1fr !important; } } @media (min-width: 1024px) { .pl-tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: 1fr 1fr !important; height: 100% !important; } .pl-tiles-grid > div > a { height: 100% !important; } }`}</style>
 
+      <Reveal>
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/private-luxury-design-hero.jpg" alt="A black private car in front of a heritage palace hotel on the Varanasi ghats at golden hour" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -158,7 +160,9 @@ export default function PrivateLuxury() {
           <p className="text-[12px] mt-0.5" style={{ color: MUTED }}>Varanasi</p>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="mx-auto px-3 sm:px-5 mt-4 sm:mt-6" style={{ maxWidth: 1400 }}>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 border rounded-2xl px-6 sm:px-10 py-6 text-center shadow-lg" style={{ backgroundColor: CARD, borderColor: LINE }}>
           <p><span className="block font-serif font-bold text-[16px]" style={{ color: GREEN }}>Based in Varanasi</span><span className="block text-[12.5px] mt-0.5" style={{ color: MUTED }}>Born &amp; raised on the ghats</span></p>
@@ -167,14 +171,17 @@ export default function PrivateLuxury() {
           <p><span className="block font-serif font-bold text-[16px]" style={{ color: GREEN }}>Since 2012</span><span className="block text-[12.5px] mt-0.5" style={{ color: MUTED }}>Trusted by travellers worldwide</span></p>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="mx-auto px-3 sm:px-5 py-12 sm:py-14" style={{ maxWidth: 1400 }}>
         <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>— CURATED FOR YOU —</p>
         <h2 className="font-serif text-center leading-[1.1] mt-3" style={{ color: GREEN, fontSize: 'clamp(32px, 3.5vw, 52px)' }}>Everything, <span className="italic" style={{ color: GOLD }}>Taken Care Of</span></h2>
         <p className="text-center text-[15px] mt-3 max-w-2xl mx-auto" style={{ color: BODY }}>Four pillars of a seamless private journey through Kashi — designed around you, delivered with quiet luxury.</p>
         <div className="pl-pillars-grid mt-9" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 24 }}>
-          {pillars.map((p) => (
-            <Link key={p.title} href="/contact" aria-label={`Plan a private journey — ${p.title}`} className="group block bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300">
+          {pillars.map((p, i) => (
+            <Reveal key={p.title} delay={Math.min(i * 70, 350)} className="h-full">
+            <Link href="/contact" aria-label={`Plan a private journey — ${p.title}`} className="group h-full block bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300">
               <div className="relative overflow-hidden" style={{ height: 180 }}>
                 <Image src={p.image} alt={p.alt} fill className="object-cover group-hover:scale-105 transition duration-500" />
                 <span className="absolute w-11 h-11 rounded-full text-white flex items-center justify-center shadow-md" style={{ bottom: 12, left: 12, backgroundColor: GOLD }} aria-hidden="true">{p.icon}</span>
@@ -185,10 +192,13 @@ export default function PrivateLuxury() {
                 <p className="mt-4 text-[12px] font-semibold tracking-[0.14em]" style={{ color: GOLD_DARK }}>{p.foot} <span aria-hidden="true">→</span></p>
               </div>
             </Link>
+            </Reveal>
           ))}
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="mx-auto px-3 sm:px-5 pb-12" style={{ maxWidth: 1400 }}>
         <div className="pl-moments-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(12, minmax(0, 1fr))', gap: 24, alignItems: 'start' }}>
           <div style={{ gridColumn: '1 / span 3', gridRow: 1, minWidth: 0 }}>
@@ -204,7 +214,8 @@ export default function PrivateLuxury() {
 
           <div style={{ gridColumn: '1 / -1', gridRow: 2, minWidth: 0 }}>
             <div className="pl-pricing-grid grid grid-cols-1 sm:grid-cols-3" style={{ gap: 24, alignItems: 'stretch' }}>
-              <article className="bg-white rounded-2xl border shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300 p-6 flex flex-col" style={{ borderColor: LINE }}>
+              <Reveal className="h-full">
+              <article className="bg-white h-full rounded-2xl border shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300 p-6 flex flex-col" style={{ borderColor: LINE }}>
                 <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>STANDARD</p>
                 <p className="font-serif text-center text-5xl leading-none font-bold mt-3" style={{ color: GREEN }}>$179</p>
                 <p className="text-center text-[12.5px] mt-1" style={{ color: MUTED }}>/ person</p>
@@ -216,7 +227,9 @@ export default function PrivateLuxury() {
                 </ul>
                 <Link href="/contact" className="mt-6 inline-flex justify-center items-center min-h-[48px] border transition duration-300 hover:bg-[#0B3D2E] hover:text-white px-5 py-2.5 rounded-full font-semibold text-[14px]" style={{ borderColor: GREEN, color: GREEN }}>Select Standard</Link>
               </article>
-              <article className="relative rounded-2xl shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300 p-6 pt-14 flex flex-col text-white" style={{ backgroundColor: GREEN, boxShadow: '0 14px 40px rgba(11,61,46,0.25)' }}>
+              </Reveal>
+              <Reveal delay={70} className="h-full">
+              <article className="relative h-full rounded-2xl shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300 p-6 pt-14 flex flex-col text-white" style={{ backgroundColor: GREEN, boxShadow: '0 14px 40px rgba(11,61,46,0.25)' }}>
                 <span className="absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[12px] font-bold tracking-[0.16em] shadow" style={{ backgroundColor: GOLD, color: GREEN, whiteSpace: 'nowrap' }}>★ MOST POPULAR</span>
                 <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: PALE }}>PREMIUM</p>
                 <p className="font-serif text-center text-5xl leading-none font-bold mt-3">$279</p>
@@ -229,7 +242,9 @@ export default function PrivateLuxury() {
                 </ul>
                 <Link href="/contact" className="mt-6 inline-flex justify-center items-center min-h-[48px] transition duration-300 hover:brightness-110 px-5 py-2.5 rounded-full font-semibold text-[14px] shadow-lg" style={{ backgroundColor: GOLD, color: GREEN }}>Select Premium <span aria-hidden="true">→</span></Link>
               </article>
-              <article className="bg-white rounded-2xl border-2 shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300 p-6 flex flex-col" style={{ borderColor: GOLD }}>
+              </Reveal>
+              <Reveal delay={140} className="h-full">
+              <article className="bg-white h-full rounded-2xl border-2 shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300 p-6 flex flex-col" style={{ borderColor: GOLD }}>
                 <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>LUXURY</p>
                 <p className="font-serif text-center text-5xl leading-none font-bold mt-3" style={{ color: GREEN }}>$449</p>
                 <p className="text-center text-[12.5px] mt-1" style={{ color: MUTED }}>/ person</p>
@@ -241,14 +256,16 @@ export default function PrivateLuxury() {
                 </ul>
                 <Link href="/contact" className="mt-6 inline-flex justify-center items-center min-h-[48px] transition duration-300 hover:brightness-110 px-5 py-2.5 rounded-full font-semibold text-[14px] shadow-lg" style={{ backgroundColor: GOLD, color: GREEN }}>Select Luxury <span aria-hidden="true">→</span></Link>
               </article>
+              </Reveal>
             </div>
             <p className="text-center text-[12.5px] mt-5" style={{ color: MUTED }}>All tours include taxes, tolls &amp; driver allowance &nbsp;•&nbsp; Free cancellation 7 or more days before departure &nbsp;•&nbsp; Transparent pricing</p>
           </div>
 
           <div style={{ gridColumn: '4 / span 9', gridRow: 1, minWidth: 0, alignSelf: 'stretch' }}>
             <div className="pl-tiles-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 16, height: '100%' }}>
-              {tiles.map((t) => (
-                <Link key={t.title} href="/experience" className="group relative block rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300" style={{ height: 168 }}>
+              {tiles.map((t, i) => (
+                <Reveal key={t.title} delay={Math.min(i * 70, 350)} className="h-full">
+                <Link href="/experience" className="group relative block rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300" style={{ height: 168 }}>
                   <Image src={t.image} alt={t.alt} fill className="object-cover group-hover:scale-105 transition duration-500" />
                   <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.25), transparent)' }} />
                   <div className="absolute inset-x-0 bottom-0 p-4 text-white">
@@ -257,12 +274,15 @@ export default function PrivateLuxury() {
                     <p className="text-[12px] leading-snug text-white/85 mt-1">{t.desc}</p>
                   </div>
                 </Link>
+                </Reveal>
               ))}
             </div>
           </div>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="text-white" style={{ backgroundColor: GREEN }}>
         <div className="pl-cta-grid mx-auto px-3 sm:px-5 py-12 sm:py-14 gap-10 items-center" style={{ maxWidth: 1400, display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
           <div>
@@ -292,6 +312,7 @@ export default function PrivateLuxury() {
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   )
 }

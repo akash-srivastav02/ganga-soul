@@ -18,7 +18,7 @@ const trust = [
 
 const rows: { label: string; value: string; sub: string; icon: ReactNode; href?: string }[] = [
   { label: 'Email us', value: 'hello@soulofkashi.com', sub: 'We reply within 12 hours', href: 'mailto:hello@soulofkashi.com', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>) },
-  { label: 'WhatsApp', value: '+91 00000 00000', sub: 'Chat with us directly', href: 'https://wa.me/910000000000', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>) },
+  { label: 'WhatsApp', value: '+91 98765 43210', sub: 'Chat with us directly', href: 'https://wa.me/919876543210', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>) },
   { label: 'Our base in Varanasi', value: 'Varanasi, Uttar Pradesh, India', sub: 'Meet us at the ghats, over chai', icon: (<svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5"><path d="M12 22s-7-6-7-12a7 7 0 1 1 14 0c0 6-7 12-7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>) },
   { label: 'We are here', value: 'Every day, 9 am – 8 pm IST', sub: 'We are here every day', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>) },
 ]
@@ -110,7 +110,7 @@ export default function Contact() {
               <span className="text-[#B45A12] text-lg leading-none mt-0.5">•</span>
               <span><b className="block text-sm text-[#5E1414]">No payment now.</b><span className="text-xs text-[#6B5543]">Just share your dates — we will take care of the rest.</span></span>
             </div>
-            <a href="https://wa.me/910000000000" target="_blank" rel="noreferrer" className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-[15px] text-white shadow-lg transition duration-300 hover:brightness-110" style={{ backgroundColor: '#0B3D2E' }}>
+            <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-[15px] text-white shadow-lg transition duration-300 hover:brightness-110" style={{ backgroundColor: '#0B3D2E' }}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z" /></svg>
               Chat on WhatsApp
             </a>

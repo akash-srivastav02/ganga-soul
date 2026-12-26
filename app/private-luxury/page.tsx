@@ -85,7 +85,7 @@ const tiles = [
 
 const standardBullets = [
   'Private AC car (Innova)',
-  'Premium 4-star hotel',
+  '3-star hotel',
   'Personal English-speaking guide',
   'Customised itinerary',
   'Airport pickup & drop',
@@ -94,12 +94,22 @@ const standardBullets = [
 
 const premiumBullets = [
   'Private luxury car (Innova Crysta)',
-  '5-star riverfront hotel',
+  '4-star riverfront hotel',
   'Senior personal guide',
   'Customised itinerary + priority entries',
   'Sunrise boat & Ganga Aarti (private)',
   'Airport pickup & drop + refreshments',
   'Complimentary local SIM support',
+]
+
+const luxuryBullets = [
+  'Private chauffeur & luxury car',
+  '5-star stay with river view',
+  'Private expert guide & dedicated concierge',
+  'Customised itinerary + VIP entries',
+  'Luxury private sunrise boat',
+  'Ganga Aarti with VIP assistance',
+  'Premium meals & refreshments',
 ]
 
 export default function PrivateLuxury() {
@@ -193,11 +203,11 @@ export default function PrivateLuxury() {
           </div>
 
           <div style={{ gridColumn: '1 / -1', gridRow: 2, minWidth: 0 }}>
-            <div className="pl-pricing-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'stretch' }}>
+            <div className="pl-pricing-grid grid grid-cols-1 sm:grid-cols-3" style={{ gap: 24, alignItems: 'stretch' }}>
               <article className="bg-white rounded-2xl border shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300 p-6 flex flex-col" style={{ borderColor: LINE }}>
                 <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>STANDARD</p>
                 <p className="font-serif text-center text-5xl leading-none font-bold mt-3" style={{ color: GREEN }}>$179</p>
-                <p className="text-center text-[12.5px] mt-1" style={{ color: MUTED }}>/ person / day</p>
+                <p className="text-center text-[12.5px] mt-1" style={{ color: MUTED }}>/ person</p>
                 <p className="text-center font-serif italic text-[15px] mt-2" style={{ color: GREEN }}>Comfortable &amp; thoughtful</p>
                 <ul className="mt-5 space-y-2 text-[13.5px] flex-1" style={{ color: '#3A2E22', minHeight: 190 }}>
                   {standardBullets.map((b) => (
@@ -210,7 +220,7 @@ export default function PrivateLuxury() {
                 <span className="absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[12px] font-bold tracking-[0.16em] shadow" style={{ backgroundColor: GOLD, color: GREEN, whiteSpace: 'nowrap' }}>★ MOST POPULAR</span>
                 <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: PALE }}>PREMIUM</p>
                 <p className="font-serif text-center text-5xl leading-none font-bold mt-3">$279</p>
-                <p className="text-center text-[12.5px] mt-1 text-white/85">/ person / day</p>
+                <p className="text-center text-[12.5px] mt-1 text-white/85">/ person</p>
                 <p className="text-center font-serif italic text-[15px] mt-2" style={{ color: PALE2 }}>Our most loved experience</p>
                 <ul className="mt-5 space-y-2 text-[13.5px] text-white/90 flex-1" style={{ minHeight: 190 }}>
                   {premiumBullets.map((b) => (
@@ -218,6 +228,18 @@ export default function PrivateLuxury() {
                   ))}
                 </ul>
                 <Link href="/contact" className="mt-6 inline-flex justify-center items-center min-h-[48px] transition duration-300 hover:brightness-110 px-5 py-2.5 rounded-full font-semibold text-[14px] shadow-lg" style={{ backgroundColor: GOLD, color: GREEN }}>Select Premium <span aria-hidden="true">→</span></Link>
+              </article>
+              <article className="bg-white rounded-2xl border-2 shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300 p-6 flex flex-col" style={{ borderColor: GOLD }}>
+                <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>LUXURY</p>
+                <p className="font-serif text-center text-5xl leading-none font-bold mt-3" style={{ color: GREEN }}>$449</p>
+                <p className="text-center text-[12.5px] mt-1" style={{ color: MUTED }}>/ person</p>
+                <p className="text-center font-serif italic text-[15px] mt-2" style={{ color: GREEN }}>The finest of Kashi</p>
+                <ul className="mt-5 space-y-2 text-[13.5px] flex-1" style={{ color: '#3A2E22', minHeight: 190 }}>
+                  {luxuryBullets.map((b) => (
+                    <li key={b} className="flex gap-2"><span className="font-bold" style={{ color: GOLD_DARK }} aria-hidden="true">✓</span><span>{b}</span></li>
+                  ))}
+                </ul>
+                <Link href="/contact" className="mt-6 inline-flex justify-center items-center min-h-[48px] transition duration-300 hover:brightness-110 px-5 py-2.5 rounded-full font-semibold text-[14px] shadow-lg" style={{ backgroundColor: GOLD, color: GREEN }}>Select Luxury <span aria-hidden="true">→</span></Link>
               </article>
             </div>
             <p className="text-center text-[12.5px] mt-5" style={{ color: MUTED }}>All tours include taxes, tolls &amp; driver allowance &nbsp;•&nbsp; Free cancellation 7 or more days before departure &nbsp;•&nbsp; Transparent pricing</p>

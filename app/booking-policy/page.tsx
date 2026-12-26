@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import Reveal from '@/components/Reveal'
 
 export const metadata = {
   title: 'Booking & Cancellation Policy | Soul of Kashi, Varanasi',
@@ -26,7 +25,6 @@ const tiers = [
 export default function BookingPolicy() {
   return (
     <div className="overflow-x-clip" style={{ backgroundColor: CREAM, color: INK }}>
-      <Reveal>
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/booking-hero-ganges-temple.jpg" alt="The Ganges at dawn with a temple silhouette on the far bank" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -48,17 +46,14 @@ export default function BookingPolicy() {
           </div>
         </div>
       </section>
-      </Reveal>
 
-      <Reveal>
       <section className="mx-auto px-3 sm:px-5 py-12 sm:py-14" style={{ maxWidth: 1400 }}>
         <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>— PLEASE READ BEFORE YOU BOOK —</p>
         <h2 className="font-serif text-center mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Our Policy <span className="italic" style={{ color: GOLD }}>at a Glance</span></h2>
         <p className="text-center mt-3 text-sm" style={{ color: BODY }}>Simple, transparent terms designed around your travel experience in Kashi.</p>
 
         <div className="grid lg:grid-cols-3 gap-5 mt-10">
-          <Reveal className="h-full">
-          <div className="rounded-2xl border p-6 sm:p-7 h-full shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
+          <div className="rounded-2xl border p-6 sm:p-7 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
             <div className="flex items-center gap-4">
               <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><rect x="3.5" y="5" width="17" height="16" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M9 15.5l2 2 4-4.5" /></svg></span>
               <h3 className="font-serif text-[24px]" style={{ color: GREEN }}>How to Book</h3>
@@ -70,9 +65,8 @@ export default function BookingPolicy() {
             </ol>
             <p className="mt-6 rounded-full px-4 py-2 text-[13px] text-center" style={{ backgroundColor: '#F3EAD2', color: BODY }}>Your dates are held for 48 hours while we confirm availability.</p>
           </div>
-          </Reveal>
-          <Reveal delay={70} className="h-full">
-          <div className="rounded-2xl border p-6 sm:p-7 h-full shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
+
+          <div className="rounded-2xl border p-6 sm:p-7 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
             <div className="flex items-center gap-4">
               <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="M2.5 10h19M6.5 15h4" /></svg></span>
               <h3 className="font-serif text-[24px]" style={{ color: GREEN }}>Payment Methods</h3>
@@ -89,9 +83,8 @@ export default function BookingPolicy() {
               ))}
             </p>
           </div>
-          </Reveal>
-          <Reveal delay={140} className="h-full">
-          <div className="rounded-2xl border p-6 sm:p-7 h-full shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
+
+          <div className="rounded-2xl border p-6 sm:p-7 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
             <div className="flex items-center gap-4">
               <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" /><path d="M3.5 4.5v4.4h4.4M12 8v4l2.8 1.8" /></svg></span>
               <h3 className="font-serif text-[24px]" style={{ color: GREEN }}>Cancellation &amp; Refunds</h3>
@@ -110,12 +103,10 @@ export default function BookingPolicy() {
             </div>
             <p className="mt-5 text-[13px] leading-relaxed" style={{ color: BODY }}>Refunds are processed within 7–10 business days to the original payment method.</p>
           </div>
-          </Reveal>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-5 mt-5">
-          <Reveal className="h-full">
-          <div className="rounded-2xl border p-6 sm:p-7 h-full shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
+          <div className="rounded-2xl border p-6 sm:p-7 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
             <div className="flex items-center gap-4">
               <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M4 20h4.5L20 8.5a2.1 2.1 0 0 0-3-3L5.5 17 4 20Z" /><path d="M14.5 6.5l3 3" /></svg></span>
               <h3 className="font-serif text-[24px]" style={{ color: GREEN }}>Changes to Your Booking</h3>
@@ -127,9 +118,8 @@ export default function BookingPolicy() {
             </ul>
             <p className="mt-5 text-[13.5px]" style={{ color: BODY }}>We will always do our best to accommodate your plans.</p>
           </div>
-          </Reveal>
-          <Reveal delay={70} className="h-full">
-          <div className="rounded-2xl border p-6 sm:p-7 h-full shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
+
+          <div className="rounded-2xl border p-6 sm:p-7 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
             <div className="flex items-center gap-4">
               <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full" style={{ backgroundColor: '#F3EAD2', color: GOLD_DARK }} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M12 3v2M5.6 5.6l1.4 1.4M18.4 5.6 17 7" /><path d="M7 17.5h10a3.5 3.5 0 0 0 .6-6.9 4.5 4.5 0 0 0-8.7-1.2A3 3 0 0 0 7 17.5Z" /></svg></span>
               <h3 className="font-serif text-[24px]" style={{ color: GREEN }}>Weather &amp; Safety</h3>
@@ -142,8 +132,7 @@ export default function BookingPolicy() {
             </ul>
             <p className="mt-5 rounded-full px-4 py-2 text-[13px] text-center" style={{ backgroundColor: '#EAF3EC', color: BODY }}>River conditions may change due to monsoon or festivals.</p>
           </div>
-          </Reveal>
-          <Reveal delay={140} className="h-full">
+
           <div className="group relative overflow-hidden rounded-2xl shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ minHeight: 280 }}>
             <Image src="/images/home-devotion.jpg" alt="Devotees in prayer on the ghats at dusk" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" />
             <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.15) 55%, transparent)' }} />
@@ -152,10 +141,8 @@ export default function BookingPolicy() {
               <p className="mt-3 text-[12px] tracking-[0.28em] text-white/80">— SOUL OF KASHI</p>
             </div>
           </div>
-          </Reveal>
         </div>
 
-        <Reveal>
         <div className="mt-5 rounded-2xl border px-6 sm:px-8 py-6 shadow-lg" style={{ backgroundColor: CARD, borderColor: LINE }}>
           <p className="tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>GOOD TO KNOW</p>
           <div className="grid sm:grid-cols-3 gap-4 mt-4">
@@ -164,10 +151,8 @@ export default function BookingPolicy() {
             <p className="text-[14px] leading-relaxed" style={{ color: BODY }}><span className="font-semibold" style={{ color: GREEN }}>Refunds in 7–10 days.</span> Refunds are processed within 7–10 business days to the original payment method.</p>
           </div>
         </div>
-        </Reveal>
 
       </section>
-      </Reveal>
     </div>
   )
 }

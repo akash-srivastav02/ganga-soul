@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { experiences as exps } from '@/data/experiences'
-import Reveal from '@/components/Reveal'
 
 export const metadata = {
   title: 'Spiritual Experiences | Soul of Kashi, Varanasi',
@@ -111,7 +110,6 @@ function noOrphan(t: string) {
 export default function Experience() {
   return (
     <div className="bg-[#FFF8E7] text-[#2b2118] overflow-x-clip">
-      <Reveal>
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <Image src="/images/experience-hero.jpg" alt="Sunrise boat ride on the Ganga in Varanasi" fill priority sizes="100vw" className="object-cover object-[72%_center]" />
@@ -153,13 +151,11 @@ export default function Experience() {
           </div>
         </div>
       </section>
-      </Reveal>
 
       <div className="mx-auto flex max-w-7xl justify-end px-4 pt-5 text-sm md:px-8">
         <a href="#exp-01" className="text-[#7a6753] transition hover:text-[#7B1E1E]">Scroll to explore <span className="text-[#E67E22]" aria-hidden="true">↓</span></a>
       </div>
 
-      <Reveal>
       <nav aria-label="Experiences" className="relative mx-auto max-w-7xl px-4 pt-5 md:px-8">
         <span className="pointer-events-none absolute right-4 top-5 bottom-3 z-10 w-14 lg:hidden" style={{ background: 'linear-gradient(to right, rgba(255,248,231,0), #FFF8E7 75%)' }} aria-hidden="true" />
         <span className="pointer-events-none absolute right-4 top-5 z-20 text-[12px] font-bold lg:hidden" style={{ color: '#D96C06' }} aria-hidden="true">Scroll →</span>
@@ -179,15 +175,13 @@ export default function Experience() {
           ))}
         </div>
       </nav>
-      </Reveal>
 
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-10 md:px-8 lg:space-y-16">
         {exps.map((e, i) => {
           const x = extra[e.slug]
           const imageRight = i % 2 === 0
           return (
-            <Reveal key={e.slug} delay={Math.min(i * 70, 350)}>
-            <section id={`exp-${e.n}`} className="grid scroll-mt-28 items-center gap-7 lg:grid-cols-12 lg:gap-10">
+            <section key={e.slug} id={`exp-${e.n}`} className="grid scroll-mt-28 items-center gap-7 lg:grid-cols-12 lg:gap-10">
               <div className={`lg:col-span-5 ${imageRight ? '' : 'lg:order-2'}`}>
                 <p className="flex items-center gap-2 text-xs font-bold tracking-[0.28em] text-[#D96C06]">
                   {e.n} — {e.tag}
@@ -248,12 +242,10 @@ export default function Experience() {
                 </Link>
               </div>
             </section>
-            </Reveal>
           )
         })}
       </div>
 
-      <Reveal>
       <section className="relative overflow-hidden bg-[#6d1616] text-white">
         <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-7 px-4 py-12 md:px-8">
           <div className="max-w-2xl min-w-0">
@@ -268,7 +260,6 @@ export default function Experience() {
           </div>
         </div>
       </section>
-      </Reveal>
     </div>
   )
 }

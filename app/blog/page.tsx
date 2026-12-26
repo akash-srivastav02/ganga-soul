@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import NewsletterForm from './NewsletterForm'
-import Reveal from '@/components/Reveal'
 
 export const metadata = {
   title: 'Travel Blog | Soul of Kashi, Varanasi',
@@ -44,7 +43,6 @@ const posts: Post[] = [
 export default function Blog() {
   return (
     <div className="overflow-x-clip" style={{ backgroundColor: CREAM, color: INK }}>
-      <Reveal>
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/blog-hero-old-city.jpg" alt="The old city's lanes, alive at dusk in Varanasi" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -73,9 +71,7 @@ export default function Blog() {
           <p className="text-[12px] mt-0.5" style={{ color: MUTED }}>Varanasi, at dusk</p>
         </div>
       </section>
-      </Reveal>
 
-      <Reveal>
       <section className="mx-auto px-3 sm:px-5 pt-12 sm:pt-14" style={{ maxWidth: 1400 }}>
         <article className="group grid lg:grid-cols-2 overflow-hidden rounded-2xl border shadow-lg transition duration-300 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
           <div className="relative overflow-hidden" style={{ minHeight: 320 }}>
@@ -93,9 +89,7 @@ export default function Blog() {
           </div>
         </article>
       </section>
-      </Reveal>
 
-      <Reveal>
       <section className="mx-auto px-3 sm:px-5 pt-12 sm:pt-14 pb-8 sm:pb-10" style={{ maxWidth: 1400 }}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -105,7 +99,7 @@ export default function Blog() {
           </div>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
-          {posts.map((p, i) => {
+          {posts.map((p) => {
             const body = (
               <>
                 <div className="relative overflow-hidden" style={{ height: 200 }}>
@@ -120,27 +114,19 @@ export default function Blog() {
               </>
             )
             return p.href ? (
-              <Reveal key={p.title} delay={Math.min(i * 70, 350)} className="h-full">
-              <Link href={p.href} className="group h-full block overflow-hidden rounded-2xl border shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>{body}</Link>
-              </Reveal>
+              <Link key={p.title} href={p.href} className="group block overflow-hidden rounded-2xl border shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>{body}</Link>
             ) : (
-              <Reveal key={p.title} delay={Math.min(i * 70, 350)} className="h-full">
-              <article className="group h-full overflow-hidden rounded-2xl border shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>{body}</article>
-              </Reveal>
+              <article key={p.title} className="group overflow-hidden rounded-2xl border shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>{body}</article>
             )
           })}
-          <Reveal delay={350} className="h-full">
-          <Link href="/contact" className="group h-full overflow-hidden rounded-2xl border shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-center p-6" style={{ backgroundColor: GREEN, borderColor: GREEN }}>
+          <Link href="/contact" className="group overflow-hidden rounded-2xl border shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-center p-6" style={{ backgroundColor: GREEN, borderColor: GREEN }}>
             <p className="font-serif text-[24px] leading-snug" style={{ color: '#FFF8EC' }}>Not sure where to begin?</p>
             <p className="mt-3 text-[14px] leading-relaxed" style={{ color: 'rgba(255,248,236,0.85)' }}>Tell us your dates and interests — a local expert will shape a journey around the places that move you.</p>
             <p className="mt-5 font-semibold text-[15px]" style={{ color: GOLD }}>Talk to a Local Expert <span aria-hidden="true">→</span></p>
           </Link>
-          </Reveal>
         </div>
       </section>
-      </Reveal>
 
-      <Reveal>
       <section className="mx-auto px-3 sm:px-5 pb-12 sm:pb-14" style={{ maxWidth: 1400 }}>
         <div className="rounded-2xl border px-6 sm:px-10 py-8 sm:py-10 shadow-lg" style={{ backgroundColor: CARD, borderColor: LINE }}>
           <h2 className="font-serif" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Stay <span className="italic" style={{ color: GOLD }}>Inspired</span></h2>
@@ -150,7 +136,6 @@ export default function Blog() {
           </div>
         </div>
       </section>
-      </Reveal>
     </div>
   )
 }

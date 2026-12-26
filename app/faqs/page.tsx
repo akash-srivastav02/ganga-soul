@@ -3,7 +3,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { faqs as siteFaqs } from '@/data/faqs'
-import Reveal from '@/components/Reveal'
 
 const GREEN = '#0B3D2E'
 const GOLD = '#C9A24B'
@@ -53,7 +52,6 @@ export default function Faqs() {
   })
   return (
     <div className="overflow-x-clip" style={{ backgroundColor: CREAM, color: INK }}>
-      <Reveal>
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/faqs-hero-ganges-dawn.jpg" alt="The Ganges at dawn, mist over the water and temple silhouettes on the far bank" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -74,9 +72,7 @@ export default function Faqs() {
           </div>
         </div>
       </section>
-      </Reveal>
 
-      <Reveal>
       <section className="mx-auto px-3 sm:px-5 py-12 sm:py-14" style={{ maxWidth: 1000 }}>
         <p className="text-sm leading-relaxed mb-6" style={{ color: BODY }}>Browse all the questions below, or search for one word — booking, tours, payments, safety — and jump straight to the answer.</p>
         <div className="flex gap-2 rounded-full border bg-white px-5 py-2 shadow-lg" style={{ borderColor: LINE }}>
@@ -92,12 +88,11 @@ export default function Faqs() {
           <p className="mt-10 text-[15px]" style={{ color: BODY }}>No questions match your search. Try different words, or <Link href="/contact" className="font-semibold underline" style={{ color: GREEN }}>ask our team</Link>.</p>
         ) : (
           <div className="mt-8 space-y-3">
-            {shown.map((f, fi) => {
+            {shown.map((f) => {
               const idx = allFaqs.indexOf(f)
               const isOpen = open === idx
               return (
-                <Reveal key={f.q} delay={Math.min(fi * 70, 350)}>
-                <div className="rounded-2xl border shadow-lg overflow-hidden" style={{ backgroundColor: CARD, borderColor: isOpen ? GOLD : LINE }}>
+                <div key={f.q} className="rounded-2xl border shadow-lg overflow-hidden" style={{ backgroundColor: CARD, borderColor: isOpen ? GOLD : LINE }}>
                   <button onClick={() => setOpen(isOpen ? null : idx)} className="w-full flex items-center gap-4 text-left px-5 sm:px-6 py-4 sm:py-5 cursor-pointer" aria-expanded={isOpen}>
                     <span className="font-serif font-bold text-[15px] shrink-0" style={{ color: GOLD_DARK }}>{String(idx + 1).padStart(2, '0')}</span>
                     <span className="flex-1 font-serif font-bold text-[17px] sm:text-[19px] leading-snug" style={{ color: GREEN }}>{f.q}</span>
@@ -107,7 +102,6 @@ export default function Faqs() {
                     <p className="px-5 sm:px-6 pb-5 sm:pb-6 pl-[52px] sm:pl-[60px] text-[14.5px] leading-relaxed" style={{ color: BODY }}>{f.a}</p>
                   )}
                 </div>
-                </Reveal>
               )
             })}
           </div>
@@ -115,7 +109,6 @@ export default function Faqs() {
         <p className="mt-6 text-[13px]" style={{ color: MUTED }}>Showing {shown.length} of {allFaqs.length} questions</p>
 
       </section>
-      </Reveal>
     </div>
   )
 }

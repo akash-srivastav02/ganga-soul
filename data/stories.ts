@@ -20,7 +20,7 @@ export const stories = [
     name: 'Claire Dubois',
     city: 'Paris, France',
     trip: '5-Day Varanasi, Ayodhya & Lucknow',
-    quote: 'Ganga Soul understood the soul of the place. It was spiritual, unhurried and deeply moving from start to finish.',
+    quote: 'Soul of Kashi understood the soul of the place. It was spiritual, unhurried and deeply moving from start to finish.',
     image: '/images/mirzapur.jpg',
   },
   {

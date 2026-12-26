@@ -54,7 +54,7 @@ export default function Home() {
             <span className="h-px w-5 sm:w-8 shrink-0 bg-white/70" /> VARANASI <span className="text-[#F2A65A]">•</span> ALONG THE GANGES <span className="h-px w-5 sm:w-8 shrink-0 bg-white/70" />
           </p>
           <h1 className="font-serif italic font-medium text-[40px] min-[400px]:text-[46px] leading-[1.05] sm:text-[72px] lg:text-[92px] mt-5 drop-shadow-lg max-w-full break-words">
-            Varanasi,<br />felt not just seen
+            Varanasi,<br /><span style={{ color: '#F09A4A' }}>felt</span> not just seen
           </h1>
           <div className="mt-4 flex items-center gap-3 text-[#F2C48D]" aria-hidden="true">
             <span className="h-px w-16 bg-[#F2C48D]/70" /><span className="text-lg leading-none">•</span><span className="h-px w-16 bg-[#F2C48D]/70" />
@@ -66,9 +66,9 @@ export default function Home() {
             <Link href="/itinerary" className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-3 bg-[#C9A24B] hover:brightness-110 transition px-6 sm:px-7 py-3.5 rounded-full font-semibold text-[15px] text-[#0B3D2E] shadow-lg shadow-black/25 text-center">
               Explore Journeys <span aria-hidden="true">→</span>
             </Link>
-            <Link href="/gallery" className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-3 border border-white/80 hover:bg-white/10 transition px-6 sm:px-7 py-3.5 rounded-full font-semibold text-[15px] backdrop-blur-sm text-center">
+            <a href="https://www.youtube.com/watch?v=lQWrxP3Ol-k" target="_blank" rel="noopener noreferrer" className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-3 border border-white/80 hover:bg-white/10 transition px-6 sm:px-7 py-3.5 rounded-full font-semibold text-[15px] backdrop-blur-sm text-center">
               Watch Our Films
-            </Link>
+            </a>
           </div>
 
           <div className="mt-auto pt-10 sm:pt-14 flex flex-col items-stretch gap-6 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-8 max-w-full min-w-0">

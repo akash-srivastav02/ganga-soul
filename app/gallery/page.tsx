@@ -38,8 +38,8 @@ const items: Item[] = [
   { image: '/images/bharat-mata.jpg', alt: 'Bharat Mata Temple in Varanasi', tag: 'TEMPLES', category: 'Temples', title: 'Bharat Mata Temple', place: 'Bharat Mata Mandir, Varanasi' },
   { image: '/images/durga-temple.jpg', alt: 'Durga Temple in Varanasi', tag: 'TEMPLES', category: 'Temples', title: 'Durga Temple', place: 'Durga Kund, Varanasi' },
   { image: '/images/food-lassi.jpg', alt: 'A thick lassi in a clay cup', tag: 'FOOD', category: 'Food', title: 'Street Food of Kashi', place: 'Lassi, Kachori & Kulhad Chai — Street Food of Kashi' },
-  { image: '/images/home-stillness.jpg', alt: 'Quiet morning stillness on the ghats', tag: 'FILM', category: 'Boat Rides', title: 'Sunrise on the Ganges', place: 'Watch the film — 2:14', video: true, duration: '2:14', href: '/experience/sunrise-boat-ride' },
-  { image: '/images/about-priests.jpg', alt: 'Priests preparing for the evening aarti', tag: 'FILM', category: 'Aarti', title: 'Evening Aarti at Dashashwamedh', place: 'Watch the film — 3:40', video: true, duration: '3:40', href: '/experience/evening-ganga-aarti' },
+  { image: '/images/home-stillness.jpg', alt: 'Quiet morning stillness on the ghats', tag: 'FILM', category: 'Boat Rides', title: 'Sunrise on the Ganges', place: 'Watch the film', video: true, href: 'https://www.youtube.com/watch?v=lQWrxP3Ol-k' },
+  { image: '/images/about-priests.jpg', alt: 'Priests preparing for the evening aarti', tag: 'AARTI', category: 'Aarti', title: 'Evening Aarti at Dashashwamedh', place: 'Dashashwamedh Ghat, Varanasi', href: '/experience/evening-ganga-aarti' },
   { image: '/images/kedar-ghat.jpg', alt: 'Kedar Ghat in the southern ghats', tag: 'GHATS', category: 'Ghats', title: 'Kedar Ghat', place: 'Southern Ghats, Varanasi' },
   { image: '/images/vt-bhu-temple.jpg', alt: 'Vishwanath Temple on the BHU campus', tag: 'TEMPLES', category: 'Temples', title: 'Vishwanath Temple, BHU', place: 'BHU Campus, Varanasi' },
   { image: '/images/alamgir-mosque.jpg', alt: 'Alamgir Mosque above Panchganga Ghat', tag: 'HERITAGE', category: 'Other', title: 'Alamgir Mosque', place: 'Panchganga Ghat, Varanasi', pos: 'center 30%' },
@@ -69,12 +69,12 @@ export default function Gallery() {
             <h1 className="font-serif mt-5" style={{ color: GREEN, fontSize: 'clamp(40px, 4.5vw, 64px)', lineHeight: 1.05 }}>Gallery &amp; <br /><span className="italic" style={{ color: GOLD }}>Travel Videos</span></h1>
             <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed" style={{ color: BODY }}>Moments from the ghats, temples and timeless lanes of Kashi — captured in light, prayer and stillness.</p>
             <div className="flex flex-col gap-3 mt-7 sm:flex-row sm:flex-wrap">
-              <Link href="/experience/sunrise-boat-ride" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Watch Our Film <span className="text-white/80 text-[13px]">2:14 min</span></Link>
+              <a href="https://www.youtube.com/watch?v=lQWrxP3Ol-k" target="_blank" rel="noopener noreferrer" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Watch Our Film</a>
               <Link href="/itinerary" className="inline-flex w-full justify-center sm:w-auto min-h-[48px] items-center gap-2 border transition duration-300 hover:bg-white px-6 py-3 rounded-full font-semibold text-[15px]" style={{ borderColor: 'rgba(11,61,46,0.4)', color: GREEN, backgroundColor: '#FFFDF7' }}>Explore Journeys <span aria-hidden="true">→</span></Link>
             </div>
             <div className="flex flex-wrap gap-x-6 mt-8 pt-6 border-t text-[12.5px]" style={{ rowGap: 12, borderColor: 'rgba(11,61,46,0.1)', color: BODY }}>
               <p><span className="font-bold" style={{ color: GREEN }}>15 Moments</span><br />Photos &amp; films from Kashi</p>
-              <p><span className="font-bold" style={{ color: GREEN }}>2 Films</span><br />Sunrise boat &amp; evening aarti</p>
+              <p><span className="font-bold" style={{ color: GREEN }}>1 Film</span><br />Sunrise boat on the Ganga</p>
               <p><span className="font-bold" style={{ color: GREEN }}>5 Categories</span><br />Ghats, temples, food &amp; more</p>
             </div>
           </div>
@@ -120,13 +120,13 @@ export default function Gallery() {
               </>
             )
             return item.href ? (
-              <Link key={item.title} href={item.href} className="group relative block overflow-hidden rounded-2xl shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ height: 320 }}>{inner}</Link>
+              <Link key={item.title} href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined} className="group relative block overflow-hidden rounded-2xl shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ height: 320 }}>{inner}</Link>
             ) : (
               <div key={item.title} className="group relative overflow-hidden rounded-2xl shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ height: 320 }}>{inner}</div>
             )
           })}
         </div>
-        <p className="text-center mt-10 tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>— FILMS FROM THE JOURNEY —</p>
+        <p className="text-center mt-10 tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>— MOMENTS FROM THE JOURNEY —</p>
         <p className="text-center mt-3 text-sm" style={{ color: BODY }}>Want to see it for yourself? The sunrise boat and the evening aarti are part of every Soul of Kashi journey.</p>
         <div className="text-center mt-5">
           <Link href="/itinerary" className="inline-flex min-h-[48px] items-center gap-2 transition duration-300 hover:brightness-110 text-white px-6 py-3 rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>See the Journeys <span aria-hidden="true">→</span></Link>

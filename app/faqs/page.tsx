@@ -52,7 +52,6 @@ export default function Faqs() {
   })
   return (
     <div className="overflow-x-clip" style={{ backgroundColor: CREAM, color: INK }}>
-      {/* HERO — blended like the Experience page */}
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/faqs-hero-ganges-dawn.jpg" alt="The Ganges at dawn, mist over the water and temple silhouettes on the far bank" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -74,7 +73,6 @@ export default function Faqs() {
         </div>
       </section>
 
-      {/* SEARCH + CATEGORIES + ACCORDION */}
       <section className="mx-auto px-3 sm:px-5 py-12 sm:py-14" style={{ maxWidth: 1000 }}>
         <p className="text-sm leading-relaxed mb-6" style={{ color: BODY }}>Browse all the questions below, or search for one word — booking, tours, payments, safety — and jump straight to the answer.</p>
         <div className="flex gap-2 rounded-full border bg-white px-5 py-2 shadow-lg" style={{ borderColor: LINE }}>

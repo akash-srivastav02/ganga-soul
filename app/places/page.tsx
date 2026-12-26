@@ -6,7 +6,6 @@ import { places } from '@/data/places'
 
 const cats = ['All', 'Ghats', 'Temples', 'Sarnath', 'Other', 'Expansion']
 
-// Guest-friendly names for the internal category values.
 const catLabel: Record<string, string> = { Other: 'More to See', Expansion: 'Beyond Varanasi' }
 
 const locationLine: Record<string, string> = {
@@ -60,7 +59,6 @@ export default function Places() {
 
   return (
     <div className="bg-[#FFF8E7] overflow-x-clip">
-      {/* Hero */}
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8E7' }}>
         <div className="absolute inset-0">
           <Image src="/images/places-header.jpg" alt="Varanasi ghats at sunset" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -89,7 +87,6 @@ export default function Places() {
         </div>
       </section>
 
-      {/* Filters */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-4">
           <div className="flex gap-2 sm:gap-2.5 flex-wrap min-w-0" role="group" aria-label="Filter places by category">
@@ -119,7 +116,6 @@ export default function Places() {
         <p className="text-sm text-[#8A6D4F] mt-4">{shown.length} {shown.length === 1 ? 'place' : 'places'} to explore{cat !== 'All' ? ` in ${catLabel[cat] || cat}` : ''}</p>
       </section>
 
-      {/* Cards */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {shown.map((place) => (
@@ -147,7 +143,6 @@ export default function Places() {
         {shown.length === 0 && <p className="py-10 text-[#6B5138]">No place answers to that name yet — try another category, or let the search rest.</p>}
       </section>
 
-      {/* Bottom CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-14 pt-2">
         <div className="relative bg-[#FDF0D2] border border-[#EAD9B8] rounded-[1.75rem] px-5 py-7 sm:px-10 sm:py-8 flex flex-col items-start sm:flex-row sm:flex-wrap sm:items-center gap-5 sm:gap-6 overflow-hidden">
           <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#7B1E1E] text-[#F5C97B] flex items-center justify-center shrink-0 shadow"><Icon d={paths.lotus} className="w-8 h-8 sm:w-9 sm:h-9" /></span>

@@ -24,10 +24,8 @@ const locationLine: Record<string, string> = {
   'kedar-ghat': 'Southern Ghats, Varanasi',
 }
 
-// Guest-friendly names for the internal category values.
 const catLabel: Record<string, string> = { Other: 'More to See', Expansion: 'Beyond Varanasi' }
 
-// Unique supporting images (none of these is any place's own hero image)
 const momentsPool = [
   { src: '/images/evening-ghat.jpg', caption: 'Evening light on the ghats' },
   { src: '/images/boat-ride.jpg', caption: 'On the river at dusk' },
@@ -111,7 +109,6 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
         </nav>
       </div>
 
-      {/* Hero */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
         <div className="relative h-[600px] sm:h-[540px] rounded-[1.75rem] overflow-hidden shadow-xl">
           <Image src={place.image} alt={place.name} fill className="object-cover" priority sizes="100vw" />
@@ -132,7 +129,6 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-10 lg:gap-12 items-start">
-        {/* Left column */}
         <div className="min-w-0">
           <p className="tracking-[0.3em] text-xs font-semibold text-[#B85C0E]">THE PLACE</p>
           <h2 className="text-[2rem] sm:text-5xl leading-tight mt-3 text-[#2A1D16] break-words">What {place.name} is,<br /><span className="italic text-[#7B1E1E]">and what it asks of you.</span></h2>
@@ -193,7 +189,6 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
           </div>
         </div>
 
-        {/* Sidebar */}
         <aside className="space-y-7 lg:sticky lg:top-24 min-w-0 w-full">
           <div className="bg-[#FFFDF6] border border-[#EAD9B8] rounded-[1.35rem] p-5 sm:p-6 shadow-sm">
             <h3 className="flex items-center gap-2.5 text-xl text-[#5E1414]"><span className="text-[#B85C0E]"><Icon d={paths.leaf} className="w-5 h-5" /></span>Good to know</h3>

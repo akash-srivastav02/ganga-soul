@@ -7,7 +7,6 @@ import { stories } from '@/data/stories'
 const AUTO_MS = 5000
 
 export default function StoriesCarousel() {
-  // Start on the middle review, matching the original design.
   const [active, setActive] = useState(1)
   const [paused, setPaused] = useState(false)
   const touchX = useRef<number | null>(null)
@@ -20,7 +19,6 @@ export default function StoriesCarousel() {
   const next = useCallback(() => go(active + 1), [active, go])
   const prev = useCallback(() => go(active - 1), [active, go])
 
-  // Auto-advance; pauses on hover/focus/touch and for reduced-motion users.
   useEffect(() => {
     if (paused || total < 2) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -30,7 +28,6 @@ export default function StoriesCarousel() {
     return () => clearInterval(id)
   }, [paused, total, active])
 
-  // Rotate so the active review sits in the featured centre slot.
   const ordered = [0, 1, 2].map((offset) => {
     const index = (((active - 1 + offset) % total) + total) % total
     return { story: stories[index], index, featured: offset === 1 }

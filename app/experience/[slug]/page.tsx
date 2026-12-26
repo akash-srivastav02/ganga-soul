@@ -14,8 +14,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: `${exp.title} — Experience Varanasi | Soul of Kashi`, description: exp.desc }
 }
 
-// Hero photo overrides: the sunrise boat ride's photo in the data is a boatman
-// close-up, so the hero uses a ghats-at-dawn photo instead.
 const heroImage: Record<string, string> = {
   'sunrise-boat-ride': '/images/gallery-hero-ghats-dawn.jpg',
 }
@@ -25,8 +23,6 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ s
   const exp = experiences.find((e) => e.slug === slug)
   if (!exp) notFound()
   const others = experiences.filter((e) => e.slug !== slug)
-  // Ramnagar Fort is not on the sunrise boat route; Dashashwamedh Ghat is
-  // already in the sunrise list, so the fort is dropped rather than duplicated.
   const related = exp.slug === 'sunrise-boat-ride'
     ? exp.relatedPlaces.filter((r) => r.slug !== 'ramnagar-fort')
     : exp.relatedPlaces

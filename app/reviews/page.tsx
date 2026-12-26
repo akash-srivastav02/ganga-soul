@@ -31,11 +31,8 @@ const reviews = [
 export default function Reviews() {
   return (
     <div className="overflow-x-clip" style={{ backgroundColor: CREAM, color: INK }}>
-      {/* Responsive stacking for the rating summary: desktop is a 5-column row,
-          below lg the blocks stack in one column. */}
       <style>{`@media (max-width: 1023px) { .rv-summary-grid { grid-template-columns: 1fr !important; } }`}</style>
 
-      {/* HERO — blended like the Experience page */}
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/reviews-hero-sunrise-boat.jpg" alt="A wooden boat carrying travellers on the Ganges at sunrise, ghats glowing in the morning light" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -68,11 +65,8 @@ export default function Reviews() {
         </div>
       </section>
 
-      {/* RATING SUMMARY — animated: numbers count up and bars grow when the
-          strip scrolls into view (see RatingSummary.tsx). */}
       <RatingSummary />
 
-      {/* TRAVELLER STORIES */}
       <section id="stories" className="mx-auto px-3 sm:px-5 pb-12 sm:pb-14" style={{ maxWidth: 1400 }}>
         <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>— TRAVELLER STORIES —</p>
         <h2 className="font-serif text-center mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Loved by travellers <span className="italic" style={{ color: GOLD }}>from around the&nbsp;world</span></h2>

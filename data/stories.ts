@@ -1,5 +1,3 @@
-// Traveller reviews shown in the homepage carousel.
-// These are review cards only — they do not link to separate pages.
 export const stories = [
   {
     id: 'ananya-sharma',

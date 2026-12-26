@@ -43,7 +43,6 @@ const posts: Post[] = [
 export default function Blog() {
   return (
     <div className="overflow-x-clip" style={{ backgroundColor: CREAM, color: INK }}>
-      {/* HERO — blended like the Experience page */}
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/blog-hero-old-city.jpg" alt="The old city's lanes, alive at dusk in Varanasi" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -73,7 +72,6 @@ export default function Blog() {
         </div>
       </section>
 
-      {/* FEATURED STORY */}
       <section className="mx-auto px-3 sm:px-5 pt-12 sm:pt-14" style={{ maxWidth: 1400 }}>
         <article className="group grid lg:grid-cols-2 overflow-hidden rounded-2xl border shadow-lg transition duration-300 hover:shadow-xl" style={{ backgroundColor: CARD, borderColor: LINE }}>
           <div className="relative overflow-hidden" style={{ minHeight: 320 }}>
@@ -92,7 +90,6 @@ export default function Blog() {
         </article>
       </section>
 
-      {/* LATEST STORIES */}
       <section className="mx-auto px-3 sm:px-5 pt-12 sm:pt-14 pb-8 sm:pb-10" style={{ maxWidth: 1400 }}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -130,7 +127,6 @@ export default function Blog() {
         </div>
       </section>
 
-      {/* NEWSLETTER — cream, not green */}
       <section className="mx-auto px-3 sm:px-5 pb-12 sm:pb-14" style={{ maxWidth: 1400 }}>
         <div className="rounded-2xl border px-6 sm:px-10 py-8 sm:py-10 shadow-lg" style={{ backgroundColor: CARD, borderColor: LINE }}>
           <h2 className="font-serif" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Stay <span className="italic" style={{ color: GOLD }}>Inspired</span></h2>

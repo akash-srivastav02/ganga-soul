@@ -41,7 +41,6 @@ const explore = [
 export default function Footer() {
   return (
     <footer className="mt-0">
-      {/* Main footer — cream, three columns with gold dividers */}
       <div className="bg-[#FFF8EC] border-t-2" style={{ borderColor: '#C9A24B' }}>
         <div className="max-w-7xl mx-auto px-5 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10 min-w-0">
           <div>

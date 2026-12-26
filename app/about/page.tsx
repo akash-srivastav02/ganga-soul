@@ -13,7 +13,6 @@ const icons: Record<string, ReactNode> = {
 export default function About() {
   return (
     <div className="bg-[#FFF8E7] text-[#3A2418] overflow-x-clip">
-      {/* Hero */}
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8E7' }}>
         <div className="absolute inset-0">
           <Image src="/images/about-hero.jpg" alt="A boatman at sunrise on the Ganges in Varanasi" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -42,7 +41,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* Story */}
       <section id="our-story" className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-12 md:py-16 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center scroll-mt-24">
         <div>
           <p className="flex items-center gap-3 tracking-[0.22em] sm:tracking-[0.32em] text-[12px] font-bold text-[#E67E22]">OUR STORY<span className="w-8 sm:w-10 h-px bg-[#E67E22]/60" /></p>
@@ -64,7 +62,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* Why */}
       <section className="bg-[#FDF1DC]/70 border-y border-[#F0DFC2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-12 md:py-14">
           <p className="flex items-center justify-center gap-2 sm:gap-3 tracking-[0.16em] sm:tracking-[0.32em] text-[12px] font-bold text-[#B45A12] text-center"><span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" />WHY TRAVEL WITH SOUL OF KASHI<span className="w-5 sm:w-10 shrink-0 h-px bg-[#E67E22]/60" /></p>

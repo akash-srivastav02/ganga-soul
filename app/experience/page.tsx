@@ -110,7 +110,6 @@ function noOrphan(t: string) {
 export default function Experience() {
   return (
     <div className="bg-[#FFF8E7] text-[#2b2118] overflow-x-clip">
-      {/* Hero — image bleeds in from the right and melts into the cream */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <Image src="/images/experience-hero.jpg" alt="Sunrise boat ride on the Ganga in Varanasi" fill priority sizes="100vw" className="object-cover object-[72%_center]" />
@@ -153,12 +152,10 @@ export default function Experience() {
         </div>
       </section>
 
-      {/* Scroll cue */}
       <div className="mx-auto flex max-w-7xl justify-end px-4 pt-5 text-sm md:px-8">
         <a href="#exp-01" className="text-[#7a6753] transition hover:text-[#7B1E1E]">Scroll to explore <span className="text-[#E67E22]" aria-hidden="true">↓</span></a>
       </div>
 
-      {/* Six-item jump nav */}
       <nav aria-label="Experiences" className="relative mx-auto max-w-7xl px-4 pt-5 md:px-8">
         <span className="pointer-events-none absolute right-4 top-5 bottom-3 z-10 w-14 lg:hidden" style={{ background: 'linear-gradient(to right, rgba(255,248,231,0), #FFF8E7 75%)' }} aria-hidden="true" />
         <span className="pointer-events-none absolute right-4 top-5 z-20 text-[12px] font-bold lg:hidden" style={{ color: '#D96C06' }} aria-hidden="true">Scroll →</span>
@@ -179,7 +176,6 @@ export default function Experience() {
         </div>
       </nav>
 
-      {/* Alternating experience sections */}
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-10 md:px-8 lg:space-y-16">
         {exps.map((e, i) => {
           const x = extra[e.slug]
@@ -250,7 +246,6 @@ export default function Experience() {
         })}
       </div>
 
-      {/* Closing CTA */}
       <section className="relative overflow-hidden bg-[#6d1616] text-white">
         <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-7 px-4 py-12 md:px-8">
           <div className="max-w-2xl min-w-0">

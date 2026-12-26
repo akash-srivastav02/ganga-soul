@@ -44,7 +44,6 @@ const packages = [
 export default function Home() {
   return (
     <div className="bg-[#FFF8EC] text-[#2A1410] max-w-full overflow-x-clip">
-      {/* HERO */}
       <section className="relative min-h-[100svh] lg:min-h-[760px] overflow-hidden flex flex-col">
         <Image src="/images/hero-varanasi.jpg" alt="Boats and ancient ghats along the Ganges at sunrise in Varanasi" fill className="object-cover" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-[#2A0A06]/75 via-[#2A0A06]/35 to-transparent" />
@@ -111,7 +110,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* THE FEELING */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-14 lg:py-16 min-w-0">
         <div className="min-w-0 max-w-full">
           <p className="flex flex-wrap items-center gap-2 sm:gap-3 tracking-[0.25em] sm:tracking-[0.35em] text-[12px] font-semibold text-[#C96A24]"><span className="h-px w-5 sm:w-7 bg-[#C96A24]" /> THE FEELING <span className="h-px w-5 sm:w-7 bg-[#C96A24]" /></p>
@@ -143,7 +141,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TOUR PACKAGES */}
       <section className="bg-gradient-to-b from-[#FFF3DF] to-[#FFF8EC] border-y border-[#F0DFC4]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-14 lg:py-16 min-w-0">
           <div className="min-w-0 max-w-full">
@@ -204,7 +201,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* QUESTIONS — preserved rich content */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-14 min-w-0">
         <p className="tracking-[0.25em] sm:tracking-[0.35em] text-[12px] font-semibold text-[#C96A24]">BEFORE YOU BOOK</p>
         <div className="flex flex-wrap justify-between items-end gap-3 sm:gap-4 min-w-0">
@@ -221,7 +217,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="relative overflow-hidden bg-[#560B14] text-white">
         <div className="grid grid-cols-1 lg:grid-cols-2 min-w-0">
           <div className="relative z-10 px-4 sm:px-6 lg:pl-[max(2.5rem,calc((100vw_-_1280px)/2_+_2.5rem))] lg:pr-10 py-12 sm:py-14 lg:py-16 flex flex-col justify-center min-w-0">

@@ -57,7 +57,6 @@ export default function Journeys() {
 
   return (
     <div className="bg-[#FFF8EC] text-[#2A1410] overflow-x-clip">
-      {/* HEADER */}
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/journey-5day.jpg" alt="A journey along the Ganges in Varanasi at golden hour" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -109,7 +108,6 @@ export default function Journeys() {
             </div>
           </div>
 
-          {/* FILTERS */}
           <div className="flex flex-wrap items-center justify-between gap-4 mt-10">
             <div className="flex gap-2 sm:gap-3 flex-wrap" role="group" aria-label="Filter journeys">
               {filters.map(([v, l]) => (
@@ -135,7 +133,6 @@ export default function Journeys() {
         </div>
       </section>
 
-      {/* CARDS */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-9">
         {shown.length === 0 ? (
           <p className="text-center py-16 text-[#6B554B]">No journeys in this collection yet — try another filter, or <Link href="/contact" className="underline font-semibold text-[#6B0F1A]">ask us to craft one</Link>.</p>
@@ -248,7 +245,6 @@ export default function Journeys() {
         )}
       </section>
 
-      {/* TRUST STRIP */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 pb-12">
         <div className="bg-[#FFF3DF] border border-[#F0DFC4] rounded-[20px] px-5 sm:px-7 py-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {trustBottom.map((t, i) => (
@@ -274,7 +270,6 @@ export default function Journeys() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="relative overflow-hidden bg-[#560B14] text-white">
         <div className="grid lg:grid-cols-2">
           <div className="relative z-10 px-4 sm:px-6 lg:pl-[max(2.5rem,calc((100vw_-_1280px)/2_+_2.5rem))] lg:pr-10 py-12 sm:py-14 lg:py-16 flex flex-col justify-center min-w-0">

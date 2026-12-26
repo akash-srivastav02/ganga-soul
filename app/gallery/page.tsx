@@ -51,7 +51,6 @@ export default function Gallery() {
   const shown = filter === 'All' ? items : items.filter((i) => i.category === filter)
   return (
     <div className="overflow-x-clip" style={{ backgroundColor: CREAM, color: INK }}>
-      {/* HERO — blended like the Experience page */}
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/gallery-hero-ghats-dawn.jpg" alt="The ghats of Varanasi at dawn, boats on the Ganges in golden light" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -86,7 +85,6 @@ export default function Gallery() {
         </div>
       </section>
 
-      {/* CAPTURED IN KASHI — filters + grid */}
       <section className="mx-auto px-3 sm:px-5 py-12 sm:py-14" style={{ maxWidth: 1400 }}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

@@ -4,11 +4,6 @@ import Image from 'next/image'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
-// Colours are applied with inline styles (not Tailwind arbitrary classes) so
-// they render even if the dev server's Tailwind scan is stale. Layout is also
-// inline-style CSS grid, so the desktop layout is exact. Hover / shadow /
-// zoom effects use only standard Tailwind utilities already used on Home /
-// Journeys (hover lift, image zoom, button colour change, shadows, transitions).
 const GREEN = '#0B3D2E'
 const GOLD = '#C9A24B'
 const GOLD_DARK = '#B98A2F'
@@ -113,12 +108,8 @@ export default function PrivateLuxury() {
   const [triedDates, setTriedDates] = useState(false)
   return (
     <div className="overflow-x-clip" style={{ backgroundColor: CREAM, color: INK }}>
-      {/* Responsive stacking for the inline-style grids: desktop is exact,
-          below lg the blocks stack in one column. */}
       <style>{`@media (max-width: 1023px) { .pl-hero-grid { grid-template-columns: 1fr !important; } .pl-moments-grid { grid-template-columns: 1fr !important; } .pl-moments-grid > * { grid-column: auto !important; grid-row: auto !important; } .pl-pricing-grid { grid-template-columns: 1fr !important; } .pl-pillars-grid { grid-template-columns: 1fr 1fr !important; } .pl-tiles-grid { grid-template-columns: 1fr 1fr !important; } .pl-cta-grid { grid-template-columns: 1fr !important; } } @media (max-width: 639px) { .pl-pillars-grid { grid-template-columns: 1fr !important; } .pl-tiles-grid { grid-template-columns: 1fr !important; } } @media (min-width: 1024px) { .pl-tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: 1fr 1fr !important; height: 100% !important; } .pl-tiles-grid > a { height: 100% !important; } }`}</style>
 
-      {/* HERO — blended like the Experience page: photo full-bleed, cream gradient
-          fades in from the left so the text sits ON the image and melts into the cream */}
       <section className="relative overflow-hidden" style={{ backgroundColor: '#FFF8EC' }}>
         <div className="absolute inset-0">
           <Image src="/images/private-luxury-design-hero.jpg" alt="A black private car in front of a heritage palace hotel on the Varanasi ghats at golden hour" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
@@ -158,7 +149,6 @@ export default function PrivateLuxury() {
         </div>
       </section>
 
-      {/* TRUST STRIP — design: one row, 4 items, dividers, soft shadow */}
       <section className="mx-auto px-3 sm:px-5 mt-4 sm:mt-6" style={{ maxWidth: 1400 }}>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 border rounded-2xl px-6 sm:px-10 py-6 text-center shadow-lg" style={{ backgroundColor: CARD, borderColor: LINE }}>
           <p><span className="block font-serif font-bold text-[16px]" style={{ color: GREEN }}>Based in Varanasi</span><span className="block text-[12.5px] mt-0.5" style={{ color: MUTED }}>Born &amp; raised on the ghats</span></p>
@@ -168,8 +158,6 @@ export default function PrivateLuxury() {
         </div>
       </section>
 
-      {/* EVERYTHING, TAKEN CARE OF — design: 4 cards in one row, photo top,
-          gold icon badge overlapping the photo, soft shadow, lift on hover */}
       <section className="mx-auto px-3 sm:px-5 py-12 sm:py-14" style={{ maxWidth: 1400 }}>
         <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>— CURATED FOR YOU —</p>
         <h2 className="font-serif text-center leading-[1.1] mt-3" style={{ color: GREEN, fontSize: 'clamp(32px, 3.5vw, 52px)' }}>Everything, <span className="italic" style={{ color: GOLD }}>Taken Care Of</span></h2>
@@ -191,8 +179,6 @@ export default function PrivateLuxury() {
         </div>
       </section>
 
-      {/* MOMENTS + PRICING + TILES — row 1: text span 3 + tiles span 9 (4 across);
-          row 2: pricing full width, two cards side by side */}
       <section className="mx-auto px-3 sm:px-5 pb-12" style={{ maxWidth: 1400 }}>
         <div className="pl-moments-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(12, minmax(0, 1fr))', gap: 24, alignItems: 'start' }}>
           <div style={{ gridColumn: '1 / span 3', gridRow: 1, minWidth: 0 }}>
@@ -255,8 +241,6 @@ export default function PrivateLuxury() {
         </div>
       </section>
 
-      {/* BOTTOM CTA BAND — design: dark-green band, testimonial left,
-          cream form panel right with soft shadow */}
       <section className="text-white" style={{ backgroundColor: GREEN }}>
         <div className="pl-cta-grid mx-auto px-3 sm:px-5 py-12 sm:py-14 gap-10 items-center" style={{ maxWidth: 1400, display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
           <div>

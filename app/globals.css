@@ -36,7 +36,6 @@ video {
   height: auto;
 }
 
-/* Next/Image fill images are absolutely positioned; keep their fill height. */
 img[data-nimg="fill"] {
   height: 100%;
 }

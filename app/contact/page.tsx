@@ -40,7 +40,6 @@ export default function Contact() {
   return (
     <div className="bg-[#FFF8E7] text-[#3A2418] overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-10 md:py-12 grid lg:grid-cols-[1.12fr_0.88fr] gap-8 items-start">
-        {/* Left: hero + form */}
         <div>
           <div className="text-center px-2">
             <p className="text-[14px]"><Link href="/" className="hover:underline" style={{ color: '#0B3D2E' }}>Home</Link><span className="mx-2" style={{ color: '#7A6A58' }}>/</span><span className="font-medium" style={{ color: '#B98A2F' }}>Contact</span></p>
@@ -88,7 +87,6 @@ export default function Contact() {
           </form>
         </div>
 
-        {/* Right: image + speak */}
         <div>
           <div className="relative h-[300px] sm:h-[340px] md:h-[400px] rounded-3xl overflow-hidden shadow-sm">
             <Image src="/images/contact-river.jpg" alt="Diyas floating on the Ganges at dusk near Dashashwamedh Ghat" fill className="object-cover" />

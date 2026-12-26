@@ -154,18 +154,18 @@ export default function Home() {
             <Link href="/itinerary" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#6B0F1A] text-[15px] hover:text-[#E8762D] transition shrink-0">View All Journeys <span aria-hidden="true">→</span></Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-5 sm:gap-6 mt-8 sm:mt-10 min-w-0">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-8 sm:mt-10 min-w-0">
             {packages.map((p) => (
-              <Link key={p.href} href={p.href} className="group block bg-white rounded-[20px] shadow-[0_10px_35px_rgba(107,15,26,0.08)] overflow-hidden hover:shadow-[0_18px_45px_rgba(107,15,26,0.16)] hover:-translate-y-1 transition duration-300">
-                <div className="relative h-[205px] overflow-hidden">
+              <Link key={p.href} href={p.href} className="group flex flex-col bg-white rounded-[20px] shadow-[0_10px_35px_rgba(107,15,26,0.08)] overflow-hidden hover:shadow-[0_18px_45px_rgba(107,15,26,0.16)] hover:-translate-y-1 transition duration-300">
+                <div className="relative h-[280px] shrink-0 overflow-hidden">
                   <Image src={p.img} alt={p.title} fill className="object-cover group-hover:scale-105 transition duration-700" style={{ objectPosition: p.img === '/images/sarnath.jpg' ? 'center 20%' : 'center' }} />
                   <span className="absolute top-4 left-4 bg-[#FFF3D9]/95 text-[#6B0F1A] px-3.5 py-1.5 rounded-full text-[12px] font-bold tracking-[0.18em]">{p.days}</span>
                   <span className="absolute top-4 right-4 bg-[#6B0F1A]/95 text-white px-3.5 py-1.5 rounded-full text-[12px] font-bold">From {p.price}</span>
                 </div>
-                <div className="p-5 sm:p-6 min-w-0">
+                <div className="p-5 sm:p-6 min-w-0 flex flex-col flex-1">
                   <h3 className="font-serif text-[22px] sm:text-[24px] leading-snug text-[#4A0E16] break-words">{p.title}</h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-[#6B554B]">{p.desc}</p>
-                  <div className="flex items-center justify-between gap-2 mt-4">
+                  <div className="flex items-center justify-between gap-2 mt-auto pt-4">
                     <div className="flex gap-1.5 sm:gap-2 flex-wrap min-w-0 flex-1">
                       {p.tags.map((t) => <span key={t} className="px-2 py-1 rounded-full text-[12px] leading-[1.25] whitespace-nowrap w-fit shrink-0" style={{ backgroundColor: '#FBEED3', color: '#6B3A14', border: '1px solid #E8C9A8' }}>{t}</span>)}
                     </div>
@@ -174,13 +174,13 @@ export default function Home() {
                 </div>
               </Link>
             ))}
-            <Link href="/contact" className="group flex flex-col justify-center rounded-[20px] shadow-[0_10px_35px_rgba(107,15,26,0.08)] overflow-hidden hover:shadow-[0_18px_45px_rgba(107,15,26,0.16)] hover:-translate-y-1 transition duration-300 p-6 sm:p-8 text-white" style={{ backgroundColor: '#0B3D2E' }}>
+            <Link href="/contact" className="group flex flex-col justify-center rounded-[20px] shadow-[0_10px_35px_rgba(107,15,26,0.08)] overflow-hidden hover:shadow-[0_18px_45px_rgba(107,15,26,0.16)] hover:-translate-y-1 transition duration-300 p-6 text-white" style={{ backgroundColor: '#0B3D2E' }}>
               <p className="tracking-[0.25em] text-[12px] font-semibold" style={{ color: '#C9A24B' }}>CAN&apos;T DECIDE?</p>
               <h3 className="font-serif text-[28px] sm:text-[32px] leading-snug mt-3">Talk to a local expert</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-white/85">Tell us your dates and your pace — we will match you with the journey that fits, or craft one around you.</p>
-              <div className="mt-6 pt-6" style={{ borderTop: '1px solid rgba(201,162,75,0.35)' }}>
+              <div className="mt-5 pt-5" style={{ borderTop: '1px solid rgba(201,162,75,0.35)' }}>
                 <p className="tracking-[0.25em] text-[12px] font-semibold" style={{ color: '#C9A24B' }}>WHAT HAPPENS NEXT</p>
-                <ol className="mt-4 space-y-4">
+                <ol className="mt-4 space-y-3">
                   <li className="flex gap-3">
                     <span className="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-[13px] font-bold" style={{ backgroundColor: '#C9A24B', color: '#0B3D2E' }}>1</span>
                     <p className="text-[14px] leading-relaxed text-white/85"><span className="font-semibold text-white">Tell us your dates.</span> Pick your dates and your pace.</p>
@@ -195,7 +195,7 @@ export default function Home() {
                   </li>
                 </ol>
               </div>
-              <span className="mt-6 inline-flex min-h-[48px] w-fit items-center gap-2 rounded-full px-6 py-3 font-semibold text-[15px]" style={{ backgroundColor: '#C9A24B', color: '#0B3D2E' }}>Plan My Trip <span aria-hidden="true">→</span></span>
+              <span className="mt-5 inline-flex min-h-[48px] w-fit items-center gap-2 rounded-full px-6 py-3 font-semibold text-[15px]" style={{ backgroundColor: '#C9A24B', color: '#0B3D2E' }}>Plan My Trip <span aria-hidden="true">→</span></span>
             </Link>
           </div>
         </div>
